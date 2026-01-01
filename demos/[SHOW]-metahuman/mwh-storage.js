@@ -433,14 +433,35 @@
     });
   }
 
+  // The start runs under the newest worker (Web/mwh-gpu.js, mwhNewestWorker). It is asked for as the page loads, so the change is mostly over before
+  // the visitor has pressed Start; when it is not, the cover says what the start waits for
+  async function newestWorker() {
+    const asked = window.mwhNewestWorker;
+    if (!asked) return;
+    const from = performance.now();
+    const line = setTimeout(() => {
+      const el = document.getElementById('progress-text');
+      if (el) el.textContent = 'Updating to the new version...';
+    }, 300);
+    const how = await asked;
+    clearTimeout(line);
+    if (how !== 'none' && how !== 'same') console.log('PAGE WORKER ' + how + ' (Start waited ' + Math.round(performance.now() - from) + ' ms)');
+  }
+
   window.ueStartGate = gate.then(async (reason) => {
+    await question(reason);
+    await newestWorker();
+    return reason;
+  });
+
+  async function question(reason) {
     try {
       const reloaded = reason === 'isolation-reload' || reason === 'sw-reload' || RELOAD_MARK;
       let saved = null;
       try { saved = sessionStorage.getItem(CHOICE); } catch (e) { /* none */ }
-      if (reloaded && saved) { await apply(saved === 'keep'); return reason; }   // (the same visit: the page's one reload; its choice applies again, keepNothing included)
-      if (q.has('keep')) { await apply(q.get('keep') === '1'); return reason; }
-      if (reason === 'harness' && q.get('storage') !== 'ask') { await apply(false); return reason; }
+      if (reloaded && saved) { await apply(saved === 'keep'); return; }   // (the same visit: the page's one reload; its choice applies again, keepNothing included)
+      if (q.has('keep')) { await apply(q.get('keep') === '1'); return; }
+      if (reason === 'harness' && q.get('storage') !== 'ask') { await apply(false); return; }
       await ask();
     } catch (e) {
       // (the question could not be shown: the visit goes on in memory only, and says so)
@@ -452,6 +473,5 @@
       const loader = document.getElementById('loader');
       if (loader) loader.hidden = false;
     }
-    return reason;
-  });
+  }
 })();

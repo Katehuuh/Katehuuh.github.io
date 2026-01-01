@@ -181,6 +181,21 @@
   addEventListener('pageshow', (e) => { if (e.persisted && released) location.reload(); });
 })();
 
+// The buttons of a held pointer. A slider's drag locks the pointer and asks for its raw movement (index.html, unadjustedMovement); Chrome on Windows
+// reads that movement without the mouse's buttons, so every move of the drag says that none is down. The game's page code takes such a move for a button
+// that was let go in another window (MwhPage.cpp, the missing mouseup) and ended each drag at its first step: the slider opened its text box and
+// its number stood still (seen on Windows). So while the pointer is locked a move says which buttons the presses and releases left down.
+// (This script is loaded first, so it hears a move before the game's code does)
+(() => {
+  const BIT = [1, 4, 2, 8, 16];   // MouseEvent.button -> its bit in MouseEvent.buttons
+  let down = 0;
+  addEventListener('mousedown', (e) => { down |= BIT[e.button] || 0; }, true);
+  addEventListener('mouseup', (e) => { down &= ~(BIT[e.button] || 0); }, true);
+  addEventListener('mousemove', (e) => {
+    if (down && !e.buttons && document.pointerLockElement) Object.defineProperty(e, 'buttons', { value: down, configurable: true });
+  }, true);
+})();
+
 // ... and no renderer memory (Docs/CYCLE5.md, Performance 2). The cached page still holds its whole renderer: the Wasm memory, 5 GB at 4K, once
 // more for each visit made in the tab. Chrome evicts a cached page that holds a Web Lock another context asks for, and the page's service
 // worker outlives the page. So the page holds a lock of its own for its whole life and tells the worker its name, now and every 20 s (which
@@ -188,18 +203,76 @@
 // (Web/sw_ondemand.js, 'mwh-page-lock'). While the page lives the request waits and is withdrawn; once the page is in the cache the request
 // evicts it, and its memory is back within seconds (Back then loads the page, as it did before). ?mwhrelease=0 leaves the lock out too (the
 // page then only says that it lives).
+//
+// The worker of the build before. A host that cannot send the isolation headers (GitHub Pages) keeps the worker of the last visit, so after an
+// update the page opens under the old build's. The browser looks for a new one only once the old one has stopped, and lets it take over only once
+// the old one has nothing to do (or after 5 minutes), and the telling above kept the old one at work for as long as the page lived: a
+// whole visit ran under it. Release 1's knew nothing of release 2's start packs and fetched the engine's small files one after another: 157 s to the
+// character in place of 22. So the page asks for the newest worker itself as it loads, tells an old one nothing meanwhile, and Start waits for the
+// change (Web/mwh-storage.js). mwhNewestWorker ends with 'none' (no worker yet: the loader registers the newest), 'same' (it was the newest), 'new'
+// (the newest has taken over), 'old' (it has not, in the time it gets: a page of the old build is open in another tab and keeps its worker) or
+// 'unknown' (the host did not answer: the visit goes on under the worker there is)
 (() => {
-  if (!navigator.serviceWorker) return;
-  const locked = !!navigator.locks && new URLSearchParams(location.search).get('mwhrelease') !== '0';
+  const sw = navigator.serviceWorker;
+  if (!sw) return;
+  const ASK_MS = 6000;           // for the host's answer
+  const TAKE_MS = 40000;         // for the change: what an earlier page left the old worker to do ends within 30 s
+  const OTHER_TAB_MS = 4000;     // ... and this long when another page is open, which goes on telling it
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const query = new URLSearchParams(location.search);
+  const locked = !!navigator.locks && query.get('mwhrelease') !== '0';
   const name = 'mwh-page-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  async function othersOpen() {
+    try { return (await navigator.locks.query()).held.some((l) => /^mwh-page-/.test(l.name) && l.name !== name); } catch (e) { return false; }
+  }
+  window.mwhNewestWorker = (async () => {
+    const old = sw.controller;
+    if (!old || query.get('sw') === '0') return 'none';
+    try {
+      const r = await sw.getRegistration();
+      if (!r) return 'none';
+      const coming = () => !!(r.installing || r.waiting || (r.active && r.active !== old));
+      // (the page's one reload under the worker it has just registered: that one is the newest)
+      let reloaded = false;
+      try { reloaded = sessionStorage.getItem('ue.isolation.reload') === '1'; } catch (e) { /* no session storage */ }
+      if (!coming() && !reloaded) {
+        const answered = await Promise.race([r.update().then(() => true), sleep(ASK_MS)]);
+        if (!answered && !coming()) return 'unknown';
+      }
+      const since = performance.now();
+      while (sw.controller === old) {
+        if (!coming()) return 'same';   // (also when the new one could not be installed)
+        const waited = performance.now() - since;
+        if (waited > TAKE_MS || (waited > OTHER_TAB_MS && await othersOpen())) return 'old';
+        await sleep(50);
+      }
+      return 'new';
+    } catch (e) { return 'unknown'; }
+  })();
   if (locked) navigator.locks.request(name, () => new Promise(() => {})).catch(() => {});
   const message = locked ? { type: 'mwh-page-lock', name } : { type: 'mwh-alive' };
   const tell = () => {
-    const worker = navigator.serviceWorker.controller;
+    const worker = sw.controller;
     if (worker) { try { worker.postMessage(message); } catch (x) { /* the worker is being replaced: the next telling reaches the new one */ } }
   };
-  navigator.serviceWorker.addEventListener('controllerchange', tell);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tell(); });
-  setInterval(tell, 20000);
-  tell();
+  window.mwhNewestWorker.then(() => {
+    sw.addEventListener('controllerchange', tell);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tell(); });
+    setInterval(tell, 20000);
+    tell();
+  });
+  // A page that loses its worker in mid-visit (the site's data cleared while it is open) would ask the host itself for everything it still needs, and the host has none of it (404: the
+  // webcam's script). So the worker it had is registered again; it takes the page as it starts
+  let had = '', asking = false;
+  setInterval(async () => {
+    if (sw.controller) { had = sw.controller.scriptURL; return; }
+    if (!had || asking || query.get('sw') === '0') return;
+    asking = true;
+    try {
+      const r = await sw.register(had);
+      if (r.active) r.active.postMessage({ type: 'claim' });
+      console.log('PAGE WORKER lost, registered again');
+    } catch (e) { /* the next look tries again */ }
+    asking = false;
+  }, 2000);
 })();
