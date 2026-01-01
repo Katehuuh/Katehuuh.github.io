@@ -245,7 +245,7 @@
       const reloaded = reason === 'isolation-reload' || reason === 'sw-reload' || RELOAD_MARK;
       let saved = null;
       try { saved = sessionStorage.getItem(CHOICE); } catch (e) { /* none */ }
-      if (reloaded && saved) { state.keep = saved === 'keep'; return reason; }   // (the same visit: the page's one reload)
+      if (reloaded && saved) { await apply(saved === 'keep'); return reason; }   // (the same visit: the page's one reload; its choice applies again, keepNothing included)
       if (q.has('keep')) { await apply(q.get('keep') === '1'); return reason; }
       if (reason === 'harness' && q.get('storage') !== 'ask') { await apply(false); return reason; }
       await ask();
