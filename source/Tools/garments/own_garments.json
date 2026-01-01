@@ -1,0 +1,110 @@
+{
+ "FlaredSkirt": {
+  "slot": "Bottom",
+  "label": "Flared Skirt",
+  "lie": { "taut": false, "edge_gap_cm": 0 },
+  "drape": { "Friction": 0.15, "Bounce": 0.4, "Gravity": 1.2, "SeatThinner": 3, "HipRound": 3, "ThighThicker": 1, "Flatten": 1, "Steady": 90, "HoldBelow": 3, "HoldSlope": 0.6, "TuckMore": 5 },
+  "size_by_shape": true,
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 0.6, "FuzzExp": 0.85, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 113, "DetailNormalStrength": 0.5,
+   "DetailVariationStrength": 0.35, "MacroTiling": 3, "MacroStrength": 0.06, "RoughnessMult": 1, "SpecLow": 0.2, "SpecSpread": 0.3, "VariationExpLow": 1.5, "VariationExpHigh": 0.7, "NormalStrength": 1 },
+  "looks": [
+   { "name": "Petrol", "color1": [0.016, 0.085, 0.105], "color2": [0.010, 0.050, 0.064] },
+   { "name": "Black", "color1": [0.012, 0.012, 0.014], "color2": [0.008, 0.008, 0.009] },
+   { "name": "Wine", "color1": [0.120, 0.010, 0.022], "color2": [0.070, 0.006, 0.014] },
+   { "name": "Camel", "color1": [0.340, 0.180, 0.080], "color2": [0.200, 0.095, 0.040] },
+   { "name": "Dove", "color1": [0.330, 0.330, 0.350], "color2": [0.120, 0.125, 0.140] }
+  ]
+ },
+ "SwingDress": {
+  "slot": "Top",
+  "label": "Swing Dress",
+  "lie": { "taut": true, "edge_gap_cm": 0.28 },
+  "hides_underwear_top": true,
+  "size_by_shape": true,
+  "drape": { "Friction": 0.15, "Bounce": 0.4, "Gravity": 1.2, "HipRound": 3, "ThighThicker": 1, "Flatten": 1, "Steady": 50, "HeldFade": 1.5, "SkinIn": 1.3 },
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 0.5, "FuzzExp": 0.85, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 140, "DetailNormalStrength": 0.45,
+   "DetailVariationStrength": 0.3, "MacroTiling": 3, "MacroStrength": 0.06, "RoughnessMult": 1, "SpecLow": 0.2, "SpecSpread": 0.3, "VariationExpLow": 1.5, "VariationExpHigh": 0.7, "NormalStrength": 1 },
+  "looks": [
+   { "name": "Terracotta", "color1": [0.360, 0.080, 0.035], "color2": [0.210, 0.040, 0.018] },
+   { "name": "Midnight", "color1": [0.010, 0.016, 0.050], "color2": [0.300, 0.290, 0.260] },
+   { "name": "Sage", "color1": [0.150, 0.210, 0.120], "color2": [0.075, 0.110, 0.060] },
+   { "name": "Cream", "color1": [0.640, 0.560, 0.430], "color2": [0.360, 0.270, 0.170] },
+   { "name": "Black", "color1": [0.012, 0.012, 0.014], "color2": [0.008, 0.008, 0.009] }
+  ]
+ },
+ "WoolCoat": {
+  "left_out": true,
+  "slot": "Outer",
+  "label": "Wool Coat",
+  "drape": { "EdgeStiff": 0.5, "Ease": 0.7, "Flaps": 1, "Snug": 1, "Broad": 2, "LiftTogether": 2.0, "LiftMm": 4, "LiftSleeves": 0.15, "EvenFit": 3, "Open": 1, "FlapsMost": 8, "Steady": 90 },
+  "sleeve_growth": 2.5,
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 1.0, "FuzzExp": 0.72, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 8.75, "DetailNormalStrength": 0.8,
+   "DetailVariationStrength": 0.7, "MacroTiling": 4, "MacroStrength": 0.02, "RoughnessMult": 1, "SpecLow": 0.2, "SpecSpread": 0, "VariationExpLow": 1.25, "VariationExpHigh": 0.85, "NormalStrength": 1 },
+  "looks": [
+   { "name": "Camel", "color1": [0.300, 0.176, 0.090], "color2": [0.050, 0.026, 0.014] },
+   { "name": "Charcoal", "color1": [0.028, 0.029, 0.033], "color2": [0.012, 0.012, 0.013] },
+   { "name": "Navy", "color1": [0.010, 0.016, 0.042], "color2": [0.022, 0.014, 0.010] },
+   { "name": "Oatmeal", "color1": [0.480, 0.400, 0.300], "color2": [0.110, 0.064, 0.036] },
+   { "name": "Burgundy", "color1": [0.100, 0.010, 0.018], "color2": [0.020, 0.010, 0.008] }
+  ]
+ },
+ "PleatedSkirt": {
+  "slot": "Bottom",
+  "label": "Pleated Skirt",
+  "drape": { "Stretch": 0.65, "BendByAngle": 1, "Thickness": 2.1, "Bounce": 0.3, "Gravity": 1.4, "Snug": 1, "UnderPieceCm": -1, "Flare": 0.19, "FlareGive": 0.25, "OpenHemCm": 1.2, "ShutTop": 0.7 },
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 0.65, "FuzzExp": 0.85, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 20, "DetailNormalStrength": 0.9,
+   "DetailVariationStrength": 0.25, "MacroTiling": 1, "MacroStrength": 0.05, "RoughnessMult": 1, "SpecLow": 0.25, "NormalStrength": 1 },
+  "under": { "DetailTiling": 40, "DetailNormalStrength": 0.25, "Fuzz": 0.2 },
+  "looks": [
+   { "name": "Sage", "color1": [0.290, 0.350, 0.265], "color2": [0.290, 0.350, 0.265] },
+   { "name": "Check", "color1": [0.480, 0.350, 0.205], "color2": [0.130, 0.070, 0.042] },
+   { "name": "Ink", "color1": [0.012, 0.018, 0.042], "color2": [0.012, 0.018, 0.042] },
+   { "name": "Bottle", "color1": [0.010, 0.060, 0.036], "color2": [0.010, 0.060, 0.036] },
+   { "name": "Rust", "color1": [0.290, 0.062, 0.022], "color2": [0.290, 0.062, 0.022] },
+   { "name": "Chalk", "color1": [0.560, 0.530, 0.470], "color2": [0.560, 0.530, 0.470] }
+  ]
+ },
+ "PalazzoTrousers": {
+  "slot": "Bottom",
+  "label": "Palazzo Trousers",
+  "drape": { "Friction": 0.15, "AnimDrive": 0.3, "Iterations": 2, "Steps": 4, "SeatThinner": 2, "KneeParting": 1.5, "CalfThicker": 1.2, "TuckMore": 5 },
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 0.6, "FuzzExp": 0.85, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 96, "DetailNormalStrength": 0.75,
+   "DetailVariationStrength": 0.45, "MacroTiling": 3, "MacroStrength": 0.05, "RoughnessMult": 1, "SpecLow": 0.25, "NormalStrength": 1.6 },
+  "looks": [
+   { "name": "Ink", "color1": [0.014, 0.022, 0.060], "color2": [0.008, 0.011, 0.028] },
+   { "name": "Ivory", "color1": [0.660, 0.590, 0.470], "color2": [0.480, 0.400, 0.290] },
+   { "name": "Black, silver braid", "color1": [0.012, 0.012, 0.014], "color2": [0.420, 0.420, 0.440] },
+   { "name": "Olive", "color1": [0.100, 0.105, 0.040], "color2": [0.055, 0.058, 0.022] },
+   { "name": "Brick", "color1": [0.300, 0.070, 0.035], "color2": [0.160, 0.034, 0.018] }
+  ]
+ },
+ "BellBlouse": {
+  "slot": "Top",
+  "label": "Bell Blouse",
+  "drape": { "Damping": 0.08, "UnderCoatForearm": 1, "LegBackstop": 1, "BackstopGapMm": 12, "PosePushMm": -1, "PoseSmooth": 10, "OwnLast": 1, "SleeveOver": 0.8, "Ease": 0.7, "HeldFade": 2.4, "RideInside": 0.4, "SeamEven": 20 },
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 0.35, "FuzzExp": 0.85, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 120, "DetailNormalStrength": 0.28, "Transmission": 0.5,
+   "DetailVariationStrength": 0.45, "MacroTiling": 3, "MacroStrength": 0.08, "RoughnessMult": 1, "SpecLow": 0.25, "NormalStrength": 1 },
+  "looks": [
+   { "name": "Ivory", "color1": [0.690, 0.630, 0.530], "color2": [0.520, 0.440, 0.330] },
+   { "name": "Indigo", "color1": [0.022, 0.040, 0.120], "color2": [0.560, 0.520, 0.440] },
+   { "name": "Rust", "color1": [0.330, 0.075, 0.025], "color2": [0.180, 0.030, 0.012] },
+   { "name": "Moss", "color1": [0.080, 0.105, 0.040], "color2": [0.420, 0.300, 0.110] },
+   { "name": "Black", "color1": [0.013, 0.013, 0.015], "color2": [0.008, 0.008, 0.009] }
+  ]
+ },
+ "HoodedCape": {
+  "left_out": true,
+  "slot": "Outer",
+  "label": "Hooded Cape",
+  "cover": "arms_down",
+  "material": { "UseB": 0, "UseC": 0, "Color2Alpha": 1, "Fuzz": 0.8, "FuzzExp": 0.8, "UseDetailNormal": 1, "UseDetailVariation": 1, "UseMacro": 1, "DetailTiling": 80, "DetailNormalStrength": 0.5,
+   "DetailVariationStrength": 0.45, "MacroTiling": 3, "MacroStrength": 0.09, "RoughnessMult": 1, "SpecLow": 0.22, "NormalStrength": 1 },
+  "looks": [
+   { "name": "Forest", "color1": [0.020, 0.058, 0.036], "color2": [0.270, 0.095, 0.030] },
+   { "name": "Charcoal", "color1": [0.026, 0.027, 0.031], "color2": [0.120, 0.012, 0.016] },
+   { "name": "Ink", "color1": [0.010, 0.018, 0.048], "color2": [0.330, 0.190, 0.085] },
+   { "name": "Oxblood", "color1": [0.095, 0.010, 0.016], "color2": [0.030, 0.026, 0.026] },
+   { "name": "Oatmeal", "color1": [0.470, 0.390, 0.290], "color2": [0.150, 0.068, 0.030] }
+  ]
+ }
+}

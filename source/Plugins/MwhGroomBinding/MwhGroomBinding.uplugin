@@ -1,0 +1,16 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "MwhGroomBinding",
+	"Description": "A groom bound to a skeletal mesh whose shape changes at run time (a sculpted face) holds what a binding built against the mesh as it is now would hold: the rest root triangles' vertex normals. Everything else a skeletal mesh binding stores depends on the source mesh, the groom and the target's topology and UVs only.",
+	"Category": "Rendering",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Modules": [
+		{ "Name": "MwhGroomBinding", "Type": "Runtime", "LoadingPhase": "PostConfigInit" }
+	],
+	"Plugins": [
+		{ "Name": "HairStrands", "Enabled": true }
+	]
+}

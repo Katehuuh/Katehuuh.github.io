@@ -1,0 +1,210 @@
+<!doctype html><meta charset="utf-8"><title>webcam test</title>
+<script type="module">
+// Test page for Web/mwh-webcam.mjs outside the game: the same module, the same shared-memory layout, the camera is Chrome's fake one.
+// Default: starts the webcam and logs its state for ?seconds= (the trace of the solved frames goes to the console).
+// ?scenario=race     stops the webcam at random moments while it solves, 12 times: the state must be Off and the counter 0 at once and later
+//          =hidden   hides the tab (the page's own visibility events): the camera must be let go after 5 s, state Off, error 10
+//          =abort    stops during the download (the fetches must end), then stops and starts at once (the old run must not touch the new)
+//          =mirror   flips the mirror four times while a face is tracked: no frame may run the face detector (ms.det 0) after a flip
+//          =preview  the self-view on, off and on again (a HARNESS SHOT line makes the harness take the page's picture)
+import { create, STATE, ERROR } from './mwh-webcam.mjs';
+const q = new URLSearchParams(location.search);
+const seconds = Number(q.get('seconds') || 20);
+const scenario = q.get('scenario');
+const sab = new SharedArrayBuffer(65536);
+const views = { i32: new Int32Array(sab), f32: new Float32Array(sab), u8: new Uint8Array(sab) };
+const cam = create({ mem: () => views, box: 0, base: new URL('./', location.href).href, trace: true, mirror: q.get('mirror') !== '0', body: q.get('body') !== '0', maxFps: Number(q.get('fps') || 30), calibrationMs: q.get('calib') === null ? 1000 : Number(q.get('calib')) });
+const names = [...Object.keys(STATE)];
+const log = (...a) => console.log('WEBCAMTEST', ...a);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const state = () => Atomics.load(views.i32, 0);
+const status = () => ({ state: state(), error: views.i32[1], frames: views.i32[3] });   // (the shared memory's words: also for a module without status())
+const waitFor = async (pred, ms) => { const t = performance.now(); while (!pred()) { if (performance.now() - t > ms) return false; await sleep(20); } return true; };
+window.addEventListener('unhandledrejection', (e) => log('UNHANDLED REJECTION', String(e.reason)));
+const live = () => state() === STATE.Live || state() === STATE.NoFace || state() === STATE.Calibrating;
+let fails = 0;
+const check = (name, ok, extra) => { if (!ok) fails++; log(ok ? 'PASS' : 'FAIL', name, extra === undefined ? '' : JSON.stringify(extra)); };
+const mb = () => performance.getEntriesByType('resource').filter((e) => e.name.endsWith('.onnx')).map((e) => e.name.split('/').pop() + ' ' + Math.round(e.transferSize / 1e6) + ' MB');
+const shot = (name) => console.log('HARNESS SHOT ' + name);
+const hide = (on) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => on }); document.dispatchEvent(new Event('visibilitychange')); };
+
+async function race() {
+	for (let i = 0; i < 12; i++) {
+		cam.start();
+		await waitFor(live, 40000);
+		await sleep(150 + Math.random() * 400);
+		cam.stop();
+		const a = status();
+		await sleep(60); const b = status();
+		await sleep(400); const c = status();
+		await sleep(600); const d = status();
+		const f = [views.f32[6], views.f32[7], views.f32[8], views.f32[9]];
+		check('race ' + i, [a, b, c, d].every((s) => s.state === 0 && s.frames === 0 && s.error === 0) && f.every((v) => v === 0), { a, d, f });
+	}
+}
+async function hidden() {
+	cam.start();
+	await waitFor(live, 40000);
+	await sleep(1000);
+	hide(true);
+	log('tab hidden at', Math.round(performance.now()));
+	await sleep(3000);
+	check('still on after 3 s hidden', status().state !== 0, status());
+	await sleep(3000);
+	const s = status();
+	check('off after 6 s hidden', s.state === 0 && s.error === ERROR.Hidden && s.frames === 0, s);
+	// and back: the visible tab does not turn it on, a Start does
+	hide(false);
+	cam.start();
+	await waitFor(live, 40000);
+	check('start again after hidden', live() && status().error === 0, status());
+	// a short hide does not stop it
+	hide(true);
+	await sleep(1500);
+	hide(false);
+	await sleep(6000);
+	check('a hide of 1.5 s keeps it on', live(), status());
+	cam.stop();
+}
+async function abort() {
+	cam.start();
+	await waitFor(() => state() === STATE.Loading, 10000);
+	await sleep(Number(q.get('abortms') || 1200));
+	log('percent at stop', views.i32[2]);
+	cam.stop();
+	await sleep(8000);
+	const s = status();
+	check('off after a stop during the download', s.state === 0 && s.error === 0 && s.frames === 0, s);
+	log('onnx transfer after the aborted start', JSON.stringify(mb()));
+	// stop and start at once: the old run must not touch the new one
+	cam.start();
+	await sleep(300);
+	cam.stop();
+	cam.start();
+	const ok = await waitFor(() => status().frames > 20, 60000);
+	check('a start right after a stop reaches a live face', ok && live(), status());
+	log('onnx transfer after both', JSON.stringify(mb()));
+	cam.stop();
+	await sleep(500);
+}
+async function mirror() {
+	cam.start();
+	await waitFor(() => status().frames > 60, 60000);
+	for (let i = 1; i <= 4; i++) {
+		await sleep(2500);
+		const on = i % 2 === 0;
+		log('MIRROR', on ? 1 : 0, 'frame', status().frames);
+		cam.setMirror(on);
+	}
+	await sleep(3000);
+	log('MIRROR end', 'frame', status().frames, 'state', names[state()]);
+	cam.stop();
+}
+async function preview() {
+	const count = () => document.querySelectorAll('[aria-label^="Your camera"]').length;
+	cam.start();
+	await waitFor(() => status().frames > 30, 60000);
+	await sleep(1500);
+	shot('preview_on');
+	await sleep(2500);
+	cam.setPreview(false);
+	await sleep(500);
+	shot('preview_off');
+	await sleep(2500);
+	cam.setPreview(true);
+	await sleep(500);
+	shot('preview_on_again');
+	log('elements while on', count());
+	await sleep(2500);
+	cam.stop();
+	await sleep(300);
+	log('elements after stop', count());
+}
+
+// ?gpuload=11: a stand-in for the game's GPU work (a 4K canvas drawn each animation frame on its own WebGPU device, its shader's loop
+// sized in the first 4 s to take about this many ms of GPU per frame, then fixed): the solver then shares the GPU as it does in the game.
+// LOAD lines every 2 s: the load's frame rate, its frame times (median, 95th percentile, max) and its GPU ms (submit to done).
+async function gpuLoad(target) {
+	const adapter = await navigator.gpu.requestAdapter();
+	const device = await adapter.requestDevice();
+	const canvas = Object.assign(document.createElement('canvas'), { width: 3840, height: 2160 });
+	canvas.style.cssText = 'position:fixed;right:0;top:0;width:192px;height:108px';
+	document.body.appendChild(canvas);
+	const ctx = canvas.getContext('webgpu');
+	const format = navigator.gpu.getPreferredCanvasFormat();
+	ctx.configure({ device, format });
+	const module = device.createShaderModule({ code: `
+		@group(0) @binding(0) var<uniform> n: vec4<u32>;
+		@vertex fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4<f32> { let p = array(vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0)); return vec4(p[i], 0.0, 1.0); }
+		@fragment fn fs(@builtin(position) q: vec4<f32>) -> @location(0) vec4<f32> { var a = q.x * 0.001; for (var k = 0u; k < n.x; k++) { a = sin(a + q.y * 0.0001) * 1.0001; } return vec4(a, 0.2, 0.3, 1.0); }` });
+	const pipeline = device.createRenderPipeline({ layout: 'auto', vertex: { module, entryPoint: 'vs' }, fragment: { module, entryPoint: 'fs', targets: [{ format }] } });
+	const ub = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+	const bind = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: ub } }] });
+	let iters = 20, t0 = performance.now(), last = 0;
+	const frames = [], gpu = [];
+	const frame = (now) => {
+		if (last) frames.push(now - last);
+		last = now;
+		device.queue.writeBuffer(ub, 0, new Uint32Array([iters, 0, 0, 0]));
+		const enc = device.createCommandEncoder();
+		const pass = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 1] }] });
+		pass.setPipeline(pipeline); pass.setBindGroup(0, bind); pass.draw(3); pass.end();
+		const s = performance.now();
+		device.queue.submit([enc.finish()]);
+		device.queue.onSubmittedWorkDone().then(() => {
+			const ms = performance.now() - s;
+			gpu.push(ms);
+			if (performance.now() - t0 < 4000) iters = Math.max(1, Math.round(iters * Math.min(1.5, Math.max(0.7, target / Math.max(0.5, ms)))));
+		});
+		requestAnimationFrame(frame);
+	};
+	requestAnimationFrame(frame);
+	const q = (v, p) => { const s = v.slice().sort((a, b) => a - b); return s.length ? +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1) : 0; };
+	setInterval(() => {
+		console.log('LOAD ' + JSON.stringify({ t: +(performance.now() / 1000).toFixed(1), iters, fps: frames.length / 2, frame_med: q(frames, 0.5), frame_p95: q(frames, 0.95), frame_max: q(frames, 1), gpu_med: q(gpu, 0.5), webcam: Atomics.load(views.i32, 0) }));
+		frames.length = 0; gpu.length = 0;
+	}, 2000);
+}
+// ?scenario=crops&at=1500,3000[&kind=tongue]: the solver's input crop (or the tongue's picture) at those ms after the face is live (or &every=400&count=100), one console line
+// each: CROP <ms> t=<the clock of the trace's F lines> <PNG data URL>; the tongue's with the picture's map and the network's answer to it: map=[...] logit=<n> before the URL
+async function crops() {
+	cam.start();
+	await waitFor(() => status().frames > 10, 60000);
+	const t0 = performance.now();
+	const every = Number(q.get('every')), list = every ? Array.from({ length: Number(q.get('count') || 50) }, (_, i) => i * every) : (q.get('at') || '1000').split(',').map(Number);
+	for (const at of list) {
+		await sleep(Math.max(0, at - (performance.now() - t0)));
+		const kind = q.get('kind') || 'solver', v = await cam.debugCrop(kind), t = Math.round(performance.now());
+		const [w, h] = kind === 'tongue' ? [224, 224] : [256, 512], n = w * h, c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'), img = x.createImageData(w, h);
+		for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) img.data[i * 4 + k] = Math.round((v[k * n + i] / Math.SQRT2 + 0.5) * 255);
+		for (let i = 0; i < n; i++) img.data[i * 4 + 3] = 255;
+		x.putImageData(img, 0, 0);
+		console.log('CROP ' + at + ' t=' + t + (v.map ? ' map=' + JSON.stringify(v.map) + ' logit=' + v.logit : '') + ' ' + c.toDataURL('image/png'));
+	}
+	cam.stop();
+}
+
+if (q.get('gpuload')) { await gpuLoad(Number(q.get('gpuload'))); await sleep(Number(q.get('loadlead') || 6000)); }
+
+if (scenario) {
+	log('scenario', scenario);
+	await { race, hidden, abort, mirror, preview, crops }[scenario]();
+	log('scenario done', scenario, 'failures', fails);
+	log('DONE');
+} else {
+	let lastState = -1;
+	log('start', location.search);
+	const t0 = performance.now();
+	cam.start();
+	const timer = setInterval(() => {
+		const s = state();
+		if (s !== lastState) { lastState = s; log('state', names[s], 'error', views.i32[1], 'percent', views.i32[2], 't', Math.round(performance.now() - t0)); }
+		if (s === STATE.Error || (performance.now() - t0) / 1000 > seconds) {
+			clearInterval(timer);
+			log('final', JSON.stringify({ state: names[s], error: views.i32[1], frames: views.i32[3], conf: views.f32[6], solveMs: views.f32[7], latencyMs: views.f32[8], fps: views.f32[9], grabMs: views.f32[10] }));
+			cam.stop();
+			log('DONE');
+		}
+	}, 100);
+}
+</script>

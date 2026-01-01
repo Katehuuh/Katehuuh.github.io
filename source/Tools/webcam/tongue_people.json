@@ -1,0 +1,56 @@
+{
+ "_doc": "Clips of the same person (by eye, cycle 7): the tongue head is scored by folds of whole people (Tools/webcam/tongue_clip.py head --people). A clip not listed is its own person.",
+ "person_01": [
+  "8626641",
+  "8626642",
+  "8626652",
+  "8627831",
+  "8627835"
+ ],
+ "greybeard": [
+  "7320080",
+  "7320151"
+ ],
+ "person_02": [
+  "8724231",
+  "8724234",
+  "8724306",
+  "8724311",
+  "8724360",
+  "8724361",
+  "8724418",
+  "8724456"
+ ],
+ "person_03": [
+  "8724245",
+  "8724302",
+  "8724359",
+  "8724422",
+  "8724461"
+ ],
+ "person_04": [
+  "8724210",
+  "8724226",
+  "8724305"
+ ],
+ "person_05": [
+  "8724216",
+  "8724299"
+ ],
+ "person_06": [
+  "6974184",
+  "6974188"
+ ],
+ "person_07": [
+  "6524809",
+  "6524811"
+ ],
+ "person_08": [
+  "8627755",
+  "8628500"
+ ],
+ "person_09": [
+  "rolled_lead",
+  "real_human"
+ ]
+}

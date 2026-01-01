@@ -1,0 +1,71 @@
+{
+ "about": "P3 validation faces: a Creator preset each, with tone, face texture index and makeup changes. The same 'set' paths drive the game (mwh.set <path> <value>) and the editor's reference (MwhCreatorData -Mode=Reference).",
+ "faces": [
+  {
+   "name": "ada",
+   "preset": "Ada",
+   "set": {}
+  },
+  {
+   "name": "bo_tone",
+   "preset": "Bo",
+   "set": {
+    "SkinSettings.Skin.U": "0.25",
+    "SkinSettings.Skin.V": "0.55",
+    "SkinSettings.Skin.FaceTextureIndex": "47",
+    "MakeupSettings.Lips.Type": "Natural",
+    "MakeupSettings.Lips.Color": "(R=0.35,G=0.06,B=0.08,A=1.0)"
+   }
+  },
+  {
+   "name": "lorenzo_freckles",
+   "preset": "Lorenzo",
+   "set": {
+    "SkinSettings.Skin.U": "0.62",
+    "SkinSettings.Skin.V": "0.3",
+    "SkinSettings.Skin.FaceTextureIndex": "101",
+    "SkinSettings.Freckles.Mask": "Type2",
+    "SkinSettings.Freckles.Strength": "0.6",
+    "SkinSettings.Freckles.Density": "0.7",
+    "SkinSettings.Accents.Cheeks.Redness": "0.8",
+    "SkinSettings.Accents.Nose.Lightness": "0.3"
+   }
+  },
+  {
+   "name": "zuri_makeup",
+   "preset": "Zuri",
+   "set": {
+    "SkinSettings.Skin.FaceTextureIndex": "7",
+    "MakeupSettings.Foundation.bApplyFoundation": "True",
+    "MakeupSettings.Foundation.Color": "(R=0.17,G=0.075,B=0.045,A=1.0)",
+    "MakeupSettings.Foundation.Intensity": "0.6",
+    "MakeupSettings.Eyes.Type": "CatEye",
+    "MakeupSettings.Eyes.PrimaryColor": "(R=0.02,G=0.02,B=0.05,A=1.0)",
+    "MakeupSettings.Blush.Type": "Apple",
+    "MakeupSettings.Blush.Intensity": "0.55",
+    "MakeupSettings.Lips.Type": "Hollywood"
+   }
+  },
+  {
+   "name": "sunita_eyes",
+   "preset": "Sunita",
+   "set": {
+    "SkinSettings.Skin.U": "0.45",
+    "SkinSettings.Skin.V": "0.8",
+    "SkinSettings.Skin.FaceTextureIndex": "133",
+    "EyesSettings.EyeLeft.Iris.IrisPattern": "Iris007",
+    "EyesSettings.EyeRight.Iris.IrisPattern": "Iris007",
+    "EyesSettings.EyeLeft.Iris.PrimaryColorU": "0.15",
+    "EyesSettings.EyeRight.Iris.PrimaryColorU": "0.15",
+    "EyesSettings.EyeLeft.Iris.PrimaryColorV": "0.4",
+    "EyesSettings.EyeRight.Iris.PrimaryColorV": "0.4",
+    "EyesSettings.EyeLeft.Sclera.bUseCustomTint": "True",
+    "EyesSettings.EyeRight.Sclera.bUseCustomTint": "True",
+    "EyesSettings.EyeLeft.Sclera.Tint": "(R=0.9,G=0.85,B=0.8,A=1.0)",
+    "EyesSettings.EyeRight.Sclera.Tint": "(R=0.9,G=0.85,B=0.8,A=1.0)",
+    "HeadModelSettings.Eyelashes.Type": "LongCurl",
+    "MakeupSettings.Eyes.Type": "PandaSmudge"
+   }
+  }
+ ]
+}

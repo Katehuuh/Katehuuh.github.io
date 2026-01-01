@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><title>webcam networks bench</title>
+<script type="module">
+// The face networks alone (no game, no camera), served beside Content/MwhWebcam's files. Per network and variant:
+//   wall: one run with its outputs read back (median), cpu: the time inside run() with inputs and outputs on the GPU,
+//   thru: 30 runs sent back to back on the GPU and waited for once, per run (about the GPU time when it exceeds cpu).
+//   ?runs=40  ?nets=HeadPoseTracker,GenericRigSolver,FaceDetector
+//   ?variants=base,nhwc,nchw,capture,cpu   (base: the page's options; nhwc/nchw: the WebGPU provider's preferred layout; capture: graph
+//                                           capture, all outputs on the GPU; cpu: the wasm provider)
+//   ?verbose=1 (onnxruntime's node placement lines)
+// Console: BENCH <json> per network and variant, then BENCH DONE.
+const q = new URLSearchParams(location.search);
+const RUNS = Number(q.get('runs') || 40);
+const variants = (q.get('variants') || 'base,nhwc,nchw,capture').split(',');
+const base = new URL('./', location.href).href;
+const log = (...a) => console.log('BENCH', ...a);
+const ort = await import(base + 'ort.jspi.min.mjs');
+ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false;
+ort.env.wasm.wasmPaths = { mjs: base + 'ort-wasm-simd-threaded.jspi.mjs', wasm: base + 'ort-wasm-simd-threaded.jspi.wasm' };
+if (q.get('verbose') === '1') ort.env.logLevel = 'verbose';
+const allNets = { HeadPoseTracker: [256, 256], GenericRigSolver: [256, 512], FaceDetector: [300, 300] };
+const nets = Object.fromEntries(Object.entries(allNets).filter(([n]) => !q.get('nets') || q.get('nets').split(',').includes(n)));
+const bytes = {};
+for (const n of Object.keys(nets)) bytes[n] = new Uint8Array(await (await fetch(base + n + '.onnx')).arrayBuffer());
+const med = (v) => { const s = v.slice().sort((a, b) => a - b); return s.length ? +s[Math.floor(s.length / 2)].toFixed(2) : 0; };
+let device = null, inputs = {};
+for (const variant of variants) {
+	for (const [name, [w, h]] of Object.entries(nets)) {
+		const ep = variant === 'cpu' ? 'wasm' : variant === 'nhwc' || variant === 'nchw' ? { name: 'webgpu', preferredLayout: variant.toUpperCase() } : 'webgpu';
+		const opt = { executionProviders: [ep], graphOptimizationLevel: 'all', logSeverityLevel: q.get('verbose') === '1' ? 0 : 3, logVerbosityLevel: 0 };
+		if (variant !== 'cpu') opt.preferredOutputLocation = 'gpu-buffer';
+		if (variant === 'capture') opt.enableGraphCapture = true;
+		let s;
+		try { s = await ort.InferenceSession.create(bytes[name], opt); } catch (e) { log(JSON.stringify({ variant, name, error: String(e).slice(0, 300) })); continue; }
+		const data = new Float32Array(3 * w * h).map(() => Math.random() - 0.5);
+		let feeds;
+		if (variant === 'cpu') feeds = { input: new ort.Tensor('float32', data, [1, 3, h, w]) };
+		else {
+			// (each session can have its own device: the input buffer is made on the one of this session)
+			let d = ort.env.webgpu.device; if (d && d.then) d = await d;
+			if (d !== device) { device = d; inputs = {}; }
+			if (!inputs[name]) {
+				inputs[name] = device.createBuffer({ size: data.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC });
+				device.queue.writeBuffer(inputs[name], 0, data);
+			}
+			feeds = { input: ort.Tensor.fromGpuBuffer(inputs[name], { dataType: 'float32', dims: [1, 3, h, w] }) };
+		}
+		const wall = [], cpu = [];
+		let thru = 0;
+		try {
+			for (let i = 0; i < RUNS; i++) {
+				const t = performance.now();
+				const o = await s.run(feeds);
+				const c = performance.now() - t;
+				for (const k of Object.keys(o)) { if (o[k].location === 'gpu-buffer') await o[k].getData(true); else o[k].data; }
+				wall.push(performance.now() - t); cpu.push(c);
+			}
+			if (variant !== 'cpu') {
+				await device.queue.onSubmittedWorkDone();
+				const t = performance.now();
+				const outs = [];
+				for (let i = 0; i < 30; i++) { const o = await s.run(feeds); if (variant !== 'capture') for (const k of Object.keys(o)) o[k].dispose(); else outs.push(o); }
+				await device.queue.onSubmittedWorkDone();
+				thru = (performance.now() - t) / 30;
+			}
+		} catch (e) { log(JSON.stringify({ variant, name, error: 'run: ' + String(e).slice(0, 300) })); s.release(); continue; }
+		log(JSON.stringify({ variant, name, runs: RUNS, wall_med: med(wall.slice(5)), cpu_med: med(cpu.slice(5)), thru: +thru.toFixed(2) }));
+		s.release();
+	}
+}
+log('DONE');
+</script>

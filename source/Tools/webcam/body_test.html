@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><title>webcam full body test</title>
+<script type="module">
+// Test page for Web/mwh-webcam.mjs's Full body outside the game (Docs/MOCAP_ROUND.md): the same module and shared-memory layout, Chrome's
+// fake camera. Served from a folder with Content/MwhWebcam's files. Starts the webcam with Full body (?body=0: face only, then Full body
+// turned on after ?switch= seconds), logs the module's trace (WEBCAM B / F lines) and BODYTEST lines with both states each second, a check
+// of the body block's sequence count, and BODYTEST DONE after ?seconds=. ?gpuload=N: a stand-in for the game's GPU work (N ms a frame).
+import { create, STATE, BODY_STATE } from './mwh-webcam.mjs';
+const q = new URLSearchParams(location.search);
+const seconds = Number(q.get('seconds') || 25);
+const sab = new SharedArrayBuffer(65536);
+const views = { i32: new Int32Array(sab), f32: new Float32Array(sab), u8: new Uint8Array(sab) };
+const cam = create({ mem: () => views, box: 0, base: new URL('./', location.href).href, trace: true, mirror: true, body: q.get('body') !== '0', maxFps: 30, calibrationMs: 1000 });
+const log = (...a) => console.log('BODYTEST', ...a);
+const B = 4096;
+let torn = 0, reads = 0;
+// (the game's reading: a copy between two equal even counts)
+setInterval(() => {
+	const s1 = Atomics.load(views.i32, B);
+	if (s1 & 1) return;
+	const copy = views.f32.slice(B + 16, B + 532);
+	const s2 = Atomics.load(views.i32, B);
+	reads++;
+	if (s1 !== s2) torn++;
+	void copy;
+}, 4);
+const gpuload = Number(q.get('gpuload') || 0);
+if (gpuload > 0 && navigator.gpu) {
+	const adapter = await navigator.gpu.requestAdapter(); const device = await adapter.requestDevice();
+	const c = document.createElement('canvas'); c.width = 3840; c.height = 2160; c.style.cssText = 'width:200px;height:112px'; document.body.appendChild(c);
+	const ctx = c.getContext('webgpu'); ctx.configure({ device, format: navigator.gpu.getPreferredCanvasFormat() });
+	const module = device.createShaderModule({ code: `@vertex fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f { let p = array(vec2f(-1,-1), vec2f(3,-1), vec2f(-1,3)); return vec4f(p[i], 0, 1); }
+		@group(0) @binding(0) var<uniform> n: u32;
+		@fragment fn fs(@builtin(position) p: vec4f) -> @location(0) vec4f { var x = p.x * 0.001; for (var i = 0u; i < n; i++) { x = fract(sin(x * 12.9898 + f32(i)) * 43758.5453); } return vec4f(x, x, x, 1); }` });
+	const pipeline = device.createRenderPipeline({ layout: 'auto', vertex: { module, entryPoint: 'vs' }, fragment: { module, entryPoint: 'fs', targets: [{ format: navigator.gpu.getPreferredCanvasFormat() }] } });
+	const ub = device.createBuffer({ size: 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+	device.queue.writeBuffer(ub, 0, new Uint32Array([gpuload * 12]));
+	const bg = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: ub } }] });
+	const frame = () => { const e = device.createCommandEncoder(); const p = e.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store' }] }); p.setPipeline(pipeline); p.setBindGroup(0, bg); p.draw(3); p.end(); device.queue.submit([e.finish()]); requestAnimationFrame(frame); };
+	requestAnimationFrame(frame);
+}
+const t0 = performance.now();
+cam.start();
+const sw = q.get('switch');
+if (sw !== null) setTimeout(() => { log('SWITCH body on'); cam.setBody(true); }, Number(sw) * 1000);
+const off = q.get('off');
+if (off !== null) setTimeout(() => { log('SWITCH body off'); cam.setBody(false); }, Number(off) * 1000);
+const name = (o, v) => Object.keys(o).find((k) => o[k] === v);
+// ?shots=a,b: the hands' picture (the pose worker's 512 x 256 cut) drawn on the page, then the page's picture
+const shotCanvas = document.createElement('canvas'); shotCanvas.width = 1024; shotCanvas.height = 512; document.body.appendChild(shotCanvas);
+for (const s of (q.get('shots') || '').split(',').filter(Boolean).map(Number)) setTimeout(async () => {
+	const bm = await cam.debugBodyCrop();
+	if (bm) { shotCanvas.getContext('2d').drawImage(bm, 0, 0, 1024, 512); bm.close(); }
+	console.log('HARNESS SHOT crop_' + s);
+}, s * 1000);
+const tick = setInterval(() => {
+	const f = cam.status(), b = cam.bodyStatus();
+	log(JSON.stringify({ t: Math.round((performance.now() - t0) / 100) / 10, face: name(STATE, f.state), faceFrames: f.frames, body: name(BODY_STATE, b.state), bodyErr: b.error,
+		bodyFrames: b.frames, bodyFps: +b.fps.toFixed(1), pct: views.i32[B + 3], hands: views.i32[B + 9], torn, reads }));
+}, 1000);
+setTimeout(() => { clearInterval(tick); cam.stop(); setTimeout(() => { const b = cam.bodyStatus(); log('AFTER STOP ' + JSON.stringify({ body: name(BODY_STATE, b.state), seq: views.i32[B] })); log('DONE'); }, 300); }, seconds * 1000);
+</script>

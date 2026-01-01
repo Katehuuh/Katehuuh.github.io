@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><title>body tracker bench</title>
+<style>body{margin:0;background:#222}#wrap{position:relative;width:960px}video,canvas{position:absolute;left:0;top:0;width:960px;height:540px}</style>
+<div id="wrap"><video id="v" muted playsinline autoplay></video><canvas id="c" width="960" height="540"></canvas></div>
+<script type="module">
+// Test page for the body worker of Web/mwh-webcam.mjs (Docs/MOCAP_ROUND.md) outside the game, on Chrome's FAKE camera (a video file).
+// Served from a folder with mwh-webcam.mjs and mp/ (vision_bundle.mjs, wasm/vision_wasm_module_internal.{js,wasm}, holistic_landmarker.task).
+// Logs BODY {...} per solved frame (the worker's time, found, hands, frame-to-result ms), draws the points over the picture, takes
+// shots at ?shots= seconds (HARNESS SHOT), then BODY SUMMARY and BODY DONE after ?seconds=.
+const q = new URLSearchParams(location.search);
+const seconds = Number(q.get('seconds') || 20);
+const shots = (q.get('shots') || '').split(',').filter(Boolean).map(Number);
+const v = document.getElementById('v'), c = document.getElementById('c'), g = c.getContext('2d');
+const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+v.srcObject = stream; await v.play();
+const get = async (n, kind) => { const r = await fetch('./' + n, { cache: 'no-store' }); if (!r.ok) throw new Error(n + ' ' + r.status); return kind === 'text' ? r.text() : r.arrayBuffer(); };
+const t0 = performance.now();
+const [lib, loader, wasm, model] = await Promise.all([get('mp/vision_bundle.mjs', 'text'), get('mp/wasm/vision_wasm_module_internal.js', 'text'),
+	get('mp/wasm/vision_wasm_module_internal.wasm'), get('mp/' + (q.get('model') || 'holistic_landmarker.task'))]);
+console.log('BODY files ' + Math.round(performance.now() - t0) + ' ms');
+const w = new Worker('./mwh-webcam.mjs', { type: 'module', name: 'mwh-webcam-body' });
+const stats = { n: 0, found: 0, hands: [0, 0], ms: [], lat: [], gaps: [], wristErr: [[], []] };
+let last = 0, tStart = 0;
+const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28], [27, 31], [28, 32], [0, 7], [0, 8]];
+function draw(m) {
+	g.clearRect(0, 0, 960, 540);
+	if (!m.found) return;
+	g.lineWidth = 3; g.strokeStyle = '#0f0'; g.fillStyle = '#ff0';
+	const P = (i) => [m.image[i * 4] * 960, m.image[i * 4 + 1] * 540];
+	for (const [a, b] of BONES) { g.beginPath(); g.moveTo(...P(a)); g.lineTo(...P(b)); g.stroke(); }
+	for (let s = 0; s < 2; s++) {
+		if (!m.handOk[s]) continue;
+		g.fillStyle = s ? '#f0f' : '#0ff';
+		for (let i = 0; i < 21; i++) { g.beginPath(); g.arc(m.handImage[(s * 21 + i) * 3] * 960, m.handImage[(s * 21 + i) * 3 + 1] * 540, 2.5, 0, 7); g.fill(); }
+	}
+}
+w.onmessage = (e) => {
+	const m = e.data;
+	if (m.type === 'log') console.log('BODY worker', m.text);
+	else if (m.type === 'error') console.log('BODY ERROR', m.text);
+	else if (m.type === 'ready') {
+		console.log('BODY ready ' + Math.round(performance.now() - t0) + ' ms');
+		const proc = new MediaStreamTrackProcessor({ track: stream.getVideoTracks()[0].clone(), maxBufferSize: 1 });
+		w.postMessage({ type: 'frames', readable: proc.readable }, [proc.readable]);
+		tStart = performance.now();
+		for (const s of shots) setTimeout(() => console.log('HARNESS SHOT body_' + s), s * 1000);
+		setTimeout(done, seconds * 1000);
+	} else if (m.type === 'body') {
+		const now = performance.timeOrigin + performance.now();
+		stats.n++; stats.ms.push(m.ms); stats.lat.push(now - m.cap);
+		if (last) stats.gaps.push(now - last);
+		last = now;
+		if (m.found) {
+			stats.found++;
+			for (let s = 0; s < 2; s++) if (m.handOk[s]) {
+				stats.hands[s]++;
+				// (the hand's wrist in the picture against the body's wrist point of the same side: whether "left" is the person's left)
+				const wi = s ? 16 : 15;
+				stats.wristErr[s].push(Math.hypot(m.handImage[s * 63] - m.image[wi * 4], m.handImage[s * 63 + 1] - m.image[wi * 4 + 1]));
+			}
+		}
+		draw(m);
+		if (q.get('trace') === '1') console.log('BODY F ' + JSON.stringify({ t: Math.round(now - performance.timeOrigin - tStart), ms: +m.ms.toFixed(1), found: m.found, h: m.handOk,
+			hipY: m.found ? +((m.image[23 * 4 + 1] + m.image[24 * 4 + 1]) / 2).toFixed(4) : null, ankY: m.found ? +Math.max(m.image[27 * 4 + 1], m.image[28 * 4 + 1]).toFixed(4) : null }));
+	}
+};
+w.onerror = (e) => console.log('BODY ERROR worker', e.message);
+w.postMessage({ type: 'init', kind: q.get('kind') || 'holistic', gpu: q.get('gpu') === '1', lib, loader, wasm, model, maxFps: Number(q.get('fps') || 30) }, [wasm, model]);
+function pct(a, p) { const s = [...a].sort((x, y) => x - y); return s.length ? +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1) : null; }
+function done() {
+	const secs = (performance.now() - tStart) / 1000;
+	const mean = (a) => a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : null;
+	console.log('BODY SUMMARY ' + JSON.stringify({ seconds: +secs.toFixed(1), fps: +(stats.n / secs).toFixed(1), found: stats.found, hands: stats.hands,
+		ms: { med: pct(stats.ms, 0.5), p95: pct(stats.ms, 0.95), max: pct(stats.ms, 1) }, latency: { med: pct(stats.lat, 0.5), p95: pct(stats.lat, 0.95) },
+		gap: { med: pct(stats.gaps, 0.5), p95: pct(stats.gaps, 0.95), max: pct(stats.gaps, 1), min1s: Math.min(...windowFps(stats)) }, wristErr: [mean(stats.wristErr[0]), mean(stats.wristErr[1])] }));
+	console.log('BODY DONE');
+}
+// the lowest frame rate over any one-second window
+function windowFps(s) { const out = []; let t = 0, k = 0; const ends = []; for (const gp of s.gaps) { t += gp; ends.push(t); } for (let i = 0; i < ends.length; i++) { while (ends[i] - ends[k] > 1000) k++; if (ends[i] > 1000) out.push(i - k); } return out.length ? out : [0]; }
+</script>
