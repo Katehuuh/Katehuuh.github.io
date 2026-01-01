@@ -3,7 +3,7 @@
 The guide solver of the grooms, on the CPU (`UMwhHairSimComponent` feeds a `UGroomComponent`'s guides). Its sub-step is Epic's Niagara groom solver
 operation by operation (stretch, an angular spring per edge, collision with friction, a velocity grid). Since cycle 8 it does NOT hold the style the way
 Epic's solver does, and that is on purpose: side by side with the Creator the hair rests nearer to the groomed shape and moves differently.
-The public source set has stand-ins for the solver itself (`MwhHairGroupSim`) and for the builder of its asset, which simulate nothing; this note describes the published build.
+The solver itself (`MwhHairGroupSim`, `MwhHairWide.h`) and the builder of its asset follow Epic's code and are under Epic's terms, not under the MIT licence.
 
 ## Where the solver leaves Epic's way, and why (measured, cycle 8)
 

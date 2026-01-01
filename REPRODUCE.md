@@ -1,11 +1,11 @@
 # Rebuilding MetaWebHuman from a fresh UE 5.9 install
 
 MetaWebHuman is the MetaHuman Creator running locally in the browser (UE 5.9 Preview 2, Wasm + WebGPU, desktop tier). This guide
-rebuilds it. It contains no engine source: every engine file is named as "take `<path>` from your install", and the two steps that
+rebuilds it. To change only the program (the interface, a tool, a solver) and keep the published assets, read sections 1 to 4, then 10: no login, no bake, no cook.
+Every engine file is named as "take `<path>` from your install", and the two steps that
 copy engine code (`MwhCore`, and one hair shader) are scripts that run on your machine and whose output you never publish.
 
-Everything we wrote is in `source/` of this branch, except the files that follow engine-internal code or Epic's material graphs step by step (the hair solver, its asset builder,
-the hair voxel passes, the exported base colours, the fabric of the clothes): those are in the published build only, and `source/` holds small stand-ins for them (section 3). Copy its contents into
+Everything we wrote is in `source/` of this branch; section 3 names the files in it that follow Epic's code. Copy its contents into
 an empty folder (the project folder, `<P>` below). The code in `source/` is under the MIT licence (`LICENSE`); that grant does not cover Epic's content, data or marks.
 
 **What is tested and what is a record.** Sections 1 to 4 were followed literally on a clean folder (section 9). Sections 5 to 7 are the commands in the order we ran them,
@@ -65,16 +65,9 @@ for the rig and the body fit, lower memory, lazy fixed bodies, the LOD0-only eva
 - **Never publish `Plugins\MwhCore`.** It is Epic's source with our patches. Keep it out of any repository you push (the `.gitignore` of `source/` lists it).
 - **How it patches.** `patch_once(file, old, new)` replaces one stated fragment of the copied source (a line or two) and stops with `patch '<name>' not found` when it does not occur exactly once.
 
-**The files that are not here.** Two plugins, `MwhHairSim` (a CPU stand-in for the engine's groom solver) and `MwhHairVoxels` (the hair shadow's voxel passes), contain six files that follow
-engine-internal code step by step: `MwhHairGroupSim.cpp/.h`, `MwhHairWide.h`, `MwhHairSimAssetBuilder.cpp`, `MwhHairVoxelsPasses.cpp` and `HairVoxelResolve.usf`. Three more follow the graphs of Epic's materials:
-`MwhExportBake.cpp` (the base colours and sheen maps of the DCC export), `MwhLegacyFabric.hlsl` and `MwhLegacyJeans.hlsl` (the clothes' fabric). They are in the published build (compiled), not in `source/`, which has stubs with
-the same interface in their place. With them no hair group is simulated (the grooms are drawn in the animated pose), the plugin fills no hair voxels (the engine's own hair shadow is used), the DCC export leaves
-those maps out and its message names them, and the clothes wear a plainer fabric. Four functions in two other files, `MwhMeshBuffers.cpp` (`SetWideSkinWeightOverride`, `MakeWideSkinWeights`, the search in `FindSeams`)
-and `MwhGarmentComponent.cpp` (`SimulateClothNow`), follow the engine's own too and have short bodies here that do nothing: a garment then keeps only as many skin influences as its mesh was cooked with, no seam tables
-are made, and a cloth that starts again settles more slowly. A reader who wants the
-published behaviour writes those parts against the engine's own code and materials, or does without.
+**The files that follow Epic's code.** the hair solver (`MwhHairGroupSim.cpp/.h`, `MwhHairWide.h`), its asset builder (`MwhHairSimAssetBuilder.cpp`), the hair voxel passes (`MwhHairVoxelsPasses.cpp`, `HairVoxelResolve.usf`), the exported base colours (`MwhExportBake.cpp`), the fabric of the clothes (`MwhLegacyFabric.hlsl`, `MwhLegacyJeans.hlsl`), and the functions marked "follows Epic's own" in `MwhMeshBuffers.cpp` and `MwhGarmentComponent.cpp`. They are complete, as the published build has them; they are adapted from Epic's code, so Epic's terms apply to them and not the MIT licence.
 
-The hair voxel plugin does the same with one engine shader: its pre-build step runs `Plugins\MwhHairVoxels\Tools\generate_shaders.py`
+The hair voxel plugin makes one more file from an engine shader: its pre-build step runs `Plugins\MwhHairVoxels\Tools\generate_shaders.py`
 on `<E>\Engine\Shaders\Private\HairStrands\HairStrandsVoxelRasterCompute.usf` (each edit must match a stated number of times, else the
 build stops) and writes the copy beside the plugin's shaders. That copy is generated and never committed either.
 
@@ -316,8 +309,8 @@ Set `.gitattributes` to `* -text` on the data branch and `core.autocrlf=false` i
 
 ## 9. What was checked
 
-**Sections 1 to 4** were followed literally on a clean folder that held only the files of `source/` as they are here: `make_mwhcore.py` made `Plugins\MwhCore` (497 files, byte for byte the project's own), and the Win64 editor target and the Wasm Shipping module built without errors, with the stand-ins of section 3 in
-place. The module built that way was not cooked for or played. The published build is made from the project's own files, which have the files of section 3 themselves.
+**Sections 1 to 4** were followed literally on a clean folder that held only the files of `source/` as they are here: `make_mwhcore.py` made `Plugins\MwhCore` (497 files, byte for byte the project's own), and the Wasm Shipping module built without errors.
+**Section 10** was done with that module: it took the place of the published one, and the page ran with the assets that were online.
 
 **Section 6 from an empty `Content`** was followed once, with an earlier and longer list and the cloud bakes that were there: about 2 h of commandlet and native time, then a full cook (5,504 packages, 18 min) and its publish (13 min).
 All 4,958 `/Game` packages of the cook before it were there again, and 418 of its 531 published files were byte for byte the same. The others differ in the GUIDs the editor makes at each save, in uninitialised memory that the engine
@@ -325,3 +318,42 @@ writes into the lighting levels, in the order of the groom library's parameter t
 Rows 12b to 12f and the shorter row 8 are younger: they were run on content that was there.
 
 **Section 7:** its layout was loaded in Chrome from two local servers that behave like the two hosts (`Tools\staged_cold.ps1`).
+
+## 10. A small fix: only the program, none of the assets
+
+The whole program (the interface, the tools, the solvers, everything in C++) is one file, `MetaWebHuman-Wasm-Shipping.wasm` (155 MB, 33 MB as stored), with a small `.js` beside it. The assets are the other 8.4 GB, in files of their own.
+So a change of the code needs neither the assets nor a cook: build the module, put its two files in the place of the old ones, and push about 34 MB. What it takes: this engine build and emscripten (section 1), sections 2 to 4, node.
+
+```powershell
+$repo = 'https://github.com/<user>/<repo>.git'
+# the branch without the 8.4 GB (git fetches a file only when it is asked for), and the page
+git clone --depth 1 --filter=blob:none --no-checkout -b <data branch> $repo data
+git -C data config core.autocrlf false ; git -C data sparse-checkout set source ; git -C data checkout
+git clone --depth 1 --filter=blob:none --no-checkout $repo site
+git -C site config core.autocrlf false ; git -C site sparse-checkout set --skip-checks 'demos/[SHOW]-metahuman' ; git -C site checkout
+
+# copy data\source to <P>, write Tools\local_paths.json (section 2), make MwhCore (section 3), change what you want, then
+Tools\build_web_module.ps1 -Config Shipping
+python -I Tools\web_publish.py swap-code --page 'site\demos\[SHOW]-metahuman' --binaries Binaries\Wasm --web Web --out-page new\page --out-data new\data
+
+# look at it before the push: the new program from this machine, every asset from the published commit
+node Tools\swap_view.mjs --page new\page --data new\data --port 8080          # then open http://localhost:8080/ in Chrome
+```
+
+Then push it, the data first, because the page names the data's commit:
+
+```powershell
+Copy-Item new\data\* data\data-1\ -Recurse -Force
+git -C data add --sparse data-1 source ; git -C data commit -m 'update' ; git -C data push
+$sha = git -C data rev-parse HEAD
+python -I Tools\web_publish.py pin --page new\page --data-base-url "https://raw.githubusercontent.com/<user>/<repo>/$sha/data-1/"
+robocopy new\page 'site\demos\[SHOW]-metahuman' /E          # (its exit code 1 means: files copied)
+git -C site add demos ; git -C site commit -m 'update' ; git -C site push
+```
+
+Push on top of the branch, never a new history: what is online already is then not sent again (one push of everything is over GitHub's limit).
+
+- **The page's own scripts** (`Web/mwh-*.js`, the worker) need no build at all: `swap-code --web Web` without `--binaries` puts them in place.
+- **This works for** the interface, the tools, the webcam, the hair, cloth and tissue solvers, the export, console switches: anything that is code.
+- **It does not work for** an asset, a material or a shader, and not for a change of the saved properties (`UPROPERTY`) of a class an asset is made of, or of such a class' name: the published assets are cooked for the classes as they are. Those need section 6 for that asset, and a cook.
+- **The engine must be the same build.** Another one cannot read these assets.

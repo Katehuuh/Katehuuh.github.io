@@ -13,7 +13,8 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTH
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-What this licence does not cover: everything in data-1/ and everything the scripts in source/ read from or generate out of an Unreal Engine install or
+What this licence does not cover: the files in source/ whose first line says that they follow Epic's code, and the functions in it marked "follows Epic's own"
+(adapted from Unreal Engine, Epic Games' terms apply); everything in data-1/ and everything the scripts in source/ read from or generate out of an Unreal Engine install or
 Epic Games' MetaHuman content (including the generated Plugins/MwhCore). Those stay under Epic Games' terms (the Unreal Engine End User License
 Agreement and the MetaHuman terms), and "Unreal Engine" and "MetaHuman" are marks of Epic Games. The third-party parts the page ships are listed, with
 their licences, in THIRD_PARTY_NOTICES.md.

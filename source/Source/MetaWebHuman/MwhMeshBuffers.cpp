@@ -76,7 +76,32 @@ void MwhMesh::FindSeams(const FSkeletalMeshRenderData& RenderData, const TArray<
 			{
 				continue;
 			}
-			// (the public source set finds no seams here: the search follows the engine's own. GiveSeams then makes no tables)
+			// (follows Epic's own: MeshUtilities.cpp, UpdateOverlappingVertices)
+			// (as the engine's builder finds them, MeshUtilities.cpp, UpdateOverlappingVertices: sorted by height, each pair entered both ways)
+			TMap<int32, TArray<int32>>& Twins = Out[LodIndex][SectionIndex];
+			Order.Reset(Num);
+			for (int32 Vertex = 0; Vertex < Num; ++Vertex)
+			{
+				Order.Add(Vertex);
+			}
+			Order.Sort([&Positions, Base](int32 A, int32 B) { return Positions[Base + A].Z < Positions[Base + B].Z; });
+			for (int32 I = 0; I < Num; ++I)
+			{
+				const FVector3f& P = Positions[Base + Order[I]];
+				for (int32 J = I + 1; J < Num; ++J)
+				{
+					const FVector3f& Q = Positions[Base + Order[J]];
+					if (Q.Z - P.Z > UE_THRESH_POINTS_ARE_SAME)
+					{
+						break;
+					}
+					if (P.Equals(Q, UE_THRESH_POINTS_ARE_SAME))
+					{
+						Twins.FindOrAdd(Order[I]).Add(Order[J]);
+						Twins.FindOrAdd(Order[J]).Add(Order[I]);
+					}
+				}
+			}
 		}
 	}
 }
@@ -320,14 +345,85 @@ namespace MwhMeshImpl
 
 bool MwhMesh::SetWideSkinWeightOverride(USkinnedMeshComponent* Component, int32 LodIndex, const TArray<FSkelMeshSkinWeightInfo>& Weights, int32 MaxInfluences)
 {
-	// (not in the public source set: it follows the engine's own function. The caller then uses that one, which keeps as many influences as the mesh was cooked with)
-	return false;
+	// (follows Epic's own: SkinnedMeshComponent.cpp, SetSkinWeightOverride)
+	// (the engine's SetSkinWeightOverride, step by step, with one change: the buffer's influence count)
+	FSkeletalMeshRenderData* RenderData = Component ? Component->GetSkeletalMeshRenderData() : nullptr;
+	if (!RenderData || !RenderData->LODRenderData.IsValidIndex(LodIndex))
+	{
+		return false;
+	}
+	Component->InitLODInfos();
+	if (!Component->LODInfo.IsValidIndex(LodIndex))
+	{
+		return false;
+	}
+	FSkeletalMeshLODRenderData& LodData = RenderData->LODRenderData[LodIndex];
+	if (Weights.Num() < int32(LodData.GetNumVertices()))
+	{
+		return false;
+	}
+	FSkelMeshComponentLODInfo& Info = Component->LODInfo[LodIndex];
+	if (Info.OverrideSkinWeights)
+	{
+		Info.ReleaseOverrideSkinWeightsAndBlock();
+	}
+	Info.OverrideSkinWeights = MakeWideSkinWeights(LodData, Weights, MaxInfluences).Release();
+	Info.OverrideSkinWeights->BeginInitResources();
+	Component->MarkRenderStateDirty();
+	return true;
 }
 
 TUniquePtr<FSkinWeightVertexBuffer> MwhMesh::MakeWideSkinWeights(const FSkeletalMeshLODRenderData& LodData, const TArray<FSkelMeshSkinWeightInfo>& Weights, int32 MaxInfluences, bool bAsCooked)
 {
-	// (not in the public source set: it follows the engine's own function. The callers then use the engine's SetSkinWeightOverride)
-	return nullptr;
+	// (follows Epic's own: SkinnedMeshComponent.cpp, CreateSkinWeightsArray)
+	TUniquePtr<FSkinWeightVertexBuffer> Out = MakeUnique<FSkinWeightVertexBuffer>();
+	if (Weights.Num() < int32(LodData.GetNumVertices()))
+	{
+		return nullptr;
+	}
+	Out->SetNeedsCPUAccess(true);
+	Out->SetMaxBoneInfluences(FMath::Max<uint32>(uint32(FMath::Clamp(MaxInfluences, 1, int32(MAX_TOTAL_INFLUENCES))), LodData.GetVertexBufferMaxBoneInfluences()));
+	// (a vertex carries the index of each of its bones in its section's bone map. The LOD's own buffer holds 8-bit indices when its cooked vertices name
+	// none past the 256th bone of a map, whatever the map's length: a legacy garment's cooked weights name its first thirty bones, its sections' maps hold
+	// all 342 of the body's, and the body's weights transferred to it name the ones at the map's end. In 8 bits those lose their high bits and the vertex
+	// follows another bone: the hems of trousers went with a hand's fingers. So the override holds 16-bit indices as soon as a map is that long)
+	bool bLongBoneMap = false;
+	for (const FSkelMeshRenderSection& Section : LodData.RenderSections)
+	{
+		bLongBoneMap |= !bAsCooked && Section.BoneMap.Num() > 256;
+	}
+	Out->SetUse16BitBoneIndex(LodData.DoesVertexBufferUse16BitBoneIndex() || bLongBoneMap);
+	// (each section's vertices carry the index of their bone in the section's bone map, 8 bit weights widened to 16)
+	TArray<FSkinWeightInfo> Gpu;
+	Gpu.SetNumZeroed(LodData.GetNumVertices());
+	for (const FSkelMeshRenderSection& Section : LodData.RenderSections)
+	{
+		TMap<int32, int32> SectionBoneOf;
+		for (int32 Index = 0; Index < Section.BoneMap.Num(); ++Index)
+		{
+			SectionBoneOf.Add(Section.BoneMap[Index], Index);
+		}
+		const int32 End = FMath::Min(int32(Section.BaseVertexIndex + Section.NumVertices), Gpu.Num());
+		for (int32 Vertex = int32(Section.BaseVertexIndex); Vertex < End; ++Vertex)
+		{
+			const FSkelMeshSkinWeightInfo& Source = Weights[Vertex];
+			FSkinWeightInfo& Target = Gpu[Vertex];
+			for (int32 Influence = 0; Influence < MAX_TOTAL_INFLUENCES; ++Influence)
+			{
+				const uint16 Weight = uint16((uint32(Source.Weights[Influence]) << 8) | Source.Weights[Influence]);
+				if (Weight > 0)
+				{
+					if (const int32* Found = SectionBoneOf.Find(Source.Bones[Influence]))
+					{
+						Target.InfluenceBones[Influence] = FBoneIndexType(*Found);
+						Target.InfluenceWeights[Influence] = Weight;
+					}
+				}
+			}
+		}
+	}
+	*Out = Gpu;
+	return Out;
 }
 
 namespace

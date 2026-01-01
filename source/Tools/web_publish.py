@@ -19,6 +19,9 @@ Commands (Python 3.10+, standard library only, plus node for zstd; safe to run w
       host and a data host (for example a git branch read through raw URLs pinned to a commit sha).
   pin    --page <folder> --data-base-url URL
       Points a page at its data host (rewrites "base" in ondemand.json; the blocks and their cache keys stay the same).
+  swap-code --page <published page folder> [--binaries <project>/Binaries/Wasm] [--web <project>/Web] --out-page <folder> --out-data <folder>
+      A change of the code alone: the game's module and script (and the page's own scripts) take the place of the published ones. Needs the
+      page folder only, none of the data; --out-data gets the one or two data files to upload over the old ones.
   report --log <serve.py --log-json file> --root <served folder> [--console <run_page console.log>] [--until "<console text>"] [--json out.json]
       Sums a served run: bytes and requests per file, whole-file GETs vs ranges, and (with ondemand.json) bytes per game file,
       the requests that crossed from one part to the next, and the worker's own read/fetch counts from the console.
@@ -1047,6 +1050,112 @@ def pin(args) -> None:
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
+# swap-code
+
+def code_hash(data: bytes) -> str:
+    """The page list's "code" of a module: the sha1 of its sections without the data and the custom ones (the data hold the build time)"""
+    if data[:4] != b"\0asm":
+        die("the .wasm file is not a WebAssembly module")
+    h, pos = hashlib.sha1(), 8
+    while pos < len(data):
+        section, pos = data[pos], pos + 1
+        size = shift = 0
+        while True:
+            b = data[pos]
+            pos += 1
+            size |= (b & 0x7F) << shift
+            shift += 7
+            if not b & 0x80:
+                break
+        if section not in (0, 11):
+            h.update(bytes([section]))
+            h.update(data[pos:pos + size])
+        pos += size
+    return h.hexdigest()
+
+
+def swap_code(args) -> None:
+    page, out_page, out_data = Path(args.page).resolve(), Path(args.out_page).resolve(), Path(args.out_data).resolve()
+    if not (page / "ondemand.json").is_file() or not (page / "wasm-cache.json").is_file():
+        die(f"{page} has no ondemand.json and wasm-cache.json (the page's folder of a published build)")
+    if not args.binaries and not args.web:
+        die("swap-code: --binaries, --web or both")
+    for folder in (out_page, out_data):
+        if folder.exists() and any(folder.iterdir()):
+            die(f"{folder} exists and is not empty")
+    manifest = json.loads((page / "ondemand.json").read_text(encoding="utf-8"))
+    listing = json.loads((page / "wasm-cache.json").read_text(encoding="utf-8"))
+    files, data = manifest["files"], manifest["data"]
+    urls = [u for u in files if CODE_RE.search("/" + u)] if args.binaries else []
+    sources = {u: Path(args.binaries).resolve() / posixpath.basename(u) for u in urls}
+    for u, src in sources.items():   # (all of them before anything is written)
+        if not src.is_file():
+            die(f"{src} is not there: build the module in the published configuration (Shipping)")
+        if u in manifest.get("packed", {}) or len(files[u]["segs"]) != 1 or sum(1 for f in files.values() for s in f["segs"] if s[0] == files[u]["segs"][0][0]) != 1:
+            die(f"{u} shares its data file or is split: publish the whole build")
+    node = find_node()
+    if urls and not node:
+        die("swap-code needs node 22.15 or later (zstd in node:zlib) on the PATH or in NODE")
+    shutil.copytree(page, out_page, dirs_exist_ok=True)
+    out_data.mkdir(parents=True, exist_ok=True)
+    tmpdir = Path(tempfile.mkdtemp(prefix=".od-", dir=out_data))
+    try:
+        for u, src in sources.items():
+            old, index = files[u], files[u]["segs"][0][0]
+            zstd = {"node": node, "level": 19, "min_saving": 0.05, "threads": max(2, min(16, os.cpu_count() or 2)), "shuffles": [0, 2, 4]}
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                e = encode(u, {"size": src.stat().st_size}, src, old["bs"], "auto", 0.10, 6, pool, tmpdir, zstd)
+            if e.stored > GITHUB_HARD_LIMIT:
+                die(f"{u}: {mib(e.stored)} is over GitHub's limit for a file")
+            writer = DataWriter(out_data)
+            name = u + (".odz" if e.z else "")
+            writer.add(name, lambda f, h, e=e: copy_span(e.source, 0, e.stored, f, h))
+            data[index] = writer.files[0]
+            new = {"size": e.size, "sha1": e.sha1, "bs": e.bs, "crc": "".join(f"{c:08x}" for c in e.crcs), "segs": [[index, 0, e.stored]]}
+            if e.z:
+                new.update({"z": e.z, "c": e.stored_sizes}, **({"sh": e.sh} if e.sh else {}))
+            if "ra" in old:
+                new["ra"] = old["ra"]
+            files[u] = new
+            blocks = len(e.crcs)
+            if "startup" in manifest:   # (a shorter module: no start-up entry may name a block that is not there)
+                manifest["startup"] = [[x[0], x[1], min(x[2], blocks - 1)] if x[0] == u else x for x in manifest["startup"] if x[0] != u or x[1] < blocks]
+            for entry in listing:
+                if entry["url"] == u:
+                    entry.update(size=e.size, sha1=e.sha1, br=e.stored if e.z else 0)
+                    if u.endswith(".wasm"):
+                        entry["code"] = code_hash(src.read_bytes())
+            print(f"web_publish: {u}: {mib(e.size)}, stored {mib(e.stored)} -> {out_data / name}")
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+    if urls:
+        manifest["id"] = hashlib.sha1("\n".join(f"{u} {f['sha1']} {f['size']}" for u, f in sorted(files.items())).encode()).hexdigest()
+        (out_page / "ondemand.json").write_text(json.dumps(manifest, separators=(",", ":")), encoding="utf-8")
+        (out_page / "wasm-cache.json").write_text("[\n" + ",\n".join("  " + json.dumps(x) for x in listing) + "\n]\n", encoding="utf-8")
+        zdec = ZstdDecoder(node)
+        try:
+            for u in urls:
+                h = hashlib.sha1()
+                for block in read_file_through_layout(out_data, manifest, u, zdec):
+                    h.update(block)
+                if h.hexdigest() != files[u]["sha1"]:
+                    die(f"{u} does not read back as it was built")
+        finally:
+            zdec.close()
+        print(f"  read back through the new list: {len(urls)} files")
+    if args.web:
+        web = Path(args.web).resolve()
+        for old in sorted(out_page.glob("*.js")):
+            src = web / ("sw_ondemand.js" if old.name == "sw.js" else old.name)
+            if src.is_file():
+                text = src.read_bytes().replace(b"\r\n", b"\n")
+                if text != old.read_bytes().replace(b"\r\n", b"\n"):
+                    old.write_bytes(text)
+                    print(f"web_publish: {old.name}: new")
+    print(f"web_publish: page {out_page}; data files to upload: {sum(1 for p in out_data.rglob('*') if p.is_file())} in {out_data}")
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
 # report
 
 def console_epoch(console: Path | None, until: str | None) -> tuple[float, float] | None:
@@ -1255,6 +1364,13 @@ def main(argv=None) -> None:
     p.add_argument("--inject-isolation", action="store_true", help="set index.html's ue-sw-isolation meta to 1 (a page host that cannot send COOP/COEP)")
     p.add_argument("--description", default=None, help="add <meta name=\"description\"> (and a custom-thumbnail marker) to index.html, for a gallery")
     p.set_defaults(func=pin)
+    w = sub.add_parser("swap-code", help="put a rebuilt module (and the page's scripts) in the place of the published ones; no assets needed")
+    w.add_argument("--page", required=True, help="the published page's folder (index.html, ondemand.json ...)")
+    w.add_argument("--binaries", default=None, help="<project>/Binaries/Wasm with the built module")
+    w.add_argument("--web", default=None, help="<project>/Web: the page's own scripts and the worker")
+    w.add_argument("--out-page", required=True)
+    w.add_argument("--out-data", required=True)
+    w.set_defaults(func=swap_code)
     r = sub.add_parser("report", help="sum a serve.py --log-json run")
     r.add_argument("--log", required=True)
     r.add_argument("--root", required=True, help="the folder serve.py served")

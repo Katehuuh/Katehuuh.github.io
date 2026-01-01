@@ -73,8 +73,62 @@ void UMwhGarmentComponent::OnUpdateTransform(EUpdateTransformFlags UpdateTransfo
 
 bool UMwhGarmentComponent::SimulateClothNow(float DeltaSeconds, TFunctionRef<void(FClothingSimulationContextCommon&)> EditContext, TFunction<void(FClothingSimulationInstance&)> EditInstance)
 {
-	// (not in the public source set: it follows the engine's own functions. A cloth that starts again then settles in the frames' own updates)
-	return false;
+	// (follows Epic's own: SkeletalMeshComponent.cpp, UpdateClothSimulationContext and WritebackClothingSimulationData)
+	check(IsInGameThread());
+	if (GetClothingSimulationInstances().IsEmpty() || !GetSkeletalMeshAsset() || bDisableClothSimulation || IsClothingSimulationSuspended() || DeltaSeconds <= 0.f)
+	{
+		return false;
+	}
+	// (the frame's own update, if it still runs on its task: its result is written back first)
+	WaitForExistingParallelClothSimulation_GameThread();
+	for (FClothingSimulationInstance& Instance : GetClothingSimulationInstances())
+	{
+		if (!Instance.GetClothingSimulation())
+		{
+			continue;
+		}
+		// What USkeletalMeshComponent::UpdateClothSimulationContext does for the frame's own update (it is private): the pose, the teleport that was asked for, the
+		// interactor's changes. Not its test of the root bone for a teleport nor a pending move of the component: those stay the frame's own update's
+		Instance.FillContextAndPrepareTick(this, DeltaSeconds, /*bIsInitialization*/ false);
+		Instance.SyncClothingInteractor();
+		if (IClothingSimulationContext* Context = Instance.GetClothingSimulationContext())
+		{
+			EditContext(*static_cast<FClothingSimulationContextCommon*>(Context));
+		}
+		if (EditInstance)
+		{
+			EditInstance(Instance);
+		}
+		Instance.Simulate();
+	}
+	ClothTeleportMode = EClothingTeleportMode::None;
+	// What USkeletalMeshComponent::WritebackClothingSimulationData does (private there; it runs only for an update that went through the engine's task)
+	const USkinnedMeshComponent* Leader = LeaderPoseComponent.Get();
+	if (Leader && GetLeaderBoneMap().Num() == 0)
+	{
+		CurrentSimulationData.Reset();
+		return true;
+	}
+	for (TPair<int32, FClothSimulData>& Piece : CurrentSimulationData)
+	{
+		Piece.Value.Reset();
+	}
+	for (const FClothingSimulationInstance& Instance : GetClothingSimulationInstances())
+	{
+		if (Instance.GetClothingSimulation())
+		{
+			Instance.AppendSimulationData(CurrentSimulationData, this, Leader);
+		}
+	}
+	for (TMap<int32, FClothSimulData>::TIterator Piece = CurrentSimulationData.CreateIterator(); Piece; ++Piece)
+	{
+		if (Piece.Value().IsReset())
+		{
+			Piece.RemoveCurrent();
+		}
+	}
+	MarkRenderDynamicDataDirty();
+	return true;
 }
 
 void UMwhGarmentComponent::SetClothNormalTriangles(int32 MeshAsset, TConstArrayView<uint32> Corners)

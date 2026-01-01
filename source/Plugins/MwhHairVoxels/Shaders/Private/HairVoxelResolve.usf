@@ -1,0 +1,226 @@
+// Follows Epic's own code or material graph step by step: under Epic's terms (the Unreal Engine EULA), not under this repository's MIT licence (LICENSE).
+// MwhHairVoxels: the passes around the generated scatter (Generated/HairVoxelScatter.usf).
+//
+// The scatter adds hair density (and the opaque flag) into a storage buffer that holds one uint per texel of the engine's
+// voxel page texture, in the texture's own order. Here that buffer is copied into the texture, and the engine's page
+// bookkeeping the plugin cannot reach is rebuilt. No atomic touches a texture in this file.
+
+#include "/Engine/Private/Common.ush"
+#include "/Engine/Private/HairStrands/HairStrandsVoxelPageCommon.ush"
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Opaque depth: the scene depth as it is after the base pass, kept for the opaque injection. The engine injects during
+// its hair pre-pass; by the time the plugin runs, the hair's visibility pass has written the depth of every pixel that
+// hair covers fully into the scene depth, and the surface behind it is gone.
+
+#if SHADER_COPY_DEPTH
+
+Texture2D SceneDepthTexture;
+RWTexture2D<float> OutDepth;
+
+[numthreads(GROUP_SIZE, GROUP_SIZE, 1)]
+void CopyDepthCS(uint3 DispatchThreadId : SV_DispatchThreadID)
+{
+	OutDepth[DispatchThreadId.xy] = SceneDepthTexture.Load(int3(DispatchThreadId.xy, 0)).x;
+}
+
+#endif // SHADER_COPY_DEPTH
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Resolve: one thread per voxel of every allocated page, dispatched with the engine's own per-page indirect arguments
+// (X: voxels of a page / GROUP_SIZE_X, Z: allocated pages / GROUP_SIZE_Z). Pages are allocated in linear order, so page
+// N sits at IndexToCoord(N) of the page grid, as in the engine's page clear.
+
+#if SHADER_RESOLVE
+
+uint PageResolution;
+uint PageCount;
+uint3 PageCountResolution;
+Buffer<uint> AllocatedPageCountBuffer;
+RWStructuredBuffer<uint> VoxelBuffer;
+RWTexture3D<uint> OutPageTexture;
+
+[numthreads(GROUP_SIZE_X, 1, GROUP_SIZE_Z)]
+void ResolveCS(uint3 DispatchThreadId : SV_DispatchThreadID)
+{
+	const uint VoxelCountPerPage = PageResolution * PageResolution * PageResolution;
+	const uint LinearVoxelCoord = DispatchThreadId.x;
+	const uint PageIndex = DispatchThreadId.z;
+	// (the counter counts requested pages: it passes PageCount when the pool is too small)
+	if (PageIndex < min(AllocatedPageCountBuffer[0], PageCount) && LinearVoxelCoord < VoxelCountPerPage)
+	{
+		const uint3 PageCoord = IndexToCoord(PageIndex, PageCountResolution);
+		const uint3 VoxelCoord = PageCoord * PageResolution + IndexToCoord(LinearVoxelCoord, PageResolution.xxx);
+		const uint BufferIndex = CoordToIndex(VoxelCoord, PageCountResolution * PageResolution, 0);
+
+		OutPageTexture[VoxelCoord] = VoxelBuffer[BufferIndex];
+		// Left at zero for the next frame's scatter
+		VoxelBuffer[BufferIndex] = 0;
+	}
+}
+
+#endif // SHADER_RESOLVE
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Page -> page index: the inverse of the engine's page index buffer (each valid entry names its own page). The engine
+// builds the same table while it allocates pages, but keeps it to itself; its mip shader needs it to mark the pages
+// that end up empty.
+
+#if SHADER_PAGE_TO_PAGE_INDEX
+
+uint PageIndexCount;
+uint PageCount;
+uint PageResolution;
+uint MacroGroupCount;
+Buffer<uint> PageIndexBuffer;
+StructuredBuffer<FPackedVirtualVoxelNodeDesc> NodeDescBuffer;
+RWBuffer<uint> OutPageToPageIndexBuffer;
+
+[numthreads(GROUP_SIZE, 1, 1)]
+void PageToPageIndexCS(uint3 DispatchThreadId : SV_DispatchThreadID)
+{
+	const uint PageIndexCoord = DispatchThreadId.x;
+	if (PageIndexCoord >= PageIndexCount)
+	{
+		return;
+	}
+	// Only the entries a macro group owns: the buffer is allocated larger, and the rest of it is zero, which would read
+	// as page 0
+	bool bOwned = false;
+	for (uint MacroGroupId = 0; MacroGroupId < MacroGroupCount; ++MacroGroupId)
+	{
+		const FVirtualVoxelNodeDesc NodeDesc = UnpackVoxelNode(NodeDescBuffer[MacroGroupId], PageResolution);
+		const uint OwnedCount = NodeDesc.PageIndexResolution.x * NodeDesc.PageIndexResolution.y * NodeDesc.PageIndexResolution.z;
+		bOwned = bOwned || (PageIndexCoord >= NodeDesc.PageIndexOffset && PageIndexCoord < NodeDesc.PageIndexOffset + OwnedCount);
+	}
+	if (bOwned)
+	{
+		const uint PageIndex = PageIndexBuffer[PageIndexCoord];
+		if (PageIndex < PageCount)
+		{
+			OutPageToPageIndexBuffer[PageIndex] = PageIndexCoord;
+		}
+	}
+}
+
+#endif // SHADER_PAGE_TO_PAGE_INDEX
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Statistics (tests and diagnostics): what the voxel pages hold as the readers see them, reduced to a few numbers that
+// do not depend on where a page landed in the page texture (page allocation order is not deterministic): a voxel is
+// keyed by its page index entry, not by its page. One thread per voxel of every allocated page, dispatched as the resolve.
+
+#if SHADER_STATS
+
+#define STAT_ALLOCATED_PAGES	0
+#define STAT_VALID_PAGE_INDICES	1
+#define STAT_HAIR_VOXELS		2
+#define STAT_OPAQUE_VOXELS		3
+#define STAT_NO_SHADOW_VOXELS	4
+#define STAT_DENSITY_SUM		5
+#define STAT_MIP_HASH			6	// one per mip
+#define STAT_NODE0_RESOLUTION	12
+#define STAT_NODE0_OFFSET_SIZE	13
+#define STAT_PAGE_INDEX_COUNT	14
+#define STAT_MAGIC				15
+#define STAT_NODE0_MIN			16	// 3: the macro group volume's corner, bits of the floats
+#define STAT_NODE0_MAX			19	// 3
+#define STAT_LAYOUT_HASH		22	// which page each linked page index entry got (changes from frame to frame: the engine's page allocation is a race)
+
+uint PageResolution;
+uint PageCount;
+uint PageIndexCount;
+uint MipCount;
+uint3 PageCountResolution;
+Buffer<uint> AllocatedPageCountBuffer;
+Buffer<uint> PageIndexBuffer;
+Buffer<uint> PageToPageIndexBuffer;
+StructuredBuffer<FPackedVirtualVoxelNodeDesc> NodeDescBuffer;
+Texture3D<uint> PageTexture;
+RWStructuredBuffer<uint> OutStats;
+
+uint HashKey(uint Key)
+{
+	// (Murmur3's finalizer)
+	Key ^= Key >> 16;
+	Key *= 0x85ebca6b;
+	Key ^= Key >> 13;
+	Key *= 0xc2b2ae35;
+	Key ^= Key >> 16;
+	return Key | 1u;
+}
+
+[numthreads(GROUP_SIZE_X, 1, GROUP_SIZE_Z)]
+void StatsCS(uint3 DispatchThreadId : SV_DispatchThreadID)
+{
+	const uint LinearVoxelCoord = DispatchThreadId.x;
+	const uint PageIndex = DispatchThreadId.z;
+
+	if (all(DispatchThreadId == 0))
+	{
+		InterlockedAdd(OutStats[STAT_ALLOCATED_PAGES], AllocatedPageCountBuffer[0]);
+		InterlockedAdd(OutStats[STAT_NODE0_RESOLUTION], NodeDescBuffer[0].PackedPageIndexResolution);
+		InterlockedAdd(OutStats[STAT_NODE0_OFFSET_SIZE], NodeDescBuffer[0].PageIndexOffset_VoxelWorldSize);
+		InterlockedAdd(OutStats[STAT_PAGE_INDEX_COUNT], PageIndexCount);
+		InterlockedAdd(OutStats[STAT_MAGIC], 0x4D574856);
+		const FPackedVirtualVoxelNodeDesc Node0 = NodeDescBuffer[0];
+		InterlockedAdd(OutStats[STAT_NODE0_MIN + 0], asuint(Node0.TranslatedWorldMinAABB.x));
+		InterlockedAdd(OutStats[STAT_NODE0_MIN + 1], asuint(Node0.TranslatedWorldMinAABB.y));
+		InterlockedAdd(OutStats[STAT_NODE0_MIN + 2], asuint(Node0.TranslatedWorldMinAABB.z));
+		InterlockedAdd(OutStats[STAT_NODE0_MAX + 0], asuint(Node0.TranslatedWorldMaxAABB.x));
+		InterlockedAdd(OutStats[STAT_NODE0_MAX + 1], asuint(Node0.TranslatedWorldMaxAABB.y));
+		InterlockedAdd(OutStats[STAT_NODE0_MAX + 2], asuint(Node0.TranslatedWorldMaxAABB.z));
+	}
+
+	if (PageIndex >= min(AllocatedPageCountBuffer[0], PageCount))
+	{
+		return;
+	}
+	// Only the pages a reader can reach: the page's entry in the page index still names it (the mip pass unlinks the
+	// pages without hair)
+	const uint PageIndexCoord = PageToPageIndexBuffer[PageIndex];
+	if (PageIndexCoord >= PageIndexCount || PageIndexBuffer[PageIndexCoord] != PageIndex)
+	{
+		return;
+	}
+	if (LinearVoxelCoord == 0)
+	{
+		InterlockedAdd(OutStats[STAT_VALID_PAGE_INDICES], 1u);
+		InterlockedAdd(OutStats[STAT_LAYOUT_HASH], (PageIndex + 1u) * HashKey(PageIndexCoord));
+	}
+
+	const uint3 PageCoord = IndexToCoord(PageIndex, PageCountResolution);
+	for (uint Mip = 0; Mip < MipCount; ++Mip)
+	{
+		const uint MipPageResolution = PageResolution >> Mip;
+		if (LinearVoxelCoord >= MipPageResolution * MipPageResolution * MipPageResolution)
+		{
+			break;
+		}
+		const uint3 VoxelCoord = PageCoord * MipPageResolution + IndexToCoord(LinearVoxelCoord, MipPageResolution.xxx);
+		const uint Value = PageTexture.Load(int4(VoxelCoord, Mip));
+		if (Value != 0)
+		{
+			const uint Key = (PageIndexCoord * PageResolution * PageResolution * PageResolution + LinearVoxelCoord) * 8u + Mip;
+			InterlockedAdd(OutStats[STAT_MIP_HASH + Mip], Value * HashKey(Key));
+			if (Mip == 0)
+			{
+				if ((Value & VOXEL_HAIR_MASK) != 0)
+				{
+					InterlockedAdd(OutStats[STAT_HAIR_VOXELS], 1u);
+					InterlockedAdd(OutStats[STAT_DENSITY_SUM], Value & VOXEL_HAIR_MASK);
+				}
+				if ((Value & VOXEL_OPAQUE_MASK) != 0)
+				{
+					InterlockedAdd(OutStats[STAT_OPAQUE_VOXELS], 1u);
+				}
+				if ((Value & VOXEL_CAST_NO_SHADOW_MASK) != 0)
+				{
+					InterlockedAdd(OutStats[STAT_NO_SHADOW_VOXELS], 1u);
+				}
+			}
+		}
+	}
+}
+
+#endif // SHADER_STATS
