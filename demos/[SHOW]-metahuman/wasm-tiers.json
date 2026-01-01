@@ -1,0 +1,1 @@
+{"version": 1, "sm5": true, "deferred": false, "shaderPlatforms": ["ES3_1", "SM5"], "requirements": {"SM5": {"limits": {"maxStorageBuffersPerShaderStage": 16, "maxStorageTexturesPerShaderStage": 8, "maxColorAttachmentBytesPerSample": 64}, "features": ["rg11b10ufloat-renderable", "texture-formats-tier2", "clip-distances", "float32-blendable"]}}}
