@@ -24,6 +24,11 @@
   const CHOICE = 'mwh.storage.choice';                                         // sessionStorage: this visit's choice, over the page's one reload
   const TAIL_KEY = 'mwh-cover-tail-s';                                         // mwh-cover.js: the start's own seconds, kept only when keeping
   const state = window.mwhStorage = { keep: false, bytes: 0, deletedBytes: 0 };
+  // the loader's one reload of this visit (isolation fallback or ?sw=0), read now, before the loader clears its mark: the gate reports
+  // 'not-ios' instead of the reload on desktop browsers, so its reason alone would ask the question a second time
+  const RELOAD_MARK = (() => {
+    try { return sessionStorage.getItem('ue.isolation.reload') === '1' || sessionStorage.getItem('ue.sw.unregistered') === '1'; } catch (e) { return false; }
+  })();
   const GB = 1e9;
   const gb = (n) => { const v = n / GB; return v >= 10 ? String(Math.round(v)) : v >= 0.1 ? v.toFixed(1) : '0.1'; };
 
@@ -237,7 +242,7 @@
 
   window.ueStartGate = gate.then(async (reason) => {
     try {
-      const reloaded = reason === 'isolation-reload' || reason === 'sw-reload';
+      const reloaded = reason === 'isolation-reload' || reason === 'sw-reload' || RELOAD_MARK;
       let saved = null;
       try { saved = sessionStorage.getItem(CHOICE); } catch (e) { /* none */ }
       if (reloaded && saved) { state.keep = saved === 'keep'; return reason; }   // (the same visit: the page's one reload)
