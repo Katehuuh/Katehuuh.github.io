@@ -85,6 +85,7 @@
   const AGREE = 0.30;                // two estimates in a row within this share of each other
   const TAIL_KEY = 'mwh-cover-tail-s';
   const TAIL_DEFAULT_S = 8;          // the start after the engine is ready, until this browser has measured it
+  const LATE_S = 6;                  // this long after that the line stops saying "almost ready" and counts
   const BYTES_SHARE_DEFAULT = 0.65;  // the bytes' share of the bar until the link's rate is known
   let fallback = false;
   let shown = 0;
@@ -156,7 +157,10 @@
     if (Math.abs(est - counted) > AGREE * Math.max(est, counted, 5)) state.shownLeft = { t: now, v: est };
     return Math.max(0, state.shownLeft.v - (now - state.shownLeft.t) / 1000);
   }
-  function leftText(s) {
+  // (past the time a start takes it says so and counts, and never "almost ready" for minutes: a line that stands still looks like a page that hangs)
+  function leftText(s, now) {
+    const over = state.bytesDoneAt ? (now - state.bytesDoneAt) / 1000 : 0;
+    if (over > TAIL_S + LATE_S) return `, slower than usual (${Math.round(over)} s so far)`;
     if (s === null) return '';
     if (s < 4) return ', almost ready';
     return `, about ${s < 90 ? Math.ceil(s) + ' s' : Math.round(s / 60) + ' min'} left`;
@@ -168,7 +172,7 @@
   function text(now) {
     if (lineGone(now)) return 'The connection is gone. Loading goes on by itself once it is back';
     const [done, need] = bytes();
-    const left = leftText(stableLeft(now));
+    const left = leftText(stableLeft(now), now);
     if (state.engineAt) return `Getting the first character ready${left}`;
     if (state.bytesDoneAt) return `Starting the Creator${left}`;
     return `Loading the Creator: ${mb(done)} of ${mb(need)} MB${left}`;

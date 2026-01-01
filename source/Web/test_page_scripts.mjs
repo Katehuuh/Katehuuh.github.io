@@ -92,8 +92,8 @@ function page({ search = '', stores = new Map(), local = {}, session = {}, contr
   w.run = (name) => { const names = Object.keys(w); new Function(...names, code(name)).apply(w, names.map((n) => w[n])); };
   w.takeWorker = () => { worker.controller = new ServiceWorker(); for (const fn of workerListeners.controllerchange || []) fn({}); };
   w.fromWorker = (data) => { for (const fn of workerListeners.message || []) fn({ data }); };
-  w.fire = (type) => { for (const fn of listeners[type] || []) fn({}); };
-  return Object.assign(w, { clock, posted, stores, bar: () => doc.getElementById('bar').style.width, line: () => doc.getElementById('progress-text').textContent });
+  w.fire = (type, event = {}) => { for (const fn of listeners[type] || []) fn(event); };
+  return Object.assign(w, { worker, clock, posted, stores, bar: () => doc.getElementById('bar').style.width, line: () => doc.getElementById('progress-text').textContent });
 }
 
 // The cover's bar is ours, however long the visitor reads the storage question before Start (a worker comes only after it)
@@ -255,6 +255,98 @@ const files = [{ url: 'a.ucas', size: 1, sha1: 'aa' }];
   check(reloaded.getItem('ue.Game.gpuFallback') !== null, 'a lost GPU: the record that stands is not forgotten by the next reload');
   const memory = run({ 'ue.Game.gpuFallback': lost(now, 'gpu-out-of-memory') });
   check(memory.getItem('ue.Game.gpuFallback') !== null, 'a GPU out of memory: the record stands');
+}
+
+// After an update the page opens under the old build's worker: the page asks for the newest one, tells the old one nothing meanwhile, and Start waits for the change
+{
+  // r: the registration; how the host answers and what the old worker does are the case's
+  const visit = async ({ controller = true, session = {}, search = '', locks = [], update = async () => {}, answer = (r) => r } = {}) => {
+    const w = page({ controller, session, search, stock: { ueStartGate: Promise.resolve('') } });
+    const old = w.worker.controller;
+    const r = { active: old, waiting: null, installing: null, updates: 0 };
+    r.update = async () => { r.updates++; await update(r, w); return r; };
+    w.worker.getRegistration = async () => answer(r);
+    w.navigator.locks = { request: () => new Promise(() => {}), query: async () => ({ held: locks.map((name) => ({ name })) }) };
+    w.run('mwh-gpu.js');
+    let how = null;
+    w.mwhNewestWorker.then((x) => { how = x; });
+    await settle();
+    return { w, r, old, how: () => how, told: () => w.posted.filter((m) => m.type === 'mwh-page-lock').length };
+  };
+  const takes = (v) => { v.r.active = {}; v.r.waiting = null; v.w.takeWorker(); };
+  const first = await visit({ controller: false });
+  check(first.how() === 'none' && first.r.updates === 0, `the newest worker: a first visit asks nothing (${first.how()}, ${first.r.updates})`);
+  const same = await visit();
+  check(same.how() === 'same' && same.r.updates === 1 && same.told() === 1, `the newest worker: the same build goes on at once and tells its worker (${same.how()}, ${same.told()})`);
+  const next = await visit({ update: async (r) => { r.waiting = {}; } });
+  await next.w.clock.run(1000);
+  const quiet = next.told();
+  takes(next);
+  await next.w.clock.run(200);
+  check(next.how() === 'new' && quiet === 0 && next.told() === 1, `the newest worker: the old one is told nothing, the new one is, once it has taken over (${next.how()}, ${quiet}, ${next.told()})`);
+  const stuck = await visit({ update: async (r) => { r.waiting = {}; } });
+  await stuck.w.clock.run(39000);
+  const waited = stuck.how();
+  await stuck.w.clock.run(3000);
+  check(waited === null && stuck.how() === 'old' && stuck.told() === 1, `the newest worker: an old one that does not let go is waited for 40 s, not for ever (${waited}, ${stuck.how()})`);
+  const other = await visit({ locks: ['mwh-page-other1'], update: async (r) => { r.waiting = {}; } });
+  await other.w.clock.run(5000);
+  check(other.how() === 'old', `the newest worker: a page open in another tab keeps the old one, so the wait is short (${other.how()})`);
+  const refused = await visit({ update: async (r) => { r.installing = {}; } });
+  refused.r.installing = null;
+  await refused.w.clock.run(200);
+  check(refused.how() === 'same', `the newest worker: one that could not be installed is not waited for (${refused.how()})`);
+  const offline = await visit({ update: async () => { throw new TypeError('no host'); } });
+  check(offline.how() === 'unknown' && offline.told() === 1, `the newest worker: no answer, and the visit goes on (${offline.how()})`);
+  const slow = await visit({ update: () => new Promise(() => {}) });
+  await slow.w.clock.run(7000);
+  check(slow.how() === 'unknown', `the newest worker: a host that hangs is waited for 6 s (${slow.how()})`);
+  const reloaded = await visit({ session: { 'ue.isolation.reload': '1' } });
+  check(reloaded.how() === 'same' && reloaded.r.updates === 0, `the newest worker: the page's one reload does not ask again (${reloaded.how()}, ${reloaded.r.updates})`);
+  // Start waits for it, and the cover says why when that takes a moment
+  for (const how of ['new', 'same']) {
+    let done;
+    const w = page({ search: '?keep=0', controller: true, stock: { ueStartGate: Promise.resolve('desktop'), mwhNewestWorker: new Promise((resolve) => { done = resolve; }) } });
+    w.run('mwh-storage.js');
+    let open = false;
+    w.ueStartGate.then((reason) => { open = reason; });
+    await settle();
+    await w.clock.run(1000);
+    const early = open, line = w.line();
+    done(how);
+    await settle();
+    check(early === false && open === 'desktop' && /new version/.test(line), `Start waits for the newest worker (${how}: ${early}, ${open}, ${line})`);
+  }
+}
+
+// A slider's drag locks the pointer, and Chrome on Windows says of every raw move that no button is down: the page puts the held ones back
+{
+  const w = page();
+  w.run('mwh-gpu.js');
+  const move = (buttons) => { const e = { buttons }; w.fire('mousemove', e); return e.buttons; };
+  w.fire('mousedown', { button: 0 });
+  const free = move(0);
+  w.document.pointerLockElement = {};
+  const locked = move(0), own = move(2);
+  w.fire('mousedown', { button: 2 });
+  const two = move(0);
+  w.fire('mouseup', { button: 0 }); w.fire('mouseup', { button: 2 });
+  check(free === 0 && locked === 1 && own === 2 && two === 3 && move(0) === 0, `a locked pointer's move carries the held buttons, a free one's stays as it is (${[free, locked, own, two, move(0)]})`);
+}
+
+// "Almost ready" is said for some seconds only: a start that takes longer counts
+{
+  const w = page({ controller: true, stock: { ueStartGate: Promise.resolve(''), progressBar() {}, progressShow() {} } });
+  w.run('mwh-cover.js');
+  await settle();
+  w.fromWorker({ type: 'mwh-startup-plan', total: 100 * 1048576, ready: 1 });
+  w.fromWorker({ type: 'mwh-startup-progress', loaded: 100 * 1048576, total: 100 * 1048576, ready: 1 });
+  await w.clock.run(7000);
+  const soon = w.line();
+  await w.clock.run(20000);
+  const late = w.line();
+  await w.clock.run(60000);
+  check(/almost ready/.test(soon) && /slower than usual \(2\d s so far\)/.test(late) && /\(8\d s so far\)/.test(w.line()), `cover: past its time the line counts (${soon} | ${late} | ${w.line()})`);
 }
 
 // The RHI's one-shot buffers: destroyed once every command buffer that uses them is submitted, never before, and no other buffer

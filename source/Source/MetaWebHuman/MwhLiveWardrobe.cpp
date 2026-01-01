@@ -4741,7 +4741,20 @@ void AMwhLiveFace::ApplyHiddenFaces()
 		constexpr float TeeShrinkCm = 1.6f;
 		if (const FMwhOutfitLayer& Tee = OutfitLayers[MwhWardrobe::LayerTop]; !bShrinkTried && IsLayerShown(Tee) && Tee.ShownOutfit->GetName().Contains(TEXT("Crewneckt")))
 		{
-			Settings.Z = FMath::Max(Settings.Z, TeeShrinkCm);
+			// (a very large chest: the breast's side stands in the armpit, the shirt's side panel lies up to 4 cm in the skin there, and a spot of it showed beside the sleeve on fuller bodies from
+			// 133 cm on. At 32 mm it stayed on one of nine bodies, at 40 on none; the sleeves look the same in the Idle and the Walk. Up to 115 cm nothing is different. In steps of a millimetre:
+			// a drag does not set the materials each frame)
+			constexpr float VeryLargeChestShrinkCm = 4.5f;
+			float ChestCm = 0.f;
+			if (GetBodyType() == MwhBodyTypes::Blendable)
+			{
+				for (const FMwhBodyConstraint& C : GetBodyConstraints())
+				{
+					ChestCm = C.Name == FName(TEXT("Chest")) ? C.Measured : ChestCm;
+				}
+			}
+			const float ShirtCm = FMath::GetMappedRangeValueClamped(FVector2f(115.f, 132.f), FVector2f(TeeShrinkCm, VeryLargeChestShrinkCm), ChestCm);
+			Settings.Z = FMath::Max(Settings.Z, FMath::RoundToFloat(ShirtCm * 10.f) * 0.1f);
 		}
 		// (with an arm overhead the body's own correctives lift the top of the shoulder further than the garment's poses know: the covered skin is drawn in 22 mm, not 8.
 		// 16 left a 3 mm speck on the heavy body under the Sweater; 20 and 25 none, and nothing else changed. Not with bare toes under a strap: thinner than that, they turned inside out

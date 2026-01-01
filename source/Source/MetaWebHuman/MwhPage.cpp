@@ -907,9 +907,10 @@ namespace MwhPage
 					if (held.indexOf(e.button) < 0) { held.push(e.button); }
 				}, true);
 				window.addEventListener("mouseup", function(e) { held = held.filter(function(button) { return button !== e.button; }); }, true);
-				// (on the window, so before the canvas hands the move to the engine)
+				// (on the window, so before the canvas hands the move to the engine. Not while the pointer is locked, a number field's drag: Chrome on
+				// Windows gives its raw moves no buttons, and each drag ended at its first step)
 				window.addEventListener("mousemove", function(e) {
-					if (held.length > 0 && e.buttons === 0) { letGo(); }
+					if (held.length > 0 && e.buttons === 0 && !document.pointerLockElement) { letGo(); }
 					x = e.clientX;
 					y = e.clientY;
 				}, true);
