@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "MwhHairSim",
+	"Description": "A CPU guide solver for grooms, fed to the groom through its guide-cache input. For platforms where the Niagara groom solver cannot run (Wasm + WebGPU); it follows that solver's formulation and reads the groom asset's own physics settings.",
+	"Category": "Simulation",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Modules": [
+		{ "Name": "MwhHairSim", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MwhHairSimEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "HairStrands", "Enabled": true }
+	]
+}

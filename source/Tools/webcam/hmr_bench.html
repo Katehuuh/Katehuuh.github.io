@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><title>body depth bench</title>
+<style>body{margin:0;background:#222}video{width:640px}</style>
+<video id="v" muted playsinline autoplay></video>
+<script type="module">
+// Test page (Docs/CYCLE4.md, Tracking): MediaPipe Pose Landmarker (the shipped body tracker, CPU) and InstantHMR (a fit graph on
+// onnxruntime-web's WebGPU, with mhr-body.onnx for its 70 3D keypoints) on the same frames of Chrome's FAKE camera (a video file).
+// The person's box for InstantHMR comes from MediaPipe's points (no detector of its own). Per frame: a "DEPTH {...}" line with both
+// trackers' points and times; "DEPTH DONE" after ?seconds=. Served from a folder with mp/ (the MediaPipe files), the onnxruntime-web
+// files, ?model= (default hmr-mc-fit1-web.onnx) and mhr-body.onnx. ?hmr=0: MediaPipe alone (its own rate).
+const q = new URLSearchParams(location.search);
+const seconds = Number(q.get('seconds') || 45), useHmr = q.get('hmr') !== '0';
+const v = document.getElementById('v');
+const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+v.srcObject = stream; await v.play();
+const get = async (n, kind) => { const r = await fetch('./' + n, { cache: 'no-store' }); if (!r.ok) throw new Error(n + ' ' + r.status); return kind === 'text' ? r.text() : r.arrayBuffer(); };
+const url = (data, type) => URL.createObjectURL(new Blob([data], { type }));
+const t0 = performance.now();
+const [lib, loader, wasm, model] = await Promise.all([get('mp/vision_bundle.mjs', 'text'), get('mp/vision_wasm_module_internal.js', 'text'),
+	get('mp/vision_wasm_module_internal.wasm'), get('mp/pose_landmarker_full.task')]);
+// (MediaPipe in a module worker: its loader is a module there, as in the game's body worker)
+const workerSrc = `let task = null;
+self.onmessage = async (e) => {
+	const m = e.data;
+	if (m.type === 'init') {
+		const vision = await import(m.lib);
+		task = await vision.PoseLandmarker.createFromOptions({ wasmLoaderPath: m.loader, wasmBinaryPath: m.wasm },
+			{ baseOptions: { modelAssetBuffer: new Uint8Array(m.model), delegate: 'CPU' }, runningMode: 'VIDEO', numPoses: 1 });
+		postMessage({ type: 'ready' });
+	} else {
+		const t = performance.now();
+		const res = task.detectForVideo(m.bitmap, m.ts);
+		m.bitmap.close();
+		postMessage({ type: 'pose', ms: performance.now() - t, image: res.landmarks && res.landmarks[0], world: res.worldLandmarks && res.worldLandmarks[0] });
+	}
+};`;
+const mpw = new Worker(url(workerSrc, 'text/javascript'), { type: 'module' });
+let poseWait = null;
+await new Promise((resolve, reject) => {
+	mpw.onmessage = (e) => { if (e.data.type === 'ready') resolve(); else if (poseWait) { const w = poseWait; poseWait = null; w(e.data); } };
+	mpw.onerror = (e) => reject(new Error(e.message));
+	mpw.postMessage({ type: 'init', lib: url(lib, 'text/javascript'), loader: url(loader, 'text/javascript'), wasm: url(wasm, 'application/wasm'), model }, [model]);
+});
+const detect = (bitmap, ts) => new Promise((resolve) => { poseWait = resolve; mpw.postMessage({ type: 'frame', bitmap, ts }, [bitmap]); });
+console.log('DEPTH mediapipe ready ' + Math.round(performance.now() - t0) + ' ms');
+let ort = null, net = null, body = null;
+const S = 288, crop = new OffscreenCanvas(S, S), cg = crop.getContext('2d', { willReadFrequently: true });
+let snap = null, sg = null;   // (the frame both trackers see)
+if (useHmr) {
+	ort = await import('./ort.webgpu.min.mjs');
+	ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = './'; ort.env.logLevel = 'error';
+	const opt = { executionProviders: ['webgpu'], graphOptimizationLevel: 'all', logSeverityLevel: 3 };
+	const t1 = performance.now();
+	const modelName = q.get('model') || 'hmr-mc-fit1-web.onnx';
+	net = await ort.InferenceSession.create(new Uint8Array(await get(modelName)), opt);
+	body = await ort.InferenceSession.create(new Uint8Array(await get('mhr-body.onnx')), opt);
+	console.log('DEPTH hmr ready ' + Math.round(performance.now() - t1) + ' ms model=' + modelName + ' adapter=' + JSON.stringify((await navigator.gpu.requestAdapter())?.info?.description || ''));
+}
+const W = v.videoWidth, H = v.videoHeight, focal = 1.05 * Math.hypot(W, H);
+const r3 = (a) => Array.from(a, (x) => Math.round(x * 10000) / 10000);
+async function hmr(image) {
+	// the person's box from the body's points (a detector's box is a little larger than the joints'), then the fit graph's crop (inference.py)
+	let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+	for (const p of image) if (p.visibility > 0.3) { x1 = Math.min(x1, p.x * W); x2 = Math.max(x2, p.x * W); y1 = Math.min(y1, p.y * H); y2 = Math.max(y2, p.y * H); }
+	if (x2 <= x1) return null;
+	const pad = 0.12 * Math.max(x2 - x1, y2 - y1);
+	x1 -= pad; x2 += pad; y1 -= 1.4 * pad; y2 += pad;
+	const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, size = Math.max(x2 - x1, y2 - y1) / 0.866 * 0.9, side = size * 1.2;
+	const ix = Math.floor(cx - side / 2), iy = Math.floor(cy - side / 2), iw = Math.ceil(cx - side / 2 + side) - ix;
+	cg.fillStyle = '#000'; cg.fillRect(0, 0, S, S);
+	cg.drawImage(snap, ix, iy, iw, iw, 0, 0, S, S);
+	const rgba = cg.getImageData(0, 0, S, S).data, rgb = new Uint8Array(S * S * 3);
+	for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) { rgb[j] = rgba[i]; rgb[j + 1] = rgba[i + 1]; rgb[j + 2] = rgba[i + 2]; }
+	const t = performance.now();
+	const o = await net.run({ image: new ort.Tensor('uint8', rgb, [1, S, S, 3]),
+		cliff_cond: new ort.Tensor('float32', new Float32Array([Math.atan((cx - W / 2) / focal), Math.atan((cy - H / 2) / focal), size / focal]), [1, 3]),
+		crop_box: new ort.Tensor('float32', new Float32Array([ix, iy, iw, iw]), [1, 4]), cam: new ort.Tensor('float32', new Float32Array([focal, W / 2, H / 2]), [1, 3]) });
+	const tn = performance.now();
+	const j = await body.run({ mhr_params: o.mhr_params, shape_params: o.shape_params }, ['joints_3d']);
+	const joints = j.joints_3d.data, tb = performance.now();
+	return { j3: r3(joints), cam: r3(o.cam_trans.data), netMs: +(tn - t).toFixed(2), bodyMs: +(tb - tn).toFixed(2) };
+}
+let busy = false, n = 0, lastTs = 0;
+const done = performance.now() + seconds * 1000;
+async function frame(now, meta) {
+	if (performance.now() > done) { console.log('DEPTH DONE frames=' + n); return; }
+	v.requestVideoFrameCallback(frame);
+	if (busy) return;
+	busy = true;
+	try {
+		const t = performance.now();
+		const ts = lastTs = Math.max(lastTs + 1, Math.round(t));
+		if (!snap) { snap = new OffscreenCanvas(W, H); sg = snap.getContext('2d'); }
+		sg.drawImage(v, 0, 0, W, H);
+		const res = await detect(await createImageBitmap(snap), ts);
+		const mpMs = res.ms;
+		const img = res.image, wl = res.world;
+		const line = { n: ++n, t: +t.toFixed(1), media: +(meta.mediaTime || 0).toFixed(4), mpMs: +mpMs.toFixed(2) };
+		if (img && wl) {
+			line.w = r3(wl.flatMap((p) => [p.x, p.y, p.z, p.visibility]));
+			line.i = r3(img.flatMap((p) => [p.x, p.y, p.z, p.visibility]));
+			if (useHmr) Object.assign(line, await hmr(img) || {});
+		}
+		console.log('DEPTH ' + JSON.stringify(line));
+	} catch (x) { console.log('DEPTH ERROR ' + (x && x.stack || x)); }
+	busy = false;
+}
+v.requestVideoFrameCallback(frame);
+</script>

@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "MetaWebHuman: the MetaHuman Creator running locally in the browser",
+	"Modules": [
+		{ "Name": "MetaWebHuman", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MwhEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "MwhCore", "Enabled": true },
+		{ "Name": "HairStrands", "Enabled": true },
+		{ "Name": "MwhHairVoxels", "Enabled": true },
+		{ "Name": "MwhHairSim", "Enabled": true },
+		{ "Name": "MwhSecondary", "Enabled": true },
+		{ "Name": "MwhGroomBinding", "Enabled": true },
+		{ "Name": "MetaHumanCharacter", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "ChaosOutfitAsset", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] }
+	]
+}

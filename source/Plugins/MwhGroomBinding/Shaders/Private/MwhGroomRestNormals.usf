@@ -1,0 +1,46 @@
+// The rest root triangles of a groom binding with the target mesh's vertex normals as they are now.
+//
+// A skeletal mesh binding built with a source mesh stores, per unique root triangle and vertex, the source shape's position
+// (transferred onto the target's topology by UV) and the target mesh's vertex normal at build time, packed in w. At run time
+// each strand's root frame turns from that rest frame to the deformed triangle's (HairStrandsBindingCommon.ush,
+// GetHairMeshBasis: the normal is the frame's third axis). A binding built against a face whose shape later changes keeps the
+// normals of the face it was built on; this pass writes the normals of the face as it is now, as a binding built again on it
+// would hold, and keeps the positions.
+#include "/Engine/Private/Common.ush"
+#include "/Engine/Private/HairStrands/HairStrandsBindingCommon.ush"
+
+uint UniqueTriangleCount;
+uint SectionCount;
+uint TotalIndexCount;
+uint TotalVertexCount;
+Buffer<uint> SectionBaseIndices;
+Buffer<uint> MeshIndexBuffer;
+Buffer<float4> MeshTangentBuffer;
+Buffer<uint> UniqueTriangleIndices;
+Buffer<float4> RestPositions;
+RWBuffer<float4> OutRestPositions;
+
+[numthreads(64, 1, 1)]
+void MainCS(uint3 DispatchThreadId : SV_DispatchThreadID)
+{
+	const uint Triangle = DispatchThreadId.x;
+	if (Triangle >= UniqueTriangleCount)
+	{
+		return;
+	}
+	const FHairTriangleIndex Index = UnpackTriangleIndex(UniqueTriangleIndices[Triangle]);
+	const bool bValid = Index.SectionIndex < SectionCount;
+	const uint IndexOffset = bValid ? SectionBaseIndices[Index.SectionIndex] : 0;
+	for (uint Corner = 0; Corner < 3; ++Corner)
+	{
+		float4 Rest = RestPositions[Triangle * 3 + Corner];
+		if (bValid)
+		{
+			// (the static vertex buffer's tangent basis: TangentX, TangentZ per vertex, as the binding builder reads TangentZ)
+			const float3 N = GetVertexNormal(Index.TriangleIndex * 3 + Corner, MeshTangentBuffer, MeshIndexBuffer, IndexOffset, TotalIndexCount,
+				TotalVertexCount, 0);
+			Rest.w = PackVertexNormalToFloat(N);
+		}
+		OutRestPositions[Triangle * 3 + Corner] = Rest;
+	}
+}

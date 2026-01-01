@@ -1,0 +1,20 @@
+{
+ "about": "Material per slot of the live face mesh (MwhBakeFace -Materials=). The non-virtual-texture baked materials of an assembled MetaHuman (realism gate R0): the head LOD0-2 use the LOD1-resolution skin, LOD3-4 and LOD5-7 their own; saliva and cartilage stay hidden.",
+ "slots": {
+  "head_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Skin_Baked_LOD1.MI_Face_Skin_Baked_LOD1",
+  "head_LOD1_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Skin_Baked_LOD1.MI_Face_Skin_Baked_LOD1",
+  "head_LOD2_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Skin_Baked_LOD1.MI_Face_Skin_Baked_LOD1",
+  "head_LOD3_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Skin_Baked_LOD3.MI_Face_Skin_Baked_LOD3",
+  "head_LOD4_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Skin_Baked_LOD3.MI_Face_Skin_Baked_LOD3",
+  "head_LOD57_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Skin_Baked_LOD5to7.MI_Face_Skin_Baked_LOD5to7",
+  "teeth_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Teeth_Baked.MI_Teeth_Baked",
+  "saliva_shader_shader": "/Game/MetaHumans/Common/Materials/M_Hide.M_Hide",
+  "eyeLeft_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_EyeL_Baked.MI_EyeL_Baked",
+  "eyeRight_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_EyeR_Baked.MI_EyeR_Baked",
+  "eyeshell_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_EyeShell.MI_Face_EyeShell",
+  "eyelashes_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_Eyelashes.MI_Face_Eyelashes",
+  "eyelashes_HiLOD_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_EyelashesHiLODs.MI_Face_EyelashesHiLODs",
+  "eyeEdge_shader_shader": "/Game/MetaHumans/Ada/Face/Materials/MI_Face_LacrimalFluid.MI_Face_LacrimalFluid",
+  "cartilage_shader_shader": "/Game/MetaHumans/Common/Materials/M_Hide.M_Hide"
+ }
+}

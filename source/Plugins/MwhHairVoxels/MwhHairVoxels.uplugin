@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "MwhHairVoxels",
+	"Description": "Hair voxel lighting on platforms whose shading language has no atomics on textures (Wasm + WebGPU). The engine's hair voxelization stays in use: its page allocation, its mips and every voxel reader. Only the strand raster and the opaque depth injection, which add into the voxel page texture with texture atomics, run from this plugin: into a storage buffer, then copied into the engine's pages.",
+	"Category": "Rendering",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Modules": [
+		{ "Name": "MwhHairVoxels", "Type": "Runtime", "LoadingPhase": "PostConfigInit" }
+	],
+	"PreBuildSteps": {
+		"Win64": [
+			"\"$(EngineDir)/Binaries/ThirdParty/Python3/Win64/python.exe\" -I \"$(PluginDir)/Tools/generate_shaders.py\" --engine \"$(EngineDir)\""
+		]
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "MwhSecondary",
+	"Description": "Secondary motion for skinned characters on the CPU: soft tissue that follows the body's shape, the data that keeps the limbs out of the body, the body's colliders for hair and for the engine's Chaos cloth. One solver on worker tasks; for platforms without GPU simulation (Wasm + WebGPU) and the same natively.",
+	"Category": "Simulation",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Modules": [
+		{ "Name": "MwhSecondary", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "MwhSecondaryEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	]
+}

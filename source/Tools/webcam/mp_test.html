@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>tongue source test</title>
+<video id="v" muted playsinline autoplay style="width:320px"></video>
+<script type="module">
+// Test page: MediaPipe Face Landmarker's blendshapes on Chrome's FAKE camera (a video file), served beside mp/ (vision_bundle.mjs,
+// wasm/, face_landmarker.task from @mediapipe/tasks-vision, Apache-2.0). Logs one line per frame: MP {"t": camera ms, "tongue": tongueOut,
+// "jaw": jawOpen, "pucker": mouthPucker, "ms": detect ms}, then MP DONE after ?seconds=.
+import { FilesetResolver, FaceLandmarker } from './mp/vision_bundle.mjs';
+const q = new URLSearchParams(location.search);
+const seconds = Number(q.get('seconds') || 25);
+const v = document.getElementById('v');
+v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, frameRate: 30 } });
+await v.play();
+const files = await FilesetResolver.forVisionTasks(new URL('./mp/wasm', location.href).href);
+const lm = await FaceLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: './mp/face_landmarker.task', delegate: q.get('gpu') === '1' ? 'GPU' : 'CPU' },
+	outputFaceBlendshapes: true, runningMode: 'VIDEO', numFaces: 1 });
+const t0 = performance.now();
+const tick = (now) => {
+	const t = performance.now();
+	const r = lm.detectForVideo(v, now);
+	const ms = performance.now() - t;
+	const c = r.faceBlendshapes && r.faceBlendshapes[0] ? Object.fromEntries(r.faceBlendshapes[0].categories.map((x) => [x.categoryName, x.score])) : null;
+	if (c && !tick.named) { tick.named = 1; console.log('MP NAMES ' + Object.keys(c).join(',')); }
+	const g = (k) => (c && c[k] !== undefined ? +c[k].toFixed(3) : -1);
+	console.log('MP ' + JSON.stringify({ t: Math.round(now - t0), tongue: g('tongueOut'), jaw: g('jawOpen'), pucker: g('mouthPucker'), ms: +ms.toFixed(1) }));
+	if (performance.now() - t0 < seconds * 1000) v.requestVideoFrameCallback(tick); else console.log('MP DONE');
+};
+v.requestVideoFrameCallback(tick);
+</script>

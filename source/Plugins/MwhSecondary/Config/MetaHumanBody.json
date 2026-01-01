@@ -1,0 +1,75 @@
+{
+	"comment": "Soft regions and colliders of the MetaHuman body (the Creator's SKM_Body topology and skeleton). Mesh space: +Y is the character's front, Z up. The helper joints' skin weights draw the anatomy: clavicle_pec the breasts and pectorals, thigh_bck the glutes, pelvis and the lower spine where the surface faces forward the belly. Tissue: shear modulus in pascals, damping as a ratio of the region's own swing; the farthest a handle leaves its skin as a fraction of the tissue's depth (strain_limit) and of the region's size (skin_limit), the share of that at which skin and ligaments turn stiff (knee) and how many times as stiff as the tissue they then are (knee_gain). Colliders: the body as other things meet it, capsules fitted to the body at hand. fit along (default): a limb segment from bone to end_bone, fitted to the vertices skin_bones hold; across: a slice of the trunk, the vertices between bone and end_bone (start and end in units of that distance) that except_bones do not hold (a name that begins with > takes the bone and every bone below it), limit_top 1 for the last slice (its capsule stays under the slice's highest vertex); ridge: the surface beside the line from bone to end_bone that faces the way given (the top of a shoulder, on its clavicle), max_radius at most; ball: a sphere as curved as the vertices skin_bones hold (with facing: only where the surface faces that way), max_radius at most; joint: a sphere on the bone, as large as the nearest fifth of the skin the skin_bones hold about it allows (the shoulder joint, which the segments' capsules leave thin under a raised arm). tissue 0: the soft tissue does not meet it as a capsule (the trunk's own parts, which are for hair and cloth; the arms and hands, whose skin meets the trunk's as points). Proxy: points of the skin the except_bones do not hold (all of the body but the arms), spacing centimetres apart: the body as its own limbs meet it; the points beside what is left out and those the rim_bones hold are its edge. Limbs: per arm its upper arm, forearm and hand bone and the spacing of the points on each. Border: the tissue fades out over border_falloff centimetres towards the mesh's own open border (the neck, where the head mesh meets the body: the two would part along it). Depth: base_depth centimetres where the region does not stand out, plus depth_gain times the rim's size per unit of bulge above lean_bulge (FMwhSecFleshSim).",
+	"border_falloff": 6,
+	"regions": [
+		{
+			"name": "breast_l", "bones": ["clavicle_pec_l"], "min_weight": 0.05, "full_weight": 0.3, "spacing": 3.0,
+			"shear_modulus": 1300, "damping": 0.3, "strain_limit": 0.8, "skin_limit": 0.33, "knee": 0.45, "knee_gain": 12, "volume": 3,
+			"base_depth": 0.3, "lean_bulge": 0.19, "depth_gain": 1.6
+		},
+		{
+			"name": "breast_r", "bones": ["clavicle_pec_r"], "min_weight": 0.05, "full_weight": 0.3, "spacing": 3.0,
+			"shear_modulus": 1300, "damping": 0.3, "strain_limit": 0.8, "skin_limit": 0.33, "knee": 0.45, "knee_gain": 12, "volume": 3,
+			"base_depth": 0.3, "lean_bulge": 0.19, "depth_gain": 1.6
+		},
+		{
+			"name": "belly", "bones": ["pelvis", "spine_01", "spine_02", "spine_03"], "min_weight": 0.05, "full_weight": 0.3, "spacing": 4.0,
+			"facing": [0, 1, 0], "facing_from": -0.35, "facing_to": 0.25,
+			"shear_modulus": 2500, "damping": 0.4, "strain_limit": 0.6, "skin_limit": 0.33, "knee": 0.45, "knee_gain": 12, "volume": 3,
+			"base_depth": 1.2, "lean_bulge": 0.33, "depth_gain": 2.2,
+			"ignore_colliders": ["thigh_l", "thigh_r"]
+		},
+		{
+			"name": "glute_l", "bones": ["thigh_bck_l", "thigh_bck_lwr_l"], "min_weight": 0.05, "full_weight": 0.3, "spacing": 3.5,
+			"shear_modulus": 4500, "damping": 0.4, "strain_limit": 0.5, "skin_limit": 0.33, "knee": 0.45, "knee_gain": 12, "volume": 3,
+			"base_depth": 2.0, "lean_bulge": 0.3, "depth_gain": 1.0,
+			"ignore_colliders": ["thigh_l", "thigh_r"]
+		},
+		{
+			"name": "glute_r", "bones": ["thigh_bck_r", "thigh_bck_lwr_r"], "min_weight": 0.05, "full_weight": 0.3, "spacing": 3.5,
+			"shear_modulus": 4500, "damping": 0.4, "strain_limit": 0.5, "skin_limit": 0.33, "knee": 0.45, "knee_gain": 12, "volume": 3,
+			"base_depth": 2.0, "lean_bulge": 0.3, "depth_gain": 1.0,
+			"ignore_colliders": ["thigh_l", "thigh_r"]
+		}
+	],
+	"colliders": [
+		{ "name": "upperarm_l", "tissue": 0, "bone": "upperarm_l", "end_bone": "lowerarm_l", "start": 0.15, "skin_bones": ["upperarm_twistCor_0?_l", "upperarm_bicep_l", "upperarm_tricep_l"], "radius_scale": 0.9 },
+		{ "name": "upperarm_r", "tissue": 0, "bone": "upperarm_r", "end_bone": "lowerarm_r", "start": 0.15, "skin_bones": ["upperarm_twistCor_0?_r", "upperarm_bicep_r", "upperarm_tricep_r"], "radius_scale": 0.9 },
+		{ "name": "forearm_l", "tissue": 0, "bone": "lowerarm_l", "end_bone": "hand_l", "skin_bones": ["lowerarm_twist_0?_l"], "radius_scale": 0.9 },
+		{ "name": "forearm_r", "tissue": 0, "bone": "lowerarm_r", "end_bone": "hand_r", "skin_bones": ["lowerarm_twist_0?_r"], "radius_scale": 0.9 },
+		{ "name": "palm_l", "tissue": 0, "bone": "hand_l", "end_bone": "middle_01_l", "skin_bones": ["hand_l", "*_metacarpal_l", "*_metacarpal_slide_l", "*_palm_l", "*_palmMid_l"], "radius_scale": 0.9, "end": 1.1 },
+		{ "name": "palm_r", "tissue": 0, "bone": "hand_r", "end_bone": "middle_01_r", "skin_bones": ["hand_r", "*_metacarpal_r", "*_metacarpal_slide_r", "*_palm_r", "*_palmMid_r"], "radius_scale": 0.9, "end": 1.1 },
+		{ "name": "thumb_l", "tissue": 0, "bone": "thumb_01_l", "end_bone": "thumb_03_l", "skin_bones": ["thumb_0?_l", "thumb_0?_*_l"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "thumb_r", "tissue": 0, "bone": "thumb_01_r", "end_bone": "thumb_03_r", "skin_bones": ["thumb_0?_r", "thumb_0?_*_r"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "index_l", "tissue": 0, "bone": "index_01_l", "end_bone": "index_03_l", "skin_bones": ["index_0?_l", "index_0?_*_l"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "index_r", "tissue": 0, "bone": "index_01_r", "end_bone": "index_03_r", "skin_bones": ["index_0?_r", "index_0?_*_r"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "middle_l", "tissue": 0, "bone": "middle_01_l", "end_bone": "middle_03_l", "skin_bones": ["middle_0?_l", "middle_0?_*_l"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "middle_r", "tissue": 0, "bone": "middle_01_r", "end_bone": "middle_03_r", "skin_bones": ["middle_0?_r", "middle_0?_*_r"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "ring_l", "tissue": 0, "bone": "ring_01_l", "end_bone": "ring_03_l", "skin_bones": ["ring_0?_l", "ring_0?_*_l"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "ring_r", "tissue": 0, "bone": "ring_01_r", "end_bone": "ring_03_r", "skin_bones": ["ring_0?_r", "ring_0?_*_r"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "pinky_l", "tissue": 0, "bone": "pinky_01_l", "end_bone": "pinky_03_l", "skin_bones": ["pinky_0?_l", "pinky_0?_*_l"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "pinky_r", "tissue": 0, "bone": "pinky_01_r", "end_bone": "pinky_03_r", "skin_bones": ["pinky_0?_r", "pinky_0?_*_r"], "radius_scale": 0.9, "end": 1.5 },
+		{ "name": "thigh_l", "bone": "thigh_l", "end_bone": "calf_l", "skin_bones": ["thigh_twistCor_0?_l"], "radius_scale": 0.9 },
+		{ "name": "thigh_r", "bone": "thigh_r", "end_bone": "calf_r", "skin_bones": ["thigh_twistCor_0?_r"], "radius_scale": 0.9 },
+		{ "name": "calf_l", "bone": "calf_l", "end_bone": "foot_l", "skin_bones": ["calf_twist_0?_l", "calf_twistCor_0?_l"], "radius_scale": 0.9 },
+		{ "name": "calf_r", "bone": "calf_r", "end_bone": "foot_r", "skin_bones": ["calf_twist_0?_r", "calf_twistCor_0?_r"], "radius_scale": 0.9 },
+		{ "name": "hips", "fit": "across", "tissue": 0, "bone": "pelvis", "end_bone": "spine_02", "start": -2.0, "end": 0.0, "except_bones": [">upperarm_l", ">upperarm_r"], "radius_scale": 0.95 },
+		{ "name": "waist", "fit": "across", "tissue": 0, "bone": "pelvis", "end_bone": "spine_03", "start": 0.0, "end": 1.0, "except_bones": [">upperarm_l", ">upperarm_r"], "radius_scale": 1.0 },
+		{ "name": "ribs", "fit": "across", "tissue": 0, "bone": "spine_03", "end_bone": "spine_04", "start": 0.0, "end": 1.0, "except_bones": [">upperarm_l", ">upperarm_r", "clavicle_pec_l", "clavicle_pec_r"], "radius_scale": 1.0 },
+		{ "name": "chest", "fit": "across", "tissue": 0, "bone": "spine_04", "end_bone": "spine_05", "start": 0.0, "end": 0.5, "except_bones": [">upperarm_l", ">upperarm_r", "clavicle_pec_l", "clavicle_pec_r"], "radius_scale": 1.0 },
+		{ "name": "chest_top", "fit": "across", "tissue": 0, "bone": "spine_04", "end_bone": "spine_05", "start": 0.5, "end": 1.0, "except_bones": [">upperarm_l", ">upperarm_r", "clavicle_pec_l", "clavicle_pec_r"], "radius_scale": 1.0 },
+		{ "name": "shoulders", "fit": "across", "limit_top": 1, "tissue": 0, "bone": "spine_05", "end_bone": "neck_01", "start": 0.0, "end": 0.75, "except_bones": [">upperarm_l", ">upperarm_r", ">neck_01"], "radius_scale": 1.0 },
+		{ "name": "shoulder_l", "fit": "ridge", "tissue": 0, "bone": "clavicle_l", "end_bone": "upperarm_l", "start": 0.3, "end": 1.0, "facing": [0, 0, 1], "except_bones": [">lowerarm_l", ">neck_01"], "radius_scale": 0.95, "max_radius": 7 },
+		{ "name": "shoulder_r", "fit": "ridge", "tissue": 0, "bone": "clavicle_r", "end_bone": "upperarm_r", "start": 0.3, "end": 1.0, "facing": [0, 0, 1], "except_bones": [">lowerarm_r", ">neck_01"], "radius_scale": 0.95, "max_radius": 7 },
+		{ "name": "breast_l", "fit": "ball", "tissue": 0, "bone": "clavicle_pec_l", "skin_bones": ["clavicle_pec_l"], "radius_scale": 0.95, "max_radius": 10 },
+		{ "name": "breast_r", "fit": "ball", "tissue": 0, "bone": "clavicle_pec_r", "skin_bones": ["clavicle_pec_r"], "radius_scale": 0.95, "max_radius": 10 },
+		{ "name": "belly", "fit": "ball", "tissue": 0, "bone": "spine_01", "skin_bones": ["pelvis", "spine_01", "spine_02", "spine_03"], "facing": [0, 1, 0], "radius_scale": 0.95, "max_radius": 25 },
+		{ "name": "shoulderjoint_l", "fit": "joint", "tissue": 0, "bone": "upperarm_l", "skin_bones": ["upperarm_l", "upperarm_correctiveRoot_l", "upperarm_out_l", "upperarm_fwd_l", "upperarm_bck_l", "upperarm_in_l", "upperarm_twist_01_l", "upperarm_twistCor_01_l", "clavicle_l", "clavicle_out_l", "clavicle_scap_l"], "radius_scale": 0.95, "max_radius": 7 },
+		{ "name": "shoulderjoint_r", "fit": "joint", "tissue": 0, "bone": "upperarm_r", "skin_bones": ["upperarm_r", "upperarm_correctiveRoot_r", "upperarm_out_r", "upperarm_fwd_r", "upperarm_bck_r", "upperarm_in_r", "upperarm_twist_01_r", "upperarm_twistCor_01_r", "clavicle_r", "clavicle_out_r", "clavicle_scap_r"], "radius_scale": 0.95, "max_radius": 7 }
+	],
+	"proxy": { "spacing": 3.5, "except_bones": [">upperarm_l", ">upperarm_r"], "rim_bones": [">neck_01"] },
+	"limbs": [
+		{ "name": "arm_l", "bones": ["upperarm_l", "lowerarm_l", "hand_l"], "spacing": [4.0, 3.5, 2.0] },
+		{ "name": "arm_r", "bones": ["upperarm_r", "lowerarm_r", "hand_r"], "spacing": [4.0, 3.5, 2.0] }
+	]
+}
