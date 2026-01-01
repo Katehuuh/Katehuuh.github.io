@@ -13,6 +13,9 @@
 // COPY_SRC or exactly UNIFORM: neither can be written again (no COPY_DST, no MAP_WRITE), so the engine can only have made it for the
 // copies or bind groups it records next. Its uses are the encoder's copies from it (COPY_SRC) and the compute passes that set a
 // bind group holding it (UNIFORM); a buffer with no use seen is left to the garbage collector, as before.
+// What it knows of them it keeps in short lists of what is open now, looked through from the newest, and in nothing else (cycle 8). The browser's small
+// collections take a WebGPU object only when nobody hung a property on it and it is no key of a Map, a Set or a WeakMap (each gives it a hash): such an
+// object waits for a full collection, one every 4 to 7 s, which dropped a frame, and WeakMaps alone cost each of those 3 to 6 ms.
 // Guard: the first validation error about a destroyed buffer turns the script off for the page's life (one warning).
 // Off with ?mwhgpu=0 in the page's address (the engine's own behaviour, for comparisons).
 (() => {
@@ -20,66 +23,99 @@
   if (new URLSearchParams(location.search).get('mwhgpu') === '0') return;
   const SRC = GPUBufferUsage.COPY_SRC, UNI = GPUBufferUsage.UNIFORM;
   const S = window.mwhGpuOneShot = { made: 0, destroyed: 0, on: true };
-  const pending = new WeakMap();    // one-shot buffer -> its uses recorded and not yet submitted
-  const encoderUses = new WeakMap(); // command encoder -> the one-shot buffers its commands use (once per use)
-  const bufferUses = new WeakMap();  // command buffer -> the same, from its encoder
-  const groups = new WeakMap();      // bind group -> the one-shot uniform buffers in it
-  const passEncoder = new WeakMap(); // compute pass -> its command encoder
+  const MOST = 1024;                 // an entry this many entries old was dropped by the engine: it goes (its buffer is left to the collector)
+  // key and value side by side
+  const list = () => {
+    const keys = [], values = [];
+    const find = (k) => { for (let i = keys.length - 1; i >= 0; i--) if (keys[i] === k) return i; return -1; };
+    return {
+      size: () => keys.length,
+      get(k) { const i = find(k); return i < 0 ? undefined : values[i]; },
+      set(k, v) { if (keys.length >= MOST) { keys.shift(); values.shift(); } keys.push(k); values.push(v); },
+      take(k) { const i = find(k); if (i < 0) return undefined; const v = values[i]; keys.splice(i, 1); values.splice(i, 1); return v; },
+      each(f) { for (const v of values) f(v); },
+      // drops the entries whose value a test names
+      drop(test) { let n = 0; for (let i = 0; i < keys.length; i++) if (!test(values[i])) { keys[n] = keys[i]; values[n++] = values[i]; } keys.length = values.length = n; },
+    };
+  };
+  // one-shot buffers from their creation until they are destroyed -> {buffer, uses: the uses recorded and not yet submitted, gone, at: when it was made}
+  const sources = list(), uniforms = list();
+  const groups = list();             // bind group with one-shot uniform buffers in it, until they are destroyed -> their entries of the list above
+  const encoderUses = list();        // command encoder with uses, until it is finished -> the one-shot buffers its commands use (once per use)
+  const bufferUses = list();         // command buffer, until it is submitted -> the same, from its encoder
+  const passEncoder = list();        // compute pass, until it ends -> its command encoder
 
-  const use = (encoder, buffer) => {
-    const n = pending.get(buffer);
-    if (n === undefined) return;
-    pending.set(buffer, n + 1);
-    let list = encoderUses.get(encoder);
-    if (!list) encoderUses.set(encoder, list = []);
-    list.push(buffer);
+  const use = (encoder, entry) => {
+    entry.uses++;
+    let uses = encoderUses.get(encoder);
+    if (!uses) encoderUses.set(encoder, uses = []);
+    uses.push(entry);
   };
   const wrap = (proto, name, make) => { const f = proto[name]; if (typeof f === 'function') proto[name] = make(f); };
 
   wrap(GPUDevice.prototype, 'createBuffer', (f) => function (d) {
-    const b = f.apply(this, arguments);
-    if (S.on && d && d.mappedAtCreation && (d.usage === SRC || d.usage === UNI)) { pending.set(b, 0); S.made++; }
-    return b;
+    const buffer = f.call(this, d);
+    if (S.on && d && d.mappedAtCreation && (d.usage === SRC || d.usage === UNI)) { (d.usage === SRC ? sources : uniforms).set(buffer, { buffer, uses: 0, gone: false, at: performance.now() }); S.made++; }
+    return buffer;
   });
   wrap(GPUDevice.prototype, 'createBindGroup', (f) => function (d) {
-    const g = f.apply(this, arguments);
-    let list = null;
-    for (const e of (d && d.entries) || []) {
-      const r = e.resource, b = r && (r.buffer || r);
-      if (b && pending.has(b)) (list || (list = [])).push(b);
+    const g = f.call(this, d);
+    if (uniforms.size() && d && d.entries) {
+      let held = null;
+      for (const e of d.entries) {
+        const r = e.resource, entry = r && (r.buffer ? uniforms.get(r.buffer) : uniforms.get(r));
+        if (entry) (held || (held = [])).push(entry);
+      }
+      if (held) groups.set(g, held);
     }
-    if (list) groups.set(g, list);
     return g;
   });
-  wrap(GPUCommandEncoder.prototype, 'copyBufferToBuffer', (f) => function (src) { use(this, src); return f.apply(this, arguments); });
-  wrap(GPUCommandEncoder.prototype, 'copyBufferToTexture', (f) => function (src) { if (src) use(this, src.buffer); return f.apply(this, arguments); });
-  wrap(GPUCommandEncoder.prototype, 'beginComputePass', (f) => function () { const p = f.apply(this, arguments); passEncoder.set(p, this); return p; });
+  wrap(GPUCommandEncoder.prototype, 'copyBufferToBuffer', (f) => function (src) { const e = sources.get(src); if (e) use(this, e); return f.apply(this, arguments); });
+  wrap(GPUCommandEncoder.prototype, 'copyBufferToTexture', (f) => function (src) { const e = src && sources.get(src.buffer); if (e) use(this, e); return f.apply(this, arguments); });
+  wrap(GPUCommandEncoder.prototype, 'beginComputePass', (f) => function (d) { const p = f.call(this, d); passEncoder.set(p, this); return p; });
   if (typeof GPUComputePassEncoder !== 'undefined') {
     wrap(GPUComputePassEncoder.prototype, 'setBindGroup', (f) => function (index, group) {
-      const list = group && groups.get(group);
-      if (list) { const encoder = passEncoder.get(this); if (encoder) for (const b of list) use(encoder, b); }
-      return f.apply(this, arguments);
+      const held = groups.size() && group ? groups.get(group) : undefined;
+      if (held) { const encoder = passEncoder.get(this); if (encoder) for (const e of held) use(encoder, e); }
+      // (most calls carry no offsets: no arguments object for them)
+      return arguments.length === 2 ? f.call(this, index, group) : f.apply(this, arguments);
     });
+    wrap(GPUComputePassEncoder.prototype, 'end', (f) => function () { passEncoder.take(this); return f.call(this); });
   }
-  wrap(GPUCommandEncoder.prototype, 'finish', (f) => function () {
-    const cb = f.apply(this, arguments);
-    const list = encoderUses.get(this);
-    if (list) { encoderUses.delete(this); bufferUses.set(cb, list); }
+  wrap(GPUCommandEncoder.prototype, 'finish', (f) => function (d) {
+    const cb = f.call(this, d);
+    const uses = encoderUses.take(this);
+    if (uses) bufferUses.set(cb, uses);
     return cb;
   });
+  // (a buffer no use was seen of, one in a render pass's group say, is left to the collector after a moment: the lists stay short)
+  const FORGET_MS = 250, SWEEP_MS = 100;
+  let swept = 0;
+  const sweep = () => {
+    const now = performance.now();
+    if (now - swept < SWEEP_MS) return 0;
+    swept = now;
+    let n = 0;
+    const old = (entry) => { if (entry.uses === 0 && now - entry.at > FORGET_MS) { entry.gone = true; n++; } };
+    sources.each(old); uniforms.each(old);
+    return n;
+  };
+  const isGone = (entry) => entry.gone;
+  const anyGone = (held) => held.some(isGone);
   wrap(GPUQueue.prototype, 'submit', (f) => function (cbs) {
     const r = f.apply(this, arguments);
+    let done = 0;
     for (const cb of cbs || []) {
-      const list = bufferUses.get(cb);
-      if (!list) continue;
-      bufferUses.delete(cb);
-      for (const b of list) {
-        const n = pending.get(b) - 1;
-        if (n > 0) { pending.set(b, n); continue; }
-        pending.delete(b);
-        if (S.on) { b.destroy(); S.destroyed++; }
+      const uses = bufferUses.take(cb);
+      if (!uses) continue;
+      for (const e of uses) {
+        if (--e.uses > 0 || e.gone) continue;
+        e.gone = true;
+        done++;
+        if (S.on) { e.buffer.destroy(); S.destroyed++; }
       }
     }
+    if (sweep() + done) { sources.drop(isGone); uniforms.drop(isGone); groups.drop(anyGone); }
     return r;
   });
   wrap(GPUAdapter.prototype, 'requestDevice', (f) => function () {
@@ -93,6 +129,30 @@
       return device;
     });
   });
+})();
+
+// One lost GPU device (a driver that was reset, a computer that slept) is no reason to stay on the simplified view. The page template keeps a
+// record of the loss for as long as the tab lives and starts the forward renderer from then on, whatever the address or the game's "Try the
+// full view anyway" asks for (wasm-play.js recordGpuFallback, wasm-compat.js pickTier). So the first loss is forgotten as the page loads
+// again: the full view starts once more; a second one within ten minutes stands (this card cannot hold it), as does a card that ran out of
+// memory or could not build a pipeline. This script runs before the template's that read the record
+(() => {
+  const LOST_AT = 'mwh.gpuLostAt', AGAIN_MS = 600000;
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (!/^ue\..*\.gpuFallback$/.test(key)) continue;
+      const fell = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (!fell || fell.why !== 'device-lost') continue;
+      const last = Number(sessionStorage.getItem(LOST_AT)) || 0;
+      sessionStorage.setItem(LOST_AT, String(fell.at));
+      if (fell.at - last < AGAIN_MS) continue;
+      sessionStorage.removeItem(key);
+      // (what the page says of it after the cover: restarted, not "on the forward renderer")
+      const restart = key.replace(/gpuFallback$/, 'gpuRestart');
+      if (sessionStorage.getItem(restart) === 'device-lost-forward') sessionStorage.setItem(restart, 'device-lost');
+      console.log('PAGE GPU_FALLBACK forgotten: one lost device');
+    }
+  } catch (e) { /* no session storage: no record either */ }
 })();
 
 // A page that is left leaves no GPU memory behind (Docs/CYCLE5.md, Performance). When a tab goes to another page Chrome keeps the page it leaves in its
@@ -124,16 +184,19 @@
 // ... and no renderer memory (Docs/CYCLE5.md, Performance 2). The cached page still holds its whole renderer: the Wasm memory, 5 GB at 4K, once
 // more for each visit made in the tab. Chrome evicts a cached page that holds a Web Lock another context asks for, and the page's service
 // worker outlives the page. So the page holds a lock of its own for its whole life and tells the worker its name, now and every 20 s (which
-// also keeps the worker running); the worker asks for that lock once a second (Web/sw_ondemand.js, 'mwh-page-lock'). While the page lives the
-// request waits and is withdrawn; once the page is in the cache the request evicts it, and its memory is back within seconds (Back then loads
-// the page, as it did before). ?mwhrelease=0 leaves this out too.
+// also keeps the worker running, with its downloads and a memory-only visit's data); the worker asks for that lock once a second
+// (Web/sw_ondemand.js, 'mwh-page-lock'). While the page lives the request waits and is withdrawn; once the page is in the cache the request
+// evicts it, and its memory is back within seconds (Back then loads the page, as it did before). ?mwhrelease=0 leaves the lock out too (the
+// page then only says that it lives).
 (() => {
-  if (!navigator.locks || !navigator.serviceWorker || new URLSearchParams(location.search).get('mwhrelease') === '0') return;
+  if (!navigator.serviceWorker) return;
+  const locked = !!navigator.locks && new URLSearchParams(location.search).get('mwhrelease') !== '0';
   const name = 'mwh-page-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
-  navigator.locks.request(name, () => new Promise(() => {})).catch(() => {});
+  if (locked) navigator.locks.request(name, () => new Promise(() => {})).catch(() => {});
+  const message = locked ? { type: 'mwh-page-lock', name } : { type: 'mwh-alive' };
   const tell = () => {
     const worker = navigator.serviceWorker.controller;
-    if (worker) { try { worker.postMessage({ type: 'mwh-page-lock', name }); } catch (x) { /* the worker is being replaced: the next telling reaches the new one */ } }
+    if (worker) { try { worker.postMessage(message); } catch (x) { /* the worker is being replaced: the next telling reaches the new one */ } }
   };
   navigator.serviceWorker.addEventListener('controllerchange', tell);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tell(); });

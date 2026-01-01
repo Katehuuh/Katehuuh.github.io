@@ -9,17 +9,16 @@
 // The bar runs to the Creator's first view (the published page keeps the cover up until the game's UE_RUN GAME_READY line:
 // <meta name="ue-ready" content="game">), as one time line in two parts:
 //  1. the bytes: the module's download first (the page's own count, ueBootDownload), then the start-up set;
-//  2. the start after the bytes (the engine's last steps, then the MetaHuman face model), which takes seconds of its own: this
-//     browser's last visits measured it (kept in the page's storage), 33 s until then (a cold visit of this build at 50 Mbit: 32.8 s,
-//     the face model and then the body, which is part of the first view since round 4: its last bytes and its build; the longer,
-//     as a count that reaches 0 s and then waits reads as stuck).
+//  2. the start after the bytes (the engine's last steps, then the first character's skin and hair), which takes seconds of its own: this
+//     browser's last visits measured it (kept in the page's storage), 8 s until then. Since cycle 8 the first view is the start's character
+//     without the models (mwh.Start.Early), which load behind her; before, this part was 33 s: the face model, then the body.
 // Each part's share of the bar is its share of the expected time (the bytes' at the link's measured rate), so the bar moves at an
 // even pace and neither part jumps or crawls; the seconds left count both. The line says the megabytes and, once the link has been
 // watched long enough to trust (3 s of bytes flowing, a tenth of the bytes, two estimates in a row within 30 %), the seconds left:
 // the first seconds of a visit are slow (the module compiles, the worker starts) and a rate taken over them is far too low.
 // The bar never goes back and is never full before the cover lifts. Until the plan arrives nothing moves (the stock bar and its step
-// list stay hidden: the list's figures are the module's alone and its lines are the developers'); without a plan after a few
-// seconds (a build without the worker) the page's own bar, line and list come back as they were.
+// list stay hidden: the list's figures are the module's alone and its lines are the developers'); without a plan some seconds after the
+// visitor pressed Start and the worker took the page (a build without our worker) the page's own bar, line and list come back as they were.
 
 // A file dropped on the page before the Creator has started (the cover is up for up to a minute on a slow link): the browser would open it
 // or save it and the page, with the Creator still loading, would be lost. From the page's load the window takes a drop of files itself and
@@ -78,16 +77,15 @@
   const stockBar = window.progressBar;
   const stockShow = window.progressShow;
   const state = { plan: null, loaded: 0, samples: [], flowAt: 0, flowDone: 0, engineAt: 0, bytesDoneAt: 0, tailFrom: null, estimates: [], shownLeft: null };
-  const FALLBACK_MS = 5000;          // no plan by then: the page's own cover
+  const FALLBACK_MS = 12000;         // no plan this long after a worker took the page (it reads the build's list first): the page's own cover
+  const NO_WORKER_MS = 17000;        // ... or no worker this long after Start (the page's loader waits up to 15 s for one)
   const MIN_FLOW_MS = 3000;          // the rate is trusted after this long with bytes flowing ...
   const MIN_FLOW_BYTES = 5 * 1048576;   // ... and this many bytes in ...
   const MIN_FLOW_SHARE = 0.1;        // ... and this share of the bytes needed
   const AGREE = 0.30;                // two estimates in a row within this share of each other
   const TAIL_KEY = 'mwh-cover-tail-s';
-  const TAIL_DEFAULT_S = 33;         // the start after the engine is ready, until this browser has measured it: the face model (16 s) and, since the
-                                     // body is part of the first view, the body's last bytes and its build (a cold visit at 50 Mbit: 32.8 s; warm ones are shorter, and this browser's own median replaces this)
+  const TAIL_DEFAULT_S = 8;          // the start after the engine is ready, until this browser has measured it
   const BYTES_SHARE_DEFAULT = 0.65;  // the bytes' share of the bar until the link's rate is known
-  const t0 = performance.now();
   let fallback = false;
   let shown = 0;
   let bytesShare = BYTES_SHARE_DEFAULT;
@@ -163,10 +161,15 @@
     if (s < 4) return ', almost ready';
     return `, about ${s < 90 ? Math.ceil(s) + ' s' : Math.round(s / 60) + ' min'} left`;
   }
+  // the worker's word that the connection is gone; it says so again with every try, so one it does not repeat (the browser stopped it) is old
+  const LINE_WORD_MS = 30000;
+  let lineAt = -1;
+  const lineGone = (now) => lineAt >= 0 && now - lineAt < LINE_WORD_MS;
   function text(now) {
+    if (lineGone(now)) return 'The connection is gone. Loading goes on by itself once it is back';
     const [done, need] = bytes();
     const left = leftText(stableLeft(now));
-    if (state.engineAt) return `Starting the MetaHuman face model${left}`;
+    if (state.engineAt) return `Getting the first character ready${left}`;
     if (state.bytesDoneAt) return `Starting the Creator${left}`;
     return `Loading the Creator: ${mb(done)} of ${mb(need)} MB${left}`;
   }
@@ -226,6 +229,10 @@
     } else if (d.type === 'mwh-startup-progress') {
       state.loaded = d.loaded || 0;
       if (!state.plan && d.total > 0) state.plan = planOf(d);
+    } else if (d.type === 'mwh-line') {
+      // (the time left is measured anew once it is back)
+      if (!d.down && lineAt >= 0) { state.samples = []; state.estimates = []; state.shownLeft = null; }
+      lineAt = d.down ? performance.now() : -1;
     }
   });
   // the engine's ready marker (the page bridge's event; older names too): the face model's part starts here
@@ -236,25 +243,35 @@
     });
   }
   // the plan is asked for until the worker has answered (a first visit has no controlling worker for the first moments); without
-  // one in a few seconds the page's own cover comes back, its step list included
-  const asker = setInterval(() => {
-    if (state.plan || ready()) { clearInterval(asker); return; }
-    if (performance.now() - t0 > FALLBACK_MS) {
-      clearInterval(asker);
-      fallback = true;
-      document.documentElement.classList.add('mwh-steps');
-      return;
-    }
-    const c = navigator.serviceWorker.controller;
-    if (c) c.postMessage({ type: 'mwh-startup-plan?' });
-  }, 400);
+  // one in some seconds the page's own cover comes back, its step list included. The clock starts with the load: the page's start gate opens
+  // when the visitor has pressed Start under the storage question (Web/mwh-storage.js), however long they read it, and no worker is
+  // registered before
+  const startAsking = () => {
+    const startedAt = performance.now();
+    let workerAt = 0;
+    const asker = setInterval(() => {
+      if (state.plan || ready()) { clearInterval(asker); return; }
+      const now = performance.now();
+      const c = navigator.serviceWorker.controller;
+      if (c && !workerAt) workerAt = now;
+      if (workerAt ? now - workerAt > FALLBACK_MS : now - startedAt > NO_WORKER_MS) {
+        clearInterval(asker);
+        fallback = true;
+        document.documentElement.classList.add('mwh-steps');
+        return;
+      }
+      if (c) c.postMessage({ type: 'mwh-startup-plan?' });
+    }, 400);
+  };
+  Promise.resolve(window.ueStartGate).then(startAsking, startAsking);
   // (until the cover lifts, or the page's own cover is back: refresh has nothing to do after either)
   const refresher = setInterval(() => { if (ready() || fallback) clearInterval(refresher); else refresh(); }, 400);
   // the start's own seconds, kept for this browser's next visit (from the bytes in to the cover lifting)
   const lifted = setInterval(() => {
     if (!ready()) return;
     clearInterval(lifted);
-    if (state.bytesDoneAt && !fallback) recordTail((performance.now() - state.bytesDoneAt) / 1000);
+    // (not of a start that failed: the game lifts the cover for its card then, MwhPage::LiftCover)
+    if (state.bytesDoneAt && !fallback && !window.mwhStartFailed) recordTail((performance.now() - state.bytesDoneAt) / 1000);
   }, 200);
 
   // The stock page asks for a value (its own easing, the engine's reports): while the plan holds (or is awaited) the bar is ours;
