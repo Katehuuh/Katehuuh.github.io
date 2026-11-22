@@ -1,0 +1,84 @@
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="500" fill="#fff5f7"/>
+  
+  <!-- Head -->
+  <circle cx="200" cy="180" r="90" fill="#f4a460"/>
+  
+  <!-- Left Ear -->
+  <path d="M 140 110 Q 120 60 140 80 Q 150 100 150 130 Z" fill="#f4a460"/>
+  <path d="M 145 115 Q 135 85 145 95 Q 150 110 148 125 Z" fill="#ffb88c"/>
+  
+  <!-- Right Ear -->
+  <path d="M 260 110 Q 280 60 260 80 Q 250 100 250 130 Z" fill="#f4a460"/>
+  <path d="M 255 115 Q 265 85 255 95 Q 250 110 252 125 Z" fill="#ffb88c"/>
+  
+  <!-- Eyes -->
+  <ellipse cx="170" cy="160" rx="18" ry="28" fill="#ffffff"/>
+  <ellipse cx="230" cy="160" rx="18" ry="28" fill="#ffffff"/>
+  
+  <!-- Pupils -->
+  <ellipse cx="172" cy="170" rx="10" ry="16" fill="#2c3e50"/>
+  <ellipse cx="232" cy="170" rx="10" ry="16" fill="#2c3e50"/>
+  
+  <!-- Eye Shine -->
+  <circle cx="175" cy="165" r="4" fill="#ffffff"/>
+  <circle cx="235" cy="165" r="4" fill="#ffffff"/>
+  
+  <!-- Nose -->
+  <path d="M 200 195 L 195 210 L 205 210 Z" fill="#ff69b4"/>
+  
+  <!-- Mouth -->
+  <path d="M 200 210 Q 185 225 175 220" stroke="#2c3e50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 200 210 Q 215 225 225 220" stroke="#2c3e50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Whiskers Left -->
+  <line x1="130" y1="175" x2="80" y2="170" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  <line x1="130" y1="190" x2="75" y2="195" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  <line x1="130" y1="205" x2="80" y2="220" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Whiskers Right -->
+  <line x1="270" y1="175" x2="320" y2="170" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  <line x1="270" y1="190" x2="325" y2="195" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  <line x1="270" y1="205" x2="320" y2="220" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Body -->
+  <ellipse cx="200" cy="310" rx="75" ry="95" fill="#f4a460"/>
+  
+  <!-- Chest/Belly -->
+  <ellipse cx="200" cy="320" rx="50" ry="75" fill="#ffb88c"/>
+  
+  <!-- Left Front Paw -->
+  <ellipse cx="160" cy="390" rx="22" ry="40" fill="#f4a460"/>
+  <ellipse cx="160" cy="420" rx="28" ry="18" fill="#f4a460"/>
+  <circle cx="148" cy="430" r="6" fill="#ffb88c"/>
+  <circle cx="160" cy="432" r="6" fill="#ffb88c"/>
+  <circle cx="172" cy="430" r="6" fill="#ffb88c"/>
+  
+  <!-- Right Front Paw -->
+  <ellipse cx="240" cy="390" rx="22" ry="40" fill="#f4a460"/>
+  <ellipse cx="240" cy="420" rx="28" ry="18" fill="#f4a460"/>
+  <circle cx="228" cy="430" r="6" fill="#ffb88c"/>
+  <circle cx="240" cy="432" r="6" fill="#ffb88c"/>
+  <circle cx="252" cy="430" r="6" fill="#ffb88c"/>
+  
+  <!-- Left Back Paw -->
+  <ellipse cx="140" cy="390" rx="20" ry="38" fill="#f4a460" transform="rotate(-20 140 390)"/>
+  <ellipse cx="125" cy="425" rx="26" ry="16" fill="#f4a460" transform="rotate(-20 125 425)"/>
+  
+  <!-- Right Back Paw -->
+  <ellipse cx="260" cy="390" rx="20" ry="38" fill="#f4a460" transform="rotate(20 260 390)"/>
+  <ellipse cx="275" cy="425" rx="26" ry="16" fill="#f4a460" transform="rotate(20 275 425)"/>
+  
+  <!-- Tail -->
+  <path d="M 160 310 Q 100 280 90 200 Q 85 150 100 120" stroke="#f4a460" stroke-width="35" fill="none" stroke-linecap="round"/>
+  
+  <!-- Blush Left -->
+  <circle cx="120" cy="190" r="15" fill="#ffb3d9" opacity="0.6"/>
+  
+  <!-- Blush Right -->
+  <circle cx="280" cy="190" r="15" fill="#ffb3d9" opacity="0.6"/>
+  
+  <!-- Mouth Smile Detail -->
+  <path d="M 200 210 L 200 225" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+</svg>

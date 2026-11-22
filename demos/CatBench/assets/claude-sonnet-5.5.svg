@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <title>Cute Kitten</title>
+  <desc>An adorable orange tabby kitten with big green eyes sitting on a pink rug, next to a ball of blue yarn.</desc>
+
+  <defs>
+    <!-- Backgrounds -->
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e8"/>
+      <stop offset="1" stop-color="#ffdcc6"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1d1ae"/>
+      <stop offset="1" stop-color="#deb184"/>
+    </linearGradient>
+    <radialGradient id="rug" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#ffc9d3"/>
+      <stop offset="1" stop-color="#f6a9ba"/>
+    </radialGradient>
+
+    <!-- Fur -->
+    <radialGradient id="bodyGrad" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffc57c"/>
+      <stop offset="0.6" stop-color="#f6a041"/>
+      <stop offset="1" stop-color="#e68220"/>
+    </radialGradient>
+    <radialGradient id="headGrad" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffd392"/>
+      <stop offset="0.55" stop-color="#f8a84b"/>
+      <stop offset="1" stop-color="#e98a26"/>
+    </radialGradient>
+    <linearGradient id="creamGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7ec"/>
+      <stop offset="1" stop-color="#efdac0"/>
+    </linearGradient>
+    <radialGradient id="earInner" cx="0.5" cy="0.7" r="0.7">
+      <stop offset="0" stop-color="#ffb9c6"/>
+      <stop offset="1" stop-color="#ee7f98"/>
+    </radialGradient>
+
+    <!-- Eyes & nose -->
+    <radialGradient id="iris" cx="0.5" cy="0.6" r="0.65">
+      <stop offset="0" stop-color="#eaffa6"/>
+      <stop offset="0.4" stop-color="#a4e24f"/>
+      <stop offset="0.8" stop-color="#3fa043"/>
+      <stop offset="1" stop-color="#1d6a35"/>
+    </radialGradient>
+    <linearGradient id="noseGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa4b7"/>
+      <stop offset="1" stop-color="#e8647e"/>
+    </linearGradient>
+
+    <!-- Yarn -->
+    <radialGradient id="yarn" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#9ccaff"/>
+      <stop offset="0.6" stop-color="#4f8de3"/>
+      <stop offset="1" stop-color="#2d60b5"/>
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="blur8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="blur2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+
+    <clipPath id="eyeClip"><ellipse rx="35" ry="41"/></clipPath>
+    <clipPath id="yarnClip"><circle cx="135" cy="685" r="46"/></clipPath>
+
+    <!-- Eye (centered at origin) -->
+    <g id="eye">
+      <ellipse rx="39" ry="45" fill="#2a1a14"/>
+      <g clip-path="url(#eyeClip)">
+        <ellipse rx="35" ry="41" fill="url(#iris)"/>
+        <ellipse cx="0" cy="26" rx="25" ry="15" fill="#efffb5" opacity="0.35"/>
+        <g stroke="#e6ff9a" stroke-width="1.6" opacity="0.4" stroke-linecap="round">
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(0)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(40)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(80)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(120)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(160)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(200)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(240)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(280)"/>
+          <line x1="0" y1="-16" x2="0" y2="-38" transform="rotate(320)"/>
+        </g>
+        <ellipse cx="0" cy="-33" rx="41" ry="28" fill="#0a2a14" opacity="0.38"/>
+        <ellipse rx="16" ry="27" fill="#0b0b0b"/>
+      </g>
+      <circle cx="-12" cy="-17" r="10" fill="#fff"/>
+      <circle cx="13" cy="17" r="5" fill="#fff" opacity="0.9"/>
+      <circle cx="-3" cy="6" r="2.2" fill="#fff" opacity="0.6"/>
+    </g>
+
+    <!-- Ear (left) -->
+    <g id="ear">
+      <path d="M 248 290 C 236 220 244 160 272 124 C 305 140 345 178 362 214 Z"
+            fill="url(#headGrad)" stroke="#d97a1d" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 266 262 C 260 210 266 172 277 152 C 300 164 325 188 340 214 Z" fill="url(#earInner)"/>
+      <g stroke="#fff0e0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85">
+        <path d="M 282 218 Q 288 234 288 250"/>
+        <path d="M 295 205 Q 305 222 309 238"/>
+        <path d="M 309 200 Q 320 214 325 226"/>
+      </g>
+      <path d="M 262 150 Q 268 136 274 130" stroke="#c96d17" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+    </g>
+
+    <!-- Left half of face details -->
+    <g id="faceL">
+      <!-- cheek stripes -->
+      <g stroke="#c4631a" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75">
+        <path d="M 245 322 Q 263 324 280 334"/>
+        <path d="M 243 347 Q 263 347 282 353"/>
+        <path d="M 252 371 Q 268 369 285 371"/>
+      </g>
+      <!-- forehead side stripe -->
+      <path d="M 350 212 L 370 208 Q 372 240 368 262 Q 358 240 350 212 Z" fill="#c4631a" opacity="0.8"/>
+      <path d="M 308 232 L 326 224 Q 330 248 326 266 Q 314 252 308 232 Z" fill="#c4631a" opacity="0.6"/>
+      <!-- brow whiskers -->
+      <g stroke="#7b5a48" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.6">
+        <path d="M 316 282 Q 304 270 290 268"/>
+        <path d="M 330 274 Q 324 258 314 252"/>
+      </g>
+      <!-- whisker dots -->
+      <g fill="#b9835c" opacity="0.65">
+        <circle cx="352" cy="390" r="2.2"/>
+        <circle cx="364" cy="396" r="2.2"/>
+        <circle cx="350" cy="402" r="2.2"/>
+        <circle cx="362" cy="407" r="2.2"/>
+      </g>
+      <!-- whiskers -->
+      <g stroke="#7b5a48" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.65">
+        <path d="M 352 393 Q 270 366 185 372"/>
+        <path d="M 350 401 Q 265 402 178 420"/>
+        <path d="M 353 409 Q 275 432 195 468"/>
+      </g>
+    </g>
+
+    <!-- Left half of body details -->
+    <g id="haunchL">
+      <ellipse cx="262" cy="615" rx="78" ry="86" fill="url(#bodyGrad)" stroke="#d97a1d" stroke-opacity="0.45" stroke-width="2"/>
+      <ellipse cx="240" cy="585" rx="30" ry="42" fill="#fff" opacity="0.14" filter="url(#blur8)"/>
+      <g stroke="#c4631a" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.6">
+        <path d="M 189 590 Q 215 590 232 612"/>
+        <path d="M 187 625 Q 214 626 230 650"/>
+        <path d="M 195 660 Q 218 660 232 678"/>
+      </g>
+    </g>
+    <g id="hindFootL">
+      <ellipse cx="270" cy="702" rx="54" ry="22" fill="url(#creamGrad)" stroke="#dcc3a3" stroke-width="2"/>
+      <g stroke="#d3b793" stroke-width="2.5" stroke-linecap="round" fill="none">
+        <path d="M 245 706 Q 246 713 245 718"/>
+        <path d="M 262 708 Q 263 715 262 720"/>
+        <path d="M 279 708 Q 280 715 279 720"/>
+      </g>
+    </g>
+    <g id="frontLegL">
+      <path d="M 334 478 C 320 530 312 620 318 686 C 320 712 399 712 399 686 C 400 640 398 570 396 478 Z" fill="url(#creamGrad)"/>
+      <path d="M 334 500 C 322 545 314 620 318 686 C 320 712 399 712 399 686" fill="none" stroke="#dcc3a3" stroke-width="2.5" stroke-linecap="round"/>
+      <g stroke="#d3b793" stroke-width="2.5" stroke-linecap="round" fill="none">
+        <path d="M 340 690 Q 341 698 340 705"/>
+        <path d="M 358 692 Q 359 700 358 707"/>
+        <path d="M 376 690 Q 377 698 376 705"/>
+      </g>
+      <g stroke="#f0b772" stroke-width="5" stroke-linecap="round" opacity="0.7">
+        <path d="M 316 590 Q 326 592 332 596"/>
+        <path d="M 315 620 Q 326 621 333 625"/>
+      </g>
+    </g>
+    <g id="shoulderL" stroke="#c4631a" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.6">
+      <path d="M 282 497 Q 300 497 316 512"/>
+      <path d="M 300 470 Q 314 476 324 490"/>
+    </g>
+
+    <!-- Heart & sparkle -->
+    <path id="heart" d="M0 6 C -14 -10 -26 4 0 24 C 26 4 14 -10 0 6Z"/>
+    <path id="sparkle" d="M0 -14 Q 2 -2 14 0 Q 2 2 0 14 Q -2 2 -14 0 Q -2 -2 0 -14Z"/>
+  </defs>
+
+  <!-- ============ BACKGROUND ============ -->
+  <rect width="800" height="800" fill="url(#wall)"/>
+  <!-- bokeh -->
+  <g fill="#fff" opacity="0.35">
+    <circle cx="90" cy="110" r="46"/>
+    <circle cx="710" cy="90" r="34"/>
+    <circle cx="610" cy="300" r="52"/>
+    <circle cx="170" cy="380" r="30"/>
+    <circle cx="730" cy="420" r="26"/>
+  </g>
+  <rect y="610" width="800" height="190" fill="url(#floor)"/>
+  <rect y="604" width="800" height="10" fill="#c99a70" opacity="0.5"/>
+  <!-- rug -->
+  <ellipse cx="400" cy="704" rx="345" ry="74" fill="#e48fa4" opacity="0.5"/>
+  <ellipse cx="400" cy="698" rx="340" ry="72" fill="url(#rug)"/>
+  <ellipse cx="400" cy="698" rx="318" ry="62" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" opacity="0.8"/>
+
+  <!-- hearts & sparkles -->
+  <g fill="#ff8fa8" opacity="0.75">
+    <use href="#heart" transform="translate(660 170) scale(0.9) rotate(12)"/>
+    <use href="#heart" transform="translate(120 230) scale(0.6) rotate(-15)"/>
+    <use href="#heart" transform="translate(705 300) scale(0.5) rotate(20)"/>
+  </g>
+  <g fill="#fff" opacity="0.95">
+    <use href="#sparkle" transform="translate(95 160) scale(0.9)"/>
+    <use href="#sparkle" transform="translate(600 120) scale(0.7)"/>
+    <use href="#sparkle" transform="translate(690 230) scale(0.5)"/>
+  </g>
+
+  <!-- ============ YARN BALL ============ -->
+  <ellipse cx="140" cy="729" rx="48" ry="9" fill="#7a3b4a" opacity="0.28" filter="url(#blur4)"/>
+  <path d="M 172 720 C 230 765 290 752 322 712" fill="none" stroke="#2d60b5" stroke-width="6" stroke-linecap="round" opacity="0.35" transform="translate(0 3)"/>
+  <path d="M 172 720 C 230 765 290 752 322 712" fill="none" stroke="#4f8de3" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="135" cy="685" r="46" fill="url(#yarn)"/>
+  <g clip-path="url(#yarnClip)" fill="none" stroke-linecap="round">
+    <g stroke="#2d60b5" stroke-width="3" opacity="0.7">
+      <path d="M 85 668 Q 135 640 190 680"/>
+      <path d="M 82 692 Q 138 662 192 702"/>
+      <path d="M 92 718 Q 145 688 185 728"/>
+      <path d="M 118 635 Q 150 685 124 738"/>
+      <path d="M 148 633 Q 180 685 152 738"/>
+    </g>
+    <g stroke="#b5d6ff" stroke-width="2" opacity="0.7">
+      <path d="M 85 676 Q 135 648 190 688"/>
+      <path d="M 92 726 Q 145 696 185 736"/>
+      <path d="M 124 633 Q 156 685 130 738"/>
+    </g>
+  </g>
+  <ellipse cx="118" cy="665" rx="12" ry="7" fill="#fff" opacity="0.4" transform="rotate(-30 118 665)"/>
+
+  <!-- ============ KITTEN ============ -->
+  <!-- soft shadow -->
+  <ellipse cx="400" cy="712" rx="235" ry="22" fill="#7a3b4a" opacity="0.3" filter="url(#blur8)"/>
+
+  <!-- tail -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 560 670 C 650 700 735 640 722 555 C 713 495 665 465 640 495" stroke="#e48a2a" stroke-width="48"/>
+    <path d="M 560 670 C 650 700 735 640 722 555 C 713 495 665 465 640 495" stroke="#f6a548" stroke-width="40"/>
+    <path d="M 560 670 C 650 700 735 640 722 555 C 713 495 665 465 640 495" stroke="#b9561a" stroke-width="42" stroke-linecap="butt" stroke-dasharray="11 24" stroke-dashoffset="-6" opacity="0.65"/>
+    <path d="M 566 662 C 650 688 724 636 712 558" stroke="#fff" stroke-width="8" opacity="0.2"/>
+  </g>
+  <circle cx="640" cy="495" r="21" fill="#a94d17" opacity="0.85"/>
+
+  <!-- body -->
+  <ellipse cx="400" cy="575" rx="188" ry="135" fill="url(#bodyGrad)"/>
+
+  <!-- haunches & hind feet -->
+  <use href="#haunchL"/>
+  <use href="#haunchL" transform="translate(800 0) scale(-1 1)"/>
+  <use href="#hindFootL"/>
+  <use href="#hindFootL" transform="translate(800 0) scale(-1 1)"/>
+
+  <!-- chest patch -->
+  <ellipse cx="400" cy="515" rx="80" ry="88" fill="#fff6ea" filter="url(#blur2)"/>
+  <g stroke="#e6cfb2" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M 370 450 Q 376 462 372 474"/>
+    <path d="M 392 452 Q 398 466 394 480"/>
+    <path d="M 414 452 Q 410 466 414 480"/>
+    <path d="M 432 450 Q 426 462 430 474"/>
+  </g>
+
+  <!-- shoulder stripes -->
+  <use href="#shoulderL"/>
+  <use href="#shoulderL" transform="translate(800 0) scale(-1 1)"/>
+
+  <!-- front legs -->
+  <use href="#frontLegL"/>
+  <use href="#frontLegL" transform="translate(800 0) scale(-1 1)"/>
+  <path d="M 400 520 L 400 698" stroke="#dcc3a3" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- neck shadow under head -->
+  <ellipse cx="400" cy="440" rx="125" ry="16" fill="#a85a22" opacity="0.3" filter="url(#blur4)"/>
+
+  <!-- ears -->
+  <use href="#ear"/>
+  <use href="#ear" transform="translate(800 0) scale(-1 1)"/>
+
+  <!-- head -->
+  <path d="M 245 340
+           C 240 250 320 205 400 205
+           C 480 205 560 250 555 340
+           C 575 355 560 380 540 385
+           C 545 400 520 410 505 408
+           C 470 445 330 445 295 408
+           C 280 410 255 400 260 385
+           C 240 380 225 355 245 340 Z"
+        fill="url(#headGrad)" stroke="#c96d17" stroke-opacity="0.5" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- head highlight -->
+  <ellipse cx="400" cy="238" rx="80" ry="22" fill="#fff" opacity="0.18" filter="url(#blur8)"/>
+
+  <!-- forehead center stripe -->
+  <path d="M 390 206 L 410 206 Q 405 245 400 274 Q 395 245 390 206 Z" fill="#c4631a" opacity="0.85"/>
+
+  <!-- light fur strokes -->
+  <g stroke="#ffe3ac" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7">
+    <path d="M 300 238 q 6 8 4 18"/>
+    <path d="M 322 222 q 5 8 3 16"/>
+    <path d="M 500 238 q -6 8 -4 18"/>
+    <path d="M 478 222 q -5 8 -3 16"/>
+    <path d="M 262 300 q 4 8 2 16"/>
+    <path d="M 538 300 q -4 8 -2 16"/>
+  </g>
+
+  <!-- muzzle -->
+  <g fill="#fff9f0">
+    <ellipse cx="372" cy="390" rx="46" ry="34"/>
+    <ellipse cx="428" cy="390" rx="46" ry="34"/>
+    <ellipse cx="400" cy="413" rx="36" ry="18"/>
+    <ellipse cx="400" cy="368" rx="22" ry="22"/>
+  </g>
+
+  <!-- blush -->
+  <ellipse cx="296" cy="386" rx="26" ry="15" fill="#ff8fa3" opacity="0.4" filter="url(#blur4)"/>
+  <ellipse cx="504" cy="386" rx="26" ry="15" fill="#ff8fa3" opacity="0.4" filter="url(#blur4)"/>
+
+  <!-- face details (mirrored pair) -->
+  <use href="#faceL"/>
+  <use href="#faceL" transform="translate(800 0) scale(-1 1)"/>
+
+  <!-- eyes -->
+  <use href="#eye" transform="translate(335 330)"/>
+  <use href="#eye" transform="translate(465 330)"/>
+
+  <!-- tongue -->
+  <path d="M 392 404 Q 391 425 400 425 Q 409 425 408 404 Z" fill="#ff7f9a"/>
+  <path d="M 400 408 L 400 421" stroke="#e0587a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- mouth -->
+  <g stroke="#7a3b2e" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M 400 388 L 400 400"/>
+    <path d="M 400 400 Q 392 413 377 407"/>
+    <path d="M 400 400 Q 408 413 423 407"/>
+  </g>
+
+  <!-- nose -->
+  <path d="M 382 365 Q 400 357 418 365 Q 413 383 400 390 Q 387 383 382 365 Z"
+        fill="url(#noseGrad)" stroke="#d45f78" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="394" cy="367" rx="8" ry="3.5" fill="#fff" opacity="0.55"/>
+</svg>

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <title>Cute orange tabby kitten</title>
+
+  <!-- ======= Background ======= -->
+  <rect width="800" height="800" fill="#FBF3E6"/>
+  <circle cx="400" cy="430" r="315" fill="#F6E7CE"/>
+
+  <!-- Sparkles -->
+  <g fill="#E9CFA4">
+    <path d="M0,-14 C1.5,-5 5,-1.5 14,0 C5,1.5 1.5,5 0,14 C-1.5,5 -5,1.5 -14,0 C-5,-1.5 -1.5,-5 0,-14 Z" transform="translate(92,132)"/>
+    <path d="M0,-14 C1.5,-5 5,-1.5 14,0 C5,1.5 1.5,5 0,14 C-1.5,5 -5,1.5 -14,0 C-5,-1.5 -1.5,-5 0,-14 Z" transform="translate(700,120) scale(0.9)"/>
+    <path d="M0,-14 C1.5,-5 5,-1.5 14,0 C5,1.5 1.5,5 0,14 C-1.5,5 -5,1.5 -14,0 C-5,-1.5 -1.5,-5 0,-14 Z" transform="translate(68,308) scale(0.7)"/>
+    <path d="M0,-14 C1.5,-5 5,-1.5 14,0 C5,1.5 1.5,5 0,14 C-1.5,5 -5,1.5 -14,0 C-5,-1.5 -1.5,-5 0,-14 Z" transform="translate(724,332) scale(0.65)"/>
+    <path d="M0,-14 C1.5,-5 5,-1.5 14,0 C5,1.5 1.5,5 0,14 C-1.5,5 -5,1.5 -14,0 C-5,-1.5 -1.5,-5 0,-14 Z" transform="translate(712,632) scale(0.8)"/>
+    <circle cx="122" cy="182" r="4"/>
+    <circle cx="668" cy="392" r="4"/>
+    <circle cx="88" cy="548" r="4"/>
+    <circle cx="748" cy="560" r="4"/>
+  </g>
+
+  <!-- Tiny floating hearts -->
+  <path d="M0,-2 C-4,-10 -16,-8 -16,2 C-16,10 -6,16 0,22 C6,16 16,10 16,2 C16,-8 4,-10 0,-2 Z"
+        transform="translate(648,198) rotate(15)" fill="#F2BCA6"/>
+  <path d="M0,-2 C-4,-10 -16,-8 -16,2 C-16,10 -6,16 0,22 C6,16 16,10 16,2 C16,-8 4,-10 0,-2 Z"
+        transform="translate(135,258) rotate(-12) scale(0.6)" fill="#F2BCA6"/>
+
+  <!-- ======= Ground shadows ======= -->
+  <ellipse cx="400" cy="678" rx="245" ry="26" fill="#EBD6B8"/>
+  <ellipse cx="165" cy="700" rx="42" ry="9" fill="#EBD6B8"/>
+
+  <!-- ======= Ball of yarn ======= -->
+  <circle cx="165" cy="655" r="46" fill="#A3C6CF"/>
+  <g fill="none" stroke="#7BA3B0" stroke-width="5" stroke-linecap="round">
+    <path d="M124,640 C145,612 188,614 207,646"/>
+    <path d="M122,664 C152,682 196,674 208,650"/>
+    <path d="M136,686 C162,698 190,692 205,676"/>
+    <path d="M152,616 C142,642 146,668 158,690"/>
+  </g>
+  <path d="M208,672 C252,704 305,700 350,674 C360,668 364,660 357,653"
+        fill="none" stroke="#7BA3B0" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- ======= Tail (curling around the right side) ======= -->
+  <path d="M480,555 C570,570 620,620 605,665 C592,698 548,706 505,690"
+        fill="none" stroke="#F5A65B" stroke-width="44" stroke-linecap="round"/>
+  <g stroke="#E1893C" stroke-width="10" stroke-linecap="round">
+    <path d="M551,596 L567,568"/>
+    <path d="M590,630 L614,618"/>
+    <path d="M566,683 L566,709"/>
+  </g>
+  <circle cx="505" cy="690" r="20" fill="#FFF4E3"/>
+
+  <!-- ======= Body ======= -->
+  <path d="M400,415 C460,415 495,470 505,540 C515,610 480,655 400,655 C320,655 285,610 295,540 C305,470 340,415 400,415 Z"
+        fill="#F5A65B"/>
+
+  <!-- Body tabby stripes -->
+  <g fill="none" stroke="#E1893C" stroke-width="13" stroke-linecap="round">
+    <path d="M312,476 C324,486 332,500 334,516"/>
+    <path d="M306,514 C318,524 328,538 332,554"/>
+    <path d="M488,476 C476,486 468,500 466,516"/>
+    <path d="M494,514 C482,524 472,538 468,554"/>
+  </g>
+
+  <!-- Cream chest with fluffy scalloped edge -->
+  <path d="M345,424 C362,412 438,412 455,424 C470,458 474,508 456,552
+           C449,566 436,558 431,570 C426,582 412,574 400,586
+           C388,574 374,582 369,570 C364,558 351,566 344,552
+           C326,508 330,458 345,424 Z" fill="#FCEFD9"/>
+
+  <!-- Hind paws -->
+  <ellipse cx="332" cy="644" rx="36" ry="23" fill="#FFF4E3"/>
+  <ellipse cx="468" cy="644" rx="36" ry="23" fill="#FFF4E3"/>
+  <g stroke="#EAD3B3" stroke-width="4" stroke-linecap="round">
+    <path d="M322,638 L322,656"/><path d="M342,638 L342,656"/>
+    <path d="M458,638 L458,656"/><path d="M478,638 L478,656"/>
+  </g>
+
+  <!-- Front legs with white socks -->
+  <rect x="356" y="540" width="40" height="112" rx="20" fill="#FFF8EC"/>
+  <rect x="404" y="540" width="40" height="112" rx="20" fill="#FFF8EC"/>
+  <g stroke="#EAD3B3" stroke-width="4" stroke-linecap="round">
+    <path d="M368,634 L368,652"/><path d="M383,634 L383,652"/>
+    <path d="M416,634 L416,652"/><path d="M431,634 L431,652"/>
+  </g>
+
+  <!-- ======= Ears ======= -->
+  <path d="M258,232 C250,192 246,142 249,102 C250,97 254,96 259,100 C285,120 316,144 342,166 Z"
+        fill="#F5A65B" stroke="#F5A65B" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M542,232 C550,192 554,142 551,102 C550,97 546,96 541,100 C515,120 484,144 458,166 Z"
+        fill="#F5A65B" stroke="#F5A65B" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M272,214 C266,186 263,154 266,126 C267,121 270,120 274,123 C293,138 312,156 330,176 Z"
+        fill="#F5B49B" stroke="#F5B49B" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M528,214 C534,186 537,154 534,126 C533,121 530,120 526,123 C507,138 488,156 470,176 Z"
+        fill="#F5B49B" stroke="#F5B49B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- ======= Head ======= -->
+  <path d="M400,150 C500,150 560,220 560,300 C560,380 500,430 400,430
+           C300,430 240,380 240,300 C240,220 300,150 400,150 Z" fill="#F5A65B"/>
+
+  <!-- Cheek fluff tufts -->
+  <path d="M242,288 L212,280 L244,302 Z" fill="#F5A65B"/>
+  <path d="M242,306 L208,308 L246,324 Z" fill="#F5A65B"/>
+  <path d="M558,288 L588,280 L556,302 Z" fill="#F5A65B"/>
+  <path d="M558,306 L592,308 L554,324 Z" fill="#F5A65B"/>
+
+  <!-- Little cowlick on top -->
+  <path d="M386,151 L396,131 L401,141 L407,129 L415,151 Z" fill="#F5A65B"/>
+
+  <!-- Soft light patch on the nose bridge -->
+  <ellipse cx="400" cy="285" rx="26" ry="62" fill="#FBC287" opacity="0.5"/>
+
+  <!-- Forehead tabby stripes (the classic "M") -->
+  <g fill="none" stroke="#E1893C" stroke-linecap="round">
+    <path d="M400,162 L400,230" stroke-width="15"/>
+    <path d="M400,230 L400,336" stroke-width="10"/>
+    <path d="M366,168 L371,212" stroke-width="13"/>
+    <path d="M434,168 L429,212" stroke-width="13"/>
+    <path d="M348,180 L355,200" stroke-width="10"/>
+    <path d="M452,180 L445,200" stroke-width="10"/>
+  </g>
+
+  <!-- Cheek stripes -->
+  <g fill="none" stroke="#E1893C" stroke-width="10" stroke-linecap="round">
+    <path d="M260,316 L296,322"/><path d="M256,338 L292,345"/>
+    <path d="M540,316 L504,322"/><path d="M544,338 L508,345"/>
+  </g>
+
+  <!-- Whisker-spot freckles above the eyes -->
+  <g fill="#EFC08D">
+    <circle cx="310" cy="240" r="3.2"/><circle cx="293" cy="251" r="3.2"/><circle cx="327" cy="231" r="3.2"/>
+    <circle cx="490" cy="240" r="3.2"/><circle cx="507" cy="251" r="3.2"/><circle cx="473" cy="231" r="3.2"/>
+  </g>
+
+  <!-- ======= Eyes ======= -->
+  <g>
+    <ellipse cx="330" cy="296" rx="40" ry="45" fill="#5C8F57" stroke="#43663F" stroke-width="3"/>
+    <ellipse cx="330" cy="296" rx="14" ry="31" fill="#2B2118"/>
+    <ellipse cx="330" cy="316" rx="24" ry="9" fill="#7FAF7A" opacity="0.65"/>
+    <circle cx="317" cy="281" r="12" fill="#FFFFFF"/>
+    <circle cx="340" cy="309" r="5.5" fill="#FFFFFF" opacity="0.95"/>
+  </g>
+  <g>
+    <ellipse cx="470" cy="296" rx="40" ry="45" fill="#5C8F57" stroke="#43663F" stroke-width="3"/>
+    <ellipse cx="470" cy="296" rx="14" ry="31" fill="#2B2118"/>
+    <ellipse cx="470" cy="316" rx="24" ry="9" fill="#7FAF7A" opacity="0.65"/>
+    <circle cx="457" cy="281" r="12" fill="#FFFFFF"/>
+    <circle cx="480" cy="309" r="5.5" fill="#FFFFFF" opacity="0.95"/>
+  </g>
+
+  <!-- Blush -->
+  <ellipse cx="287" cy="354" rx="25" ry="14" fill="#F9B98C" opacity="0.6"/>
+  <ellipse cx="513" cy="354" rx="25" ry="14" fill="#F9B98C" opacity="0.6"/>
+
+  <!-- ======= Muzzle ======= -->
+  <circle cx="372" cy="372" r="30" fill="#FFF4E3"/>
+  <circle cx="428" cy="372" r="30" fill="#FFF4E3"/>
+  <g fill="#E8C9A4">
+    <circle cx="352" cy="358" r="2.5"/><circle cx="356" cy="372" r="2.5"/><circle cx="352" cy="384" r="2.5"/>
+    <circle cx="448" cy="358" r="2.5"/><circle cx="444" cy="372" r="2.5"/><circle cx="448" cy="384" r="2.5"/>
+  </g>
+
+  <!-- Nose -->
+  <path d="M400,344 C406,344 419,354 419,362 C419,373 408,378 400,378
+           C392,378 381,373 381,362 C381,354 394,344 400,344 Z" fill="#EE8B9B"/>
+  <ellipse cx="392" cy="352" rx="4.5" ry="3.5" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Mouth: the little "w" -->
+  <g fill="none" stroke="#A5643F" stroke-width="5" stroke-linecap="round">
+    <path d="M400,378 L400,390"/>
+    <path d="M400,390 C393,401 378,402 370,394"/>
+    <path d="M400,390 C407,401 422,402 430,394"/>
+  </g>
+
+  <!-- ======= Whiskers ======= -->
+  <g fill="none" stroke="#D9A870" stroke-width="3.5" stroke-linecap="round">
+    <path d="M345,356 C300,350 250,348 205,352"/>
+    <path d="M343,368 C295,368 245,372 198,382"/>
+    <path d="M345,380 C300,386 255,396 212,412"/>
+    <path d="M455,356 C500,350 550,348 595,352"/>
+    <path d="M457,368 C505,368 555,372 602,382"/>
+    <path d="M455,380 C500,386 545,396 588,412"/>
+  </g>
+</svg>
