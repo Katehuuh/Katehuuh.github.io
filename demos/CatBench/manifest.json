@@ -1,7 +1,95 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-11-18T02:00:57Z",
+  "updated": "2026-11-22T08:06:08Z",
   "models": {
+    "claude-haiku-4.5": {
+      "display_name": "claude-haiku-4.5",
+      "python_render": "assets/claude-haiku-4.5-python.jpg",
+      "svg": "assets/claude-haiku-4.5-svg.jpg",
+      "python_source": "assets/claude-haiku-4.5.py",
+      "svg_source": "assets/claude-haiku-4.5.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "claude-sonnet-5.5": {
+      "display_name": "claude-sonnet-5.5",
+      "python_render": "assets/claude-sonnet-5.5-python.jpg",
+      "svg": "assets/claude-sonnet-5.5-svg.jpg",
+      "python_source": "assets/claude-sonnet-5.5.py",
+      "svg_source": "assets/claude-sonnet-5.5.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "deepseek-v4.1-flash-1017": {
+      "display_name": "deepseek-v4.1-flash-1017",
+      "python_render": "assets/deepseek-v4.1-flash-1017-python.jpg",
+      "svg": "assets/deepseek-v4.1-flash-1017-svg.jpg",
+      "python_source": "assets/deepseek-v4.1-flash-1017.py",
+      "svg_source": "assets/deepseek-v4.1-flash-1017.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "glm-5.3": {
+      "display_name": "glm-5.3",
+      "python_render": "assets/glm-5.3-python.jpg",
+      "svg": "assets/glm-5.3-svg.jpg",
+      "python_source": "assets/glm-5.3.py",
+      "svg_source": "assets/glm-5.3.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "gpt-5.6-luna": {
+      "display_name": "gpt-5.6-luna",
+      "python_render": "assets/gpt-5.6-luna-python.jpg",
+      "svg": "assets/gpt-5.6-luna-svg.jpg",
+      "python_source": "assets/gpt-5.6-luna.py",
+      "svg_source": "assets/gpt-5.6-luna.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "gpt-5.6-terra": {
+      "display_name": "gpt-5.6-terra",
+      "python_render": "assets/gpt-5.6-terra-python.jpg",
+      "svg": "assets/gpt-5.6-terra-svg.jpg",
+      "python_source": "assets/gpt-5.6-terra.py",
+      "svg_source": "assets/gpt-5.6-terra.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "inkling-2-small": {
+      "display_name": "inkling-2-small",
+      "python_render": "assets/inkling-2-small-python.jpg",
+      "svg": "assets/inkling-2-small-svg.jpg",
+      "python_source": "assets/inkling-2-small.py",
+      "svg_source": "assets/inkling-2-small.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "minimax-m3.1-flash": {
+      "display_name": "minimax-m3.1-flash",
+      "svg": "assets/minimax-m3.1-flash-svg.jpg",
+      "python_source": "assets/minimax-m3.1-flash.py",
+      "svg_source": "assets/minimax-m3.1-flash.svg",
+      "python_error": "ERROR rendering /home/runner/work/Katehuuh.github.io/Katehuuh.github.io/demos/CatBench/assets/minimax-m3.1-flash.py: TypeError: 'float' object is not subscriptable",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "muse-ember-1.0": {
+      "display_name": "muse-ember-1.0",
+      "python_render": "assets/muse-ember-1.0-python.jpg",
+      "svg": "assets/muse-ember-1.0-svg.jpg",
+      "python_source": "assets/muse-ember-1.0.py",
+      "svg_source": "assets/muse-ember-1.0.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "muse-wonder-1.0": {
+      "display_name": "muse-wonder-1.0",
+      "python_render": "assets/muse-wonder-1.0-python.jpg",
+      "svg": "assets/muse-wonder-1.0-svg.jpg",
+      "python_source": "assets/muse-wonder-1.0.py",
+      "svg_source": "assets/muse-wonder-1.0.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
+    "qwen3.8-max": {
+      "display_name": "qwen3.8-max",
+      "python_render": "assets/qwen3.8-max-python.jpg",
+      "svg": "assets/qwen3.8-max-svg.jpg",
+      "python_source": "assets/qwen3.8-max.py",
+      "svg_source": "assets/qwen3.8-max.svg",
+      "added": "2026-11-22T08:06:08Z"
+    },
     "gpt-6.2-astra": {
       "display_name": "gpt-6.2-astra",
       "python_render": "assets/gpt-6.2-astra-python.jpg",
