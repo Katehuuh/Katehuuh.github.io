@@ -2,92 +2,12 @@
   "base": "https://katehuuh.github.io/demos/CatBench/",
   "updated": "2026-11-22T08:06:08Z",
   "models": {
-    "claude-haiku-4.5": {
-      "display_name": "claude-haiku-4.5",
-      "python_render": "assets/claude-haiku-4.5-python.jpg",
-      "svg": "assets/claude-haiku-4.5-svg.jpg",
-      "python_source": "assets/claude-haiku-4.5.py",
-      "svg_source": "assets/claude-haiku-4.5.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
     "claude-sonnet-5.5": {
       "display_name": "claude-sonnet-5.5",
       "python_render": "assets/claude-sonnet-5.5-python.jpg",
       "svg": "assets/claude-sonnet-5.5-svg.jpg",
       "python_source": "assets/claude-sonnet-5.5.py",
       "svg_source": "assets/claude-sonnet-5.5.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "deepseek-v4.1-flash-1017": {
-      "display_name": "deepseek-v4.1-flash-1017",
-      "python_render": "assets/deepseek-v4.1-flash-1017-python.jpg",
-      "svg": "assets/deepseek-v4.1-flash-1017-svg.jpg",
-      "python_source": "assets/deepseek-v4.1-flash-1017.py",
-      "svg_source": "assets/deepseek-v4.1-flash-1017.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "glm-5.3": {
-      "display_name": "glm-5.3",
-      "python_render": "assets/glm-5.3-python.jpg",
-      "svg": "assets/glm-5.3-svg.jpg",
-      "python_source": "assets/glm-5.3.py",
-      "svg_source": "assets/glm-5.3.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "gpt-5.6-luna": {
-      "display_name": "gpt-5.6-luna",
-      "python_render": "assets/gpt-5.6-luna-python.jpg",
-      "svg": "assets/gpt-5.6-luna-svg.jpg",
-      "python_source": "assets/gpt-5.6-luna.py",
-      "svg_source": "assets/gpt-5.6-luna.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "gpt-5.6-terra": {
-      "display_name": "gpt-5.6-terra",
-      "python_render": "assets/gpt-5.6-terra-python.jpg",
-      "svg": "assets/gpt-5.6-terra-svg.jpg",
-      "python_source": "assets/gpt-5.6-terra.py",
-      "svg_source": "assets/gpt-5.6-terra.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "inkling-2-small": {
-      "display_name": "inkling-2-small",
-      "python_render": "assets/inkling-2-small-python.jpg",
-      "svg": "assets/inkling-2-small-svg.jpg",
-      "python_source": "assets/inkling-2-small.py",
-      "svg_source": "assets/inkling-2-small.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "minimax-m3.1-flash": {
-      "display_name": "minimax-m3.1-flash",
-      "svg": "assets/minimax-m3.1-flash-svg.jpg",
-      "python_source": "assets/minimax-m3.1-flash.py",
-      "svg_source": "assets/minimax-m3.1-flash.svg",
-      "python_error": "ERROR rendering /home/runner/work/Katehuuh.github.io/Katehuuh.github.io/demos/CatBench/assets/minimax-m3.1-flash.py: TypeError: 'float' object is not subscriptable",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "muse-ember-1.0": {
-      "display_name": "muse-ember-1.0",
-      "python_render": "assets/muse-ember-1.0-python.jpg",
-      "svg": "assets/muse-ember-1.0-svg.jpg",
-      "python_source": "assets/muse-ember-1.0.py",
-      "svg_source": "assets/muse-ember-1.0.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "muse-wonder-1.0": {
-      "display_name": "muse-wonder-1.0",
-      "python_render": "assets/muse-wonder-1.0-python.jpg",
-      "svg": "assets/muse-wonder-1.0-svg.jpg",
-      "python_source": "assets/muse-wonder-1.0.py",
-      "svg_source": "assets/muse-wonder-1.0.svg",
-      "added": "2026-11-22T08:06:08Z"
-    },
-    "qwen3.8-max": {
-      "display_name": "qwen3.8-max",
-      "python_render": "assets/qwen3.8-max-python.jpg",
-      "svg": "assets/qwen3.8-max-svg.jpg",
-      "python_source": "assets/qwen3.8-max.py",
-      "svg_source": "assets/qwen3.8-max.svg",
       "added": "2026-11-22T08:06:08Z"
     },
     "gpt-6.2-astra": {
@@ -104,7 +24,8 @@
       "svg": "assets/gpt-6.2-sol-svg.jpg",
       "python_source": "assets/gpt-6.2-sol.py",
       "svg_source": "assets/gpt-6.2-sol.svg",
-      "added": "2026-11-18T02:00:57Z"
+      "added": "2026-11-18T02:00:57Z",
+      "minor": true
     },
     "gemini-4-argon": {
       "display_name": "gemini-4-argon",
@@ -112,7 +33,8 @@
       "svg": "assets/gemini-4-argon-svg.jpg",
       "python_source": "assets/gemini-4-argon.py",
       "svg_source": "assets/gemini-4-argon.svg",
-      "added": "2026-11-16T23:55:33Z"
+      "added": "2026-11-16T23:55:33Z",
+      "minor": true
     },
     "gemini-4-carbon": {
       "display_name": "gemini-4-carbon",
@@ -120,7 +42,8 @@
       "svg": "assets/gemini-4-carbon-svg.jpg",
       "python_source": "assets/gemini-4-carbon.py",
       "svg_source": "assets/gemini-4-carbon.svg",
-      "added": "2026-11-16T23:55:33Z"
+      "added": "2026-11-16T23:55:33Z",
+      "minor": true
     },
     "gpt-6-luna": {
       "display_name": "gpt-6-luna",
@@ -128,7 +51,8 @@
       "svg": "assets/gpt-6-luna-svg.jpg",
       "python_source": "assets/gpt-6-luna.py",
       "svg_source": "assets/gpt-6-luna.svg",
-      "added": "2026-11-16T23:55:33Z"
+      "added": "2026-11-16T23:55:33Z",
+      "minor": true
     },
     "gpt-6.1-sol": {
       "display_name": "gpt-6.1-sol",
@@ -136,7 +60,8 @@
       "svg": "assets/gpt-6.1-sol-svg.jpg",
       "python_source": "assets/gpt-6.1-sol.py",
       "svg_source": "assets/gpt-6.1-sol.svg",
-      "added": "2026-11-16T23:55:33Z"
+      "added": "2026-11-16T23:55:33Z",
+      "minor": true
     },
     "gpt-6.1-terra": {
       "display_name": "gpt-6.1-terra",
@@ -144,7 +69,8 @@
       "svg": "assets/gpt-6.1-terra-svg.jpg",
       "python_source": "assets/gpt-6.1-terra.py",
       "svg_source": "assets/gpt-6.1-terra.svg",
-      "added": "2026-11-16T23:55:33Z"
+      "added": "2026-11-16T23:55:33Z",
+      "minor": true
     },
     "grok-4.7": {
       "display_name": "grok-4.7",
@@ -152,7 +78,8 @@
       "svg": "assets/grok-4.7-svg.jpg",
       "python_source": "assets/grok-4.7.py",
       "svg_source": "assets/grok-4.7.svg",
-      "added": "2026-11-16T23:55:33Z"
+      "added": "2026-11-16T23:55:33Z",
+      "minor": true
     },
     "gemini-4-hydrogen": {
       "display_name": "gemini-4-hydrogen",
@@ -160,7 +87,8 @@
       "svg": "assets/gemini-4-hydrogen-svg.jpg",
       "python_source": "assets/gemini-4-hydrogen.py",
       "svg_source": "assets/gemini-4-hydrogen.svg",
-      "added": "2026-11-15T02:46:02Z"
+      "added": "2026-11-15T02:46:02Z",
+      "minor": true
     },
     "claude-fable-5.2": {
       "display_name": "claude-fable-5.2",
@@ -176,239 +104,38 @@
       "svg": "assets/kimi-k3.1-pro-svg.jpg",
       "python_source": "assets/kimi-k3.1-pro.py",
       "svg_source": "assets/kimi-k3.1-pro.svg",
-      "added": "2026-10-23T23:38:04Z"
+      "added": "2026-10-23T23:38:04Z",
+      "minor": true
     },
-    "claude-haiku-5.5": {
-      "display_name": "claude-haiku-5.5",
-      "python_render": "assets/claude-haiku-5.5-python.jpg",
-      "svg": "assets/claude-haiku-5.5-svg.jpg",
-      "python_source": "assets/claude-haiku-5.5.py",
-      "svg_source": "assets/claude-haiku-5.5.svg",
-      "added": "2026-10-08T01:59:05Z"
+    "deepseek-v4.1-flash-1017": {
+      "display_name": "deepseek-v4.1-flash-1017",
+      "python_render": "assets/deepseek-v4.1-flash-1017-python.jpg",
+      "svg": "assets/deepseek-v4.1-flash-1017-svg.jpg",
+      "python_source": "assets/deepseek-v4.1-flash-1017.py",
+      "svg_source": "assets/deepseek-v4.1-flash-1017.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-10-17T00:00:00Z",
+      "minor": true
     },
-    "mistral-large-4": {
-      "display_name": "mistral-large-4",
-      "python_render": "assets/mistral-large-4-python.jpg",
-      "svg": "assets/mistral-large-4-svg.jpg",
-      "python_source": "assets/mistral-large-4.py",
-      "svg_source": "assets/mistral-large-4.svg",
-      "added": "2026-10-07T01:30:46Z"
+    "muse-ember-1.0": {
+      "display_name": "muse-ember-1.0",
+      "python_render": "assets/muse-ember-1.0-python.jpg",
+      "svg": "assets/muse-ember-1.0-svg.jpg",
+      "python_source": "assets/muse-ember-1.0.py",
+      "svg_source": "assets/muse-ember-1.0.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-10-15T00:00:00Z",
+      "minor": true
     },
-    "claude-sonnet-5-high": {
-      "display_name": "claude-sonnet-5-high",
-      "python_render": "assets/claude-sonnet-5-high-python.jpg",
-      "svg": "assets/claude-sonnet-5-high-svg.jpg",
-      "python_source": "assets/claude-sonnet-5-high.py",
-      "svg_source": "assets/claude-sonnet-5-high.svg",
-      "added": "2026-09-29T00:12:20Z"
-    },
-    "gpt-6-sol": {
-      "display_name": "gpt-6-sol",
-      "python_render": "assets/gpt-6-sol-python.jpg",
-      "svg": "assets/gpt-6-sol-svg.jpg",
-      "python_source": "assets/gpt-6-sol.py",
-      "svg_source": "assets/gpt-6-sol.svg",
-      "added": "2026-09-29T00:11:31Z"
-    },
-    "opus-5.5": {
-      "display_name": "opus-5.5",
-      "python_render": "assets/opus-5.5-python.jpg",
-      "svg": "assets/opus-5.5-svg.jpg",
-      "python_source": "assets/opus-5.5.py",
-      "svg_source": "assets/opus-5.5.svg",
-      "added": "2026-09-23T02:36:38Z"
-    },
-    "gpt-6-astra": {
-      "display_name": "gpt-6-astra",
-      "python_render": "assets/gpt-6-astra-python.jpg",
-      "svg": "assets/gpt-6-astra-svg.jpg",
-      "python_source": "assets/gpt-6-astra.py",
-      "svg_source": "assets/gpt-6-astra.svg",
-      "added": "2026-09-04T22:14:42Z"
-    },
-    "muse-spark-1.3": {
-      "display_name": "muse-spark-1.3",
-      "python_render": "assets/muse-spark-1.3-python.jpg",
-      "svg": "assets/muse-spark-1.3-svg.jpg",
-      "python_source": "assets/muse-spark-1.3.py",
-      "svg_source": "assets/muse-spark-1.3.svg",
-      "added": "2026-09-03T21:13:33Z"
-    },
-    "claude-fable-5.1": {
-      "display_name": "claude-fable-5.1",
-      "python_render": "assets/claude-fable-5.1-python.jpg",
-      "svg": "assets/claude-fable-5.1-svg.jpg",
-      "python_source": "assets/claude-fable-5.1.py",
-      "svg_source": "assets/claude-fable-5.1.svg",
-      "added": "2026-09-03T06:06:53Z"
-    },
-    "gemini-3.8-flash": {
-      "display_name": "gemini-3.8-flash",
-      "python_render": "assets/gemini-3.8-flash-python.jpg",
-      "svg": "assets/gemini-3.8-flash-svg.jpg",
-      "python_source": "assets/gemini-3.8-flash.py",
-      "svg_source": "assets/gemini-3.8-flash.svg",
-      "added": "2026-09-03T06:01:29Z"
-    },
-    "grok-4.6-high": {
-      "display_name": "grok-4.6-high",
-      "python_render": "assets/grok-4.6-high-python.jpg",
-      "svg": "assets/grok-4.6-high-svg.jpg",
-      "python_source": "assets/grok-4.6-high.py",
-      "svg_source": "assets/grok-4.6-high.svg",
-      "added": "2026-09-03T05:29:18Z"
-    },
-    "solar-pro4": {
-      "display_name": "solar-pro4",
-      "python_render": "assets/solar-pro4-python.jpg",
-      "svg": "assets/solar-pro4-svg.jpg",
-      "python_source": "assets/solar-pro4.py",
-      "svg_source": "assets/solar-pro4.svg",
-      "added": "2026-09-03T05:29:18Z"
-    },
-    "claude-opus-5": {
-      "display_name": "claude-opus-5",
-      "python_render": "assets/claude-opus-5-python.jpg",
-      "svg": "assets/claude-opus-5-svg.jpg",
-      "python_source": "assets/claude-opus-5.py",
-      "svg_source": "assets/claude-opus-5.svg",
-      "added": "2026-08-23T10:26:06Z"
-    },
-    "glm-5.3-flash": {
-      "display_name": "glm-5.3-flash",
-      "python_render": "assets/glm-5.3-flash-python.jpg",
-      "svg": "assets/glm-5.3-flash-svg.jpg",
-      "python_source": "assets/glm-5.3-flash.py",
-      "svg_source": "assets/glm-5.3-flash.svg",
-      "added": "2026-08-23T08:18:34Z"
-    },
-    "gemini-3.7-flash": {
-      "display_name": "gemini-3.7-flash",
-      "python_render": "assets/gemini-3.7-flash-python.jpg",
-      "svg": "assets/gemini-3.7-flash-svg.jpg",
-      "python_source": "assets/gemini-3.7-flash.py",
-      "svg_source": "assets/gemini-3.7-flash.svg",
-      "added": "2026-08-23T07:05:45Z"
-    },
-    "qwen3.8-27b-exl3-5.00bpw": {
-      "display_name": "Qwen3.8-27B-exl3-5.00bpw",
-      "python_render": "assets/Qwen3.8-27B-exl3-5.00bpw-python.jpg",
-      "svg": "assets/Qwen3.8-27B-exl3-5.00bpw-svg.jpg",
-      "python_source": "assets/Qwen3.8-27B-exl3-5.00bpw.py",
-      "svg_source": "assets/Qwen3.8-27B-exl3-5.00bpw.svg",
-      "added": "2026-08-23T04:45:30Z"
-    },
-    "qwopus3.6-27b-fusion-exl3-4.5bpw": {
-      "display_name": "Qwopus3.6-27B-Fusion-exl3-4.5bpw",
-      "python_render": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw-python.jpg",
-      "svg": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw-svg.jpg",
-      "python_source": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw.py",
-      "svg_source": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw.svg",
-      "added": "2026-08-11T02:17:51Z"
-    },
-    "kimi-k3": {
-      "display_name": "kimi-k3",
-      "python_render": "assets/kimi-k3-python.jpg",
-      "svg": "assets/kimi-k3-svg.jpg",
-      "python_source": "assets/kimi-k3.py",
-      "svg_source": "assets/kimi-k3.svg",
-      "added": "2026-07-17T01:38:09Z"
-    },
-    "muse-spark-1.1": {
-      "display_name": "Muse-Spark-1.1",
-      "python_render": "assets/Muse-Spark-1.1-python.jpg",
-      "svg": "assets/Muse-Spark-1.1-svg.jpg",
-      "python_source": "assets/Muse-Spark-1.1.py",
-      "svg_source": "assets/Muse-Spark-1.1.svg",
-      "added": "2026-07-17T00:48:21Z"
-    },
-    "inkling": {
-      "display_name": "Inkling",
-      "python_render": "assets/Inkling-python.jpg",
-      "svg": "assets/Inkling-svg.jpg",
-      "python_source": "assets/Inkling.py",
-      "svg_source": "assets/Inkling.svg",
-      "added": "2026-07-17T00:39:41Z"
-    },
-    "gpt-5.6-sol-pro": {
-      "display_name": "GPT-5.6-Sol-Pro",
-      "python_render": "assets/GPT-5.6-Sol-Pro-python.jpg",
-      "svg": "assets/GPT-5.6-Sol-Pro-svg.jpg",
-      "python_source": "assets/GPT-5.6-Sol-Pro.py",
-      "svg_source": "assets/GPT-5.6-Sol-Pro.svg",
-      "added": "2026-07-09T23:55:36Z"
-    },
-    "gpt-5.6-sol": {
-      "display_name": "GPT-5.6-Sol",
-      "python_render": "assets/GPT-5.6-Sol-python.jpg",
-      "svg": "assets/GPT-5.6-Sol-svg.jpg",
-      "python_source": "assets/GPT-5.6-Sol.py",
-      "svg_source": "assets/GPT-5.6-Sol.svg",
-      "added": "2026-07-09T23:44:36Z"
-    },
-    "grok-4.5": {
-      "display_name": "grok-4.5",
-      "python_render": "assets/grok-4.5-python.jpg",
-      "svg": "assets/grok-4.5-svg.jpg",
-      "python_source": "assets/grok-4.5.py",
-      "svg_source": "assets/grok-4.5.svg",
-      "added": "2026-07-09T23:36:45Z"
-    },
-    "claude-sonnet-5": {
-      "display_name": "claude-sonnet-5",
-      "python_render": "assets/claude-sonnet-5-python.jpg",
-      "svg": "assets/claude-sonnet-5-svg.jpg",
-      "python_source": "assets/claude-sonnet-5.py",
-      "svg_source": "assets/claude-sonnet-5.svg",
-      "added": "2026-07-01T02:46:17Z"
-    },
-    "laguna-m.1-225b-a32b": {
-      "display_name": "Laguna-M.1 225B-A32B",
-      "python_render": "assets/Laguna-M.1_225B-A32B-python.jpg",
-      "svg": "assets/Laguna-M.1_225B-A32B-svg.jpg",
-      "python_source": "assets/Laguna-M.1_225B-A32B.py",
-      "svg_source": "assets/Laguna-M.1_225B-A32B.svg",
-      "added": "2026-06-27T23:56:13Z"
-    },
-    "laguna-xs.2-33b-a3b": {
-      "display_name": "Laguna-XS.2 33B-A3B",
-      "python_render": "assets/Laguna-XS.2_33B-A3B-python.jpg",
-      "svg": "assets/Laguna-XS.2_33B-A3B-svg.jpg",
-      "python_source": "assets/Laguna-XS.2_33B-A3B.py",
-      "svg_source": "assets/Laguna-XS.2_33B-A3B.svg",
-      "added": "2026-06-27T23:56:13Z"
-    },
-    "north-mini-code-1.0-30b": {
-      "display_name": "North-Mini-Code-1.0 30B",
-      "python_render": "assets/North-Mini-Code-1.0_30B-python.jpg",
-      "svg": "assets/North-Mini-Code-1.0_30B-svg.jpg",
-      "python_source": "assets/North-Mini-Code-1.0_30B.py",
-      "svg_source": "assets/North-Mini-Code-1.0_30B.svg",
-      "added": "2026-06-27T23:56:13Z"
-    },
-    "glm-5.2": {
-      "display_name": "glm-5.2",
-      "python_render": "assets/glm-5.2-python.jpg",
-      "svg": "assets/glm-5.2-svg.jpg",
-      "python_source": "assets/glm-5.2.py",
-      "svg_source": "assets/glm-5.2.svg",
-      "added": "2026-06-16T21:44:35Z"
-    },
-    "claude-fable-5": {
-      "display_name": "claude-fable-5",
-      "python_render": "assets/claude-fable-5-python.jpg",
-      "svg": "assets/claude-fable-5-svg.jpg",
-      "python_source": "assets/claude-fable-5.py",
-      "svg_source": "assets/claude-fable-5.svg",
-      "added": "2026-06-09T19:40:31Z"
-    },
-    "grok-build-0.1": {
-      "display_name": "Grok-Build-0.1",
-      "python_render": "assets/Grok-Build-0.1-python.jpg",
-      "svg": "assets/Grok-Build-0.1-svg.jpg",
-      "python_source": "assets/Grok-Build-0.1.py",
-      "svg_source": "assets/Grok-Build-0.1.svg",
-      "added": "2026-06-06T13:54:05Z"
+    "muse-wonder-1.0": {
+      "display_name": "muse-wonder-1.0",
+      "python_render": "assets/muse-wonder-1.0-python.jpg",
+      "svg": "assets/muse-wonder-1.0-svg.jpg",
+      "python_source": "assets/muse-wonder-1.0.py",
+      "svg_source": "assets/muse-wonder-1.0.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-10-15T00:00:00Z",
+      "minor": true
     },
     "composer-2.5": {
       "display_name": "Composer-2.5",
@@ -416,15 +143,84 @@
       "svg": "assets/Composer-2.5-svg.jpg",
       "python_source": "assets/Composer-2.5.py",
       "svg_source": "assets/Composer-2.5.svg",
-      "added": "2026-06-06T13:44:00Z"
+      "added": "2026-10-09T01:10:42Z"
     },
-    "qwen3.7-max": {
-      "display_name": "qwen3.7-max",
-      "python_render": "assets/qwen3.7-max-python.jpg",
-      "svg": "assets/qwen3.7-max-svg.jpg",
-      "python_source": "assets/qwen3.7-max.py",
-      "svg_source": "assets/qwen3.7-max.svg",
-      "added": "2026-06-05T02:31:54Z"
+    "gpt-5.5-pro": {
+      "display_name": "GPT-5.5-Pro",
+      "python_render": "assets/GPT-5.5-Pro-python.jpg",
+      "python_source": "assets/GPT-5.5-Pro.py",
+      "svg": "assets/gpt-5.5-pro-svg.jpg",
+      "added": "2026-10-09T01:10:42Z"
+    },
+    "gpt-5.5": {
+      "display_name": "GPT-5.5",
+      "python_render": "assets/GPT-5.5-python.jpg",
+      "python_source": "assets/GPT-5.5.py",
+      "svg": "assets/gpt-5.5-svg.jpg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "gpt-5.6-sol-pro": {
+      "display_name": "GPT-5.6-Sol-Pro",
+      "python_render": "assets/GPT-5.6-Sol-Pro-python.jpg",
+      "svg": "assets/GPT-5.6-Sol-Pro-svg.jpg",
+      "python_source": "assets/GPT-5.6-Sol-Pro.py",
+      "svg_source": "assets/GPT-5.6-Sol-Pro.svg",
+      "added": "2026-10-09T01:10:42Z"
+    },
+    "gpt-5.6-sol": {
+      "display_name": "GPT-5.6-Sol",
+      "python_render": "assets/GPT-5.6-Sol-python.jpg",
+      "svg": "assets/GPT-5.6-Sol-svg.jpg",
+      "python_source": "assets/GPT-5.6-Sol.py",
+      "svg_source": "assets/GPT-5.6-Sol.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "grok-build-0.1": {
+      "display_name": "Grok-Build-0.1",
+      "python_render": "assets/Grok-Build-0.1-python.jpg",
+      "svg": "assets/Grok-Build-0.1-svg.jpg",
+      "python_source": "assets/Grok-Build-0.1.py",
+      "svg_source": "assets/Grok-Build-0.1.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "inkling": {
+      "display_name": "Inkling",
+      "python_render": "assets/Inkling-python.jpg",
+      "svg": "assets/Inkling-svg.jpg",
+      "python_source": "assets/Inkling.py",
+      "svg_source": "assets/Inkling.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "laguna-m.1-225b-a32b": {
+      "display_name": "Laguna-M.1 225B-A32B",
+      "python_render": "assets/Laguna-M.1_225B-A32B-python.jpg",
+      "svg": "assets/Laguna-M.1_225B-A32B-svg.jpg",
+      "python_source": "assets/Laguna-M.1_225B-A32B.py",
+      "svg_source": "assets/Laguna-M.1_225B-A32B.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "laguna-xs.2-33b-a3b": {
+      "display_name": "Laguna-XS.2 33B-A3B",
+      "python_render": "assets/Laguna-XS.2_33B-A3B-python.jpg",
+      "svg": "assets/Laguna-XS.2_33B-A3B-svg.jpg",
+      "python_source": "assets/Laguna-XS.2_33B-A3B.py",
+      "svg_source": "assets/Laguna-XS.2_33B-A3B.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "muse-spark-1.1": {
+      "display_name": "Muse-Spark-1.1",
+      "python_render": "assets/Muse-Spark-1.1-python.jpg",
+      "svg": "assets/Muse-Spark-1.1-svg.jpg",
+      "python_source": "assets/Muse-Spark-1.1.py",
+      "svg_source": "assets/Muse-Spark-1.1.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
     "nemotron-3-ultra": {
       "display_name": "Nemotron-3-Ultra",
@@ -432,45 +228,62 @@
       "svg": "assets/Nemotron-3-Ultra-svg.jpg",
       "python_source": "assets/Nemotron-3-Ultra.py",
       "svg_source": "assets/Nemotron-3-Ultra.svg",
-      "added": "2026-06-05T02:16:11Z"
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
-    "minimax-m3": {
-      "display_name": "minimax-m3",
-      "python_render": "assets/minimax-m3-python.jpg",
-      "svg": "assets/minimax-m3-svg.jpg",
-      "python_source": "assets/minimax-m3.py",
-      "svg_source": "assets/minimax-m3.svg",
-      "added": "2026-06-05T02:14:50Z"
+    "north-mini-code-1.0-30b": {
+      "display_name": "North-Mini-Code-1.0 30B",
+      "python_render": "assets/North-Mini-Code-1.0_30B-python.jpg",
+      "svg": "assets/North-Mini-Code-1.0_30B-svg.jpg",
+      "python_source": "assets/North-Mini-Code-1.0_30B.py",
+      "svg_source": "assets/North-Mini-Code-1.0_30B.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
-    "claude-opus-4.8": {
-      "display_name": "claude-opus-4.8",
-      "python_render": "assets/claude-opus-4.8-python.jpg",
-      "svg": "assets/claude-opus-4.8-svg.jpg",
-      "python_source": "assets/claude-opus-4.8.py",
-      "svg_source": "assets/claude-opus-4.8.svg",
-      "added": "2026-05-28T19:35:40Z"
+    "qwen3.8-27b-exl3-5.00bpw": {
+      "display_name": "Qwen3.8-27B-exl3-5.00bpw",
+      "python_render": "assets/Qwen3.8-27B-exl3-5.00bpw-python.jpg",
+      "svg": "assets/Qwen3.8-27B-exl3-5.00bpw-svg.jpg",
+      "python_source": "assets/Qwen3.8-27B-exl3-5.00bpw.py",
+      "svg_source": "assets/Qwen3.8-27B-exl3-5.00bpw.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
-    "gemini-3.5-flash": {
-      "display_name": "gemini-3.5-flash",
-      "python_render": "assets/gemini-3.5-flash-python.jpg",
-      "svg": "assets/gemini-3.5-flash-svg.jpg",
-      "python_source": "assets/gemini-3.5-flash.py",
-      "svg_source": "assets/gemini-3.5-flash.svg",
-      "added": "2026-05-20T13:53:35Z"
+    "qwopus3.6-27b-fusion-exl3-4.5bpw": {
+      "display_name": "Qwopus3.6-27B-Fusion-exl3-4.5bpw",
+      "python_render": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw-python.jpg",
+      "svg": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw-svg.jpg",
+      "python_source": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw.py",
+      "svg_source": "assets/Qwopus3.6-27B-Fusion-exl3-4.5bpw.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
-    "gpt-5.5-pro": {
-      "display_name": "GPT-5.5-Pro",
-      "python_render": "assets/GPT-5.5-Pro-python.jpg",
-      "python_source": "assets/GPT-5.5-Pro.py",
-      "svg": "assets/gpt-5.5-pro-svg.jpg",
-      "added": "2026-04-27T13:12:56Z"
+    "claude-fable-5": {
+      "display_name": "claude-fable-5",
+      "python_render": "assets/claude-fable-5-python.jpg",
+      "svg": "assets/claude-fable-5-svg.jpg",
+      "python_source": "assets/claude-fable-5.py",
+      "svg_source": "assets/claude-fable-5.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
-    "gpt-5.5": {
-      "display_name": "GPT-5.5",
-      "python_render": "assets/GPT-5.5-python.jpg",
-      "python_source": "assets/GPT-5.5.py",
-      "svg": "assets/gpt-5.5-svg.jpg",
-      "added": "2026-04-27T13:12:56Z"
+    "claude-fable-5.1": {
+      "display_name": "claude-fable-5.1",
+      "python_render": "assets/claude-fable-5.1-python.jpg",
+      "svg": "assets/claude-fable-5.1-svg.jpg",
+      "python_source": "assets/claude-fable-5.1.py",
+      "svg_source": "assets/claude-fable-5.1.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "claude-haiku-5.5": {
+      "display_name": "claude-haiku-5.5",
+      "python_render": "assets/claude-haiku-5.5-python.jpg",
+      "svg": "assets/claude-haiku-5.5-svg.jpg",
+      "python_source": "assets/claude-haiku-5.5.py",
+      "svg_source": "assets/claude-haiku-5.5.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
     "claude-opus-4.7": {
       "display_name": "claude-opus-4.7",
@@ -478,31 +291,281 @@
       "svg": "assets/claude-opus-4.7-svg.jpg",
       "python_source": "assets/claude-opus-4.7.py",
       "svg_source": "assets/claude-opus-4.7.svg",
-      "added": "2026-04-27T13:12:56Z"
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "claude-opus-4.8": {
+      "display_name": "claude-opus-4.8",
+      "python_render": "assets/claude-opus-4.8-python.jpg",
+      "svg": "assets/claude-opus-4.8-svg.jpg",
+      "python_source": "assets/claude-opus-4.8.py",
+      "svg_source": "assets/claude-opus-4.8.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "claude-opus-5": {
+      "display_name": "claude-opus-5",
+      "python_render": "assets/claude-opus-5-python.jpg",
+      "svg": "assets/claude-opus-5-svg.jpg",
+      "python_source": "assets/claude-opus-5.py",
+      "svg_source": "assets/claude-opus-5.svg",
+      "added": "2026-10-09T01:10:42Z"
+    },
+    "claude-sonnet-5-high": {
+      "display_name": "claude-sonnet-5-high",
+      "python_render": "assets/claude-sonnet-5-high-python.jpg",
+      "svg": "assets/claude-sonnet-5-high-svg.jpg",
+      "python_source": "assets/claude-sonnet-5-high.py",
+      "svg_source": "assets/claude-sonnet-5-high.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "claude-sonnet-5": {
+      "display_name": "claude-sonnet-5",
+      "python_render": "assets/claude-sonnet-5-python.jpg",
+      "svg": "assets/claude-sonnet-5-svg.jpg",
+      "python_source": "assets/claude-sonnet-5.py",
+      "svg_source": "assets/claude-sonnet-5.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
     "deepseek-v4-flash-thinking": {
       "display_name": "deepseek-v4-flash-thinking",
       "python_render": "assets/deepseek-v4-flash-thinking-python.jpg",
       "svg": "assets/deepseek-v4-flash-thinking-svg.jpg",
-      "added": "2026-04-27T13:12:56Z"
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
     "deepseek-v4-pro-thinking": {
       "display_name": "deepseek-v4-pro-thinking",
       "python_render": "assets/deepseek-v4-pro-thinking-python.jpg",
       "svg": "assets/deepseek-v4-pro-thinking-svg.jpg",
-      "added": "2026-04-27T13:12:56Z"
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "gemini-3.5-flash": {
+      "display_name": "gemini-3.5-flash",
+      "python_render": "assets/gemini-3.5-flash-python.jpg",
+      "svg": "assets/gemini-3.5-flash-svg.jpg",
+      "python_source": "assets/gemini-3.5-flash.py",
+      "svg_source": "assets/gemini-3.5-flash.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "gemini-3.7-flash": {
+      "display_name": "gemini-3.7-flash",
+      "python_render": "assets/gemini-3.7-flash-python.jpg",
+      "svg": "assets/gemini-3.7-flash-svg.jpg",
+      "python_source": "assets/gemini-3.7-flash.py",
+      "svg_source": "assets/gemini-3.7-flash.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "gemini-3.8-flash": {
+      "display_name": "gemini-3.8-flash",
+      "python_render": "assets/gemini-3.8-flash-python.jpg",
+      "svg": "assets/gemini-3.8-flash-svg.jpg",
+      "python_source": "assets/gemini-3.8-flash.py",
+      "svg_source": "assets/gemini-3.8-flash.svg",
+      "added": "2026-10-09T01:10:42Z"
+    },
+    "glm-5.2": {
+      "display_name": "glm-5.2",
+      "python_render": "assets/glm-5.2-python.jpg",
+      "svg": "assets/glm-5.2-svg.jpg",
+      "python_source": "assets/glm-5.2.py",
+      "svg_source": "assets/glm-5.2.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "glm-5.3-flash": {
+      "display_name": "glm-5.3-flash",
+      "python_render": "assets/glm-5.3-flash-python.jpg",
+      "svg": "assets/glm-5.3-flash-svg.jpg",
+      "python_source": "assets/glm-5.3-flash.py",
+      "svg_source": "assets/glm-5.3-flash.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "gpt-6-astra": {
+      "display_name": "gpt-6-astra",
+      "python_render": "assets/gpt-6-astra-python.jpg",
+      "svg": "assets/gpt-6-astra-svg.jpg",
+      "python_source": "assets/gpt-6-astra.py",
+      "svg_source": "assets/gpt-6-astra.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "gpt-6-sol": {
+      "display_name": "gpt-6-sol",
+      "python_render": "assets/gpt-6-sol-python.jpg",
+      "svg": "assets/gpt-6-sol-svg.jpg",
+      "python_source": "assets/gpt-6-sol.py",
+      "svg_source": "assets/gpt-6-sol.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "grok-4.5": {
+      "display_name": "grok-4.5",
+      "python_render": "assets/grok-4.5-python.jpg",
+      "svg": "assets/grok-4.5-svg.jpg",
+      "python_source": "assets/grok-4.5.py",
+      "svg_source": "assets/grok-4.5.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "grok-4.6-high": {
+      "display_name": "grok-4.6-high",
+      "python_render": "assets/grok-4.6-high-python.jpg",
+      "svg": "assets/grok-4.6-high-svg.jpg",
+      "python_source": "assets/grok-4.6-high.py",
+      "svg_source": "assets/grok-4.6-high.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
     "kimi-k2.6": {
       "display_name": "kimi-k2.6",
       "python_render": "assets/kimi-k2.6-python.jpg",
       "svg": "assets/kimi-k2.6-svg.gif",
-      "added": "2026-04-27T13:12:56Z"
+      "added": "2026-10-09T01:10:42Z"
+    },
+    "kimi-k3": {
+      "display_name": "kimi-k3",
+      "python_render": "assets/kimi-k3-python.jpg",
+      "svg": "assets/kimi-k3-svg.jpg",
+      "python_source": "assets/kimi-k3.py",
+      "svg_source": "assets/kimi-k3.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
     },
     "mimo-v2.5-pro": {
       "display_name": "mimo-v2.5-pro",
       "python_render": "assets/mimo-v2.5-pro-python.jpg",
       "svg": "assets/mimo-v2.5-pro-svg.jpg",
-      "added": "2026-04-27T13:12:56Z"
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "minimax-m3": {
+      "display_name": "minimax-m3",
+      "python_render": "assets/minimax-m3-python.jpg",
+      "svg": "assets/minimax-m3-svg.jpg",
+      "python_source": "assets/minimax-m3.py",
+      "svg_source": "assets/minimax-m3.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "mistral-large-4": {
+      "display_name": "mistral-large-4",
+      "python_render": "assets/mistral-large-4-python.jpg",
+      "svg": "assets/mistral-large-4-svg.jpg",
+      "python_source": "assets/mistral-large-4.py",
+      "svg_source": "assets/mistral-large-4.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "muse-spark-1.3": {
+      "display_name": "muse-spark-1.3",
+      "python_render": "assets/muse-spark-1.3-python.jpg",
+      "svg": "assets/muse-spark-1.3-svg.jpg",
+      "python_source": "assets/muse-spark-1.3.py",
+      "svg_source": "assets/muse-spark-1.3.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "opus-5.5": {
+      "display_name": "opus-5.5",
+      "python_render": "assets/opus-5.5-python.jpg",
+      "svg": "assets/opus-5.5-svg.jpg",
+      "python_source": "assets/opus-5.5.py",
+      "svg_source": "assets/opus-5.5.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "qwen3.7-max": {
+      "display_name": "qwen3.7-max",
+      "python_render": "assets/qwen3.7-max-python.jpg",
+      "svg": "assets/qwen3.7-max-svg.jpg",
+      "python_source": "assets/qwen3.7-max.py",
+      "svg_source": "assets/qwen3.7-max.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "solar-pro4": {
+      "display_name": "solar-pro4",
+      "python_render": "assets/solar-pro4-python.jpg",
+      "svg": "assets/solar-pro4-svg.jpg",
+      "python_source": "assets/solar-pro4.py",
+      "svg_source": "assets/solar-pro4.svg",
+      "added": "2026-10-09T01:10:42Z",
+      "minor": true
+    },
+    "inkling-2-small": {
+      "display_name": "inkling-2-small",
+      "python_render": "assets/inkling-2-small-python.jpg",
+      "svg": "assets/inkling-2-small-svg.jpg",
+      "python_source": "assets/inkling-2-small.py",
+      "svg_source": "assets/inkling-2-small.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-10-01T00:00:00Z",
+      "minor": true
+    },
+    "minimax-m3.1-flash": {
+      "display_name": "minimax-m3.1-flash",
+      "svg": "assets/minimax-m3.1-flash-svg.jpg",
+      "python_source": "assets/minimax-m3.1-flash.py",
+      "svg_source": "assets/minimax-m3.1-flash.svg",
+      "python_error": "ModuleNotFoundError: No module named 'matplotlib'",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-09-01T00:00:00Z",
+      "minor": true
+    },
+    "glm-5.3": {
+      "display_name": "glm-5.3",
+      "python_render": "assets/glm-5.3-python.jpg",
+      "svg": "assets/glm-5.3-svg.jpg",
+      "python_source": "assets/glm-5.3.py",
+      "svg_source": "assets/glm-5.3.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-08-23T08:00:00Z",
+      "minor": true
+    },
+    "qwen3.8-max": {
+      "display_name": "qwen3.8-max",
+      "python_render": "assets/qwen3.8-max-python.jpg",
+      "svg": "assets/qwen3.8-max-svg.jpg",
+      "python_source": "assets/qwen3.8-max.py",
+      "svg_source": "assets/qwen3.8-max.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-08-23T05:00:00Z",
+      "minor": true
+    },
+    "gpt-5.6-luna": {
+      "display_name": "gpt-5.6-luna",
+      "python_render": "assets/gpt-5.6-luna-python.jpg",
+      "svg": "assets/gpt-5.6-luna-svg.jpg",
+      "python_source": "assets/gpt-5.6-luna.py",
+      "svg_source": "assets/gpt-5.6-luna.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-07-09T23:44:00Z",
+      "minor": true
+    },
+    "gpt-5.6-terra": {
+      "display_name": "gpt-5.6-terra",
+      "python_render": "assets/gpt-5.6-terra-python.jpg",
+      "svg": "assets/gpt-5.6-terra-svg.jpg",
+      "python_source": "assets/gpt-5.6-terra.py",
+      "svg_source": "assets/gpt-5.6-terra.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2026-07-09T23:44:00Z"
+    },
+    "claude-haiku-4.5": {
+      "display_name": "claude-haiku-4.5",
+      "python_render": "assets/claude-haiku-4.5-python.jpg",
+      "svg": "assets/claude-haiku-4.5-svg.jpg",
+      "python_source": "assets/claude-haiku-4.5.py",
+      "svg_source": "assets/claude-haiku-4.5.svg",
+      "added": "2026-11-22T08:06:08Z",
+      "released": "2025-10-15T00:00:00Z"
     }
   },
   "prompts": {

@@ -194,13 +194,93 @@ def annotate_first_seen(models: dict) -> None:
             datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
 
+# Release dates where first-commit order is wrong (a model added later than a
+# newer one). Everything else sorts by first commit.
+RELEASED = {
+    "claude-haiku-4.5": "2025-10-15T00:00:00Z",
+    "deepseek-v4.1-flash-1017": "2026-10-17T00:00:00Z",
+    "glm-5.3": "2026-08-23T08:00:00Z",
+    "gpt-5.6-luna": "2026-07-09T23:44:00Z",
+    "gpt-5.6-terra": "2026-07-09T23:44:00Z",
+    "inkling-2-small": "2026-10-01T00:00:00Z",
+    "minimax-m3.1-flash": "2026-09-01T00:00:00Z",
+    "muse-ember-1.0": "2026-10-15T00:00:00Z",
+    "muse-wonder-1.0": "2026-10-15T00:00:00Z",
+    "qwen3.8-max": "2026-08-23T05:00:00Z",
+}
+
+# Models judged not to have moved the benchmark forward; the page hides them
+# behind "show all". Models not listed here (new submissions) show by default.
+MINOR = {
+    "claude-fable-5",
+    "claude-fable-5.1",
+    "claude-haiku-5.5",
+    "claude-opus-4.7",
+    "claude-opus-4.8",
+    "claude-sonnet-5",
+    "claude-sonnet-5-high",
+    "deepseek-v4-flash-thinking",
+    "deepseek-v4-pro-thinking",
+    "deepseek-v4.1-flash-1017",
+    "gemini-3.5-flash",
+    "gemini-3.7-flash",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "glm-5.2",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "grok-4.5",
+    "grok-4.6-high",
+    "grok-4.7",
+    "grok-build-0.1",
+    "inkling",
+    "inkling-2-small",
+    "kimi-k3",
+    "kimi-k3.1-pro",
+    "laguna-m.1-225b-a32b",
+    "laguna-xs.2-33b-a3b",
+    "mimo-v2.5-pro",
+    "minimax-m3",
+    "minimax-m3.1-flash",
+    "mistral-large-4",
+    "muse-ember-1.0",
+    "muse-spark-1.1",
+    "muse-spark-1.3",
+    "muse-wonder-1.0",
+    "nemotron-3-ultra",
+    "north-mini-code-1.0-30b",
+    "opus-5.5",
+    "qwen3.7-max",
+    "qwen3.8-27b-exl3-5.00bpw",
+    "qwen3.8-max",
+    "qwopus3.6-27b-fusion-exl3-4.5bpw",
+    "solar-pro4",
+}
+
+
 def main() -> int:
     models = scan()
     render_missing(models)
     annotate_first_seen(models)
 
     # Sort: newest first commit on the left, oldest on the right.
-    ordered = sorted(models.items(), key=lambda kv: kv[1].get("added", ""), reverse=True)
+    for key, m in models.items():
+        if key in RELEASED:
+            m["released"] = RELEASED[key]
+        if key in MINOR:
+            m["minor"] = True
+    ordered = sorted(models.items(),
+                     key=lambda kv: kv[1].get("released", kv[1].get("added", "")), reverse=True)
     # base and updated make this file usable from outside the page: paths in
     # it are relative, and `updated` is the newest entry's date, so a poller
     # can tell "something landed" without diffing the whole thing.
