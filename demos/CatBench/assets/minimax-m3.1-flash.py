@@ -202,7 +202,7 @@ def draw_kitten(ax, tilt=-7.0):
                 ((-1.45, -0.05), (-2.85, -0.05)),
                 ((-1.35, -0.30), (-2.60, -0.62))]
     for (x0, y0), (x1, y1) in whiskers:
-        for (a, b) in (((x0, y0), (x1, y1)), *mirror([(x0, y0), (x1, y1)])):
+        for (a, b) in (((x0, y0), (x1, y1)), tuple(mirror([(x0, y0), (x1, y1)]))):
             ax.plot([a[0], b[0]], [a[1], b[1]], color=WHISKER, lw=1.4,
                     solid_capstyle="round", transform=tf, zorder=16)
 
