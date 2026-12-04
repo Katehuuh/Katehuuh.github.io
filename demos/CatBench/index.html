@@ -531,7 +531,7 @@ main > footer .dot { color: var(--text-3); margin: 0 .35rem; }
   </header>
 
   <section class="rise" data-d="2">
-    <span class="tag-filter" id="run-filter" role="group" aria-label="filter by where the model runs"><button data-run="local" class="active" aria-pressed="true" title="quantised weights you run yourself: gguf, exl2/exl3, Q4_K_M, bpw">local</button><button data-run="cloud" class="active" aria-pressed="true" title="hosted models behind an API">cloud</button><span class="sort-sep" aria-hidden="true"></span><button id="sort-votes" type="button" aria-pressed="false" title="sort by votes (off = most recent)" aria-label="sort by votes">👍</button></span>
+    <span class="tag-filter" id="run-filter" role="group" aria-label="filter by where the model runs"><button data-run="local" class="active" aria-pressed="true" title="quantised weights you run yourself: gguf, exl2/exl3, Q4_K_M, bpw">local</button><button data-run="cloud" class="active" aria-pressed="true" title="hosted models behind an API">cloud</button><span class="sort-sep" aria-hidden="true"></span><button id="show-all" type="button" aria-pressed="false" title="by default only models that moved the benchmark forward are shown"></button><button id="sort-votes" type="button" aria-pressed="false" title="sort by votes (off = most recent)" aria-label="sort by votes">👍</button></span>
     <div class="grid-wrap">
       <table id="catbench-grid" class="catbench-grid">
         <thead><tr><th class="row-label">model</th></tr></thead>
@@ -681,11 +681,12 @@ function runsWhere(name) {
 function applyRunFilter() {
   const bar = document.getElementById('run-filter');
   if (!bar) return;
-  const on = new Set([...bar.querySelectorAll('button.active')].map(b => b.dataset.run));
+  const on = new Set([...bar.querySelectorAll('button[data-run].active')].map(b => b.dataset.run));
+  const all = document.getElementById('show-all').getAttribute('aria-pressed') === 'true';
   const table = document.getElementById('catbench-grid');
   let shown = 0;
   for (const el of table.querySelectorAll('[data-run]')) {
-    const hide = !on.has(el.dataset.run);
+    const hide = !on.has(el.dataset.run) || (!all && el.dataset.minor === '1');
     el.classList.toggle('is-hidden-by-filter', hide);
     if (!hide && el.tagName === 'TH') shown++;
   }
@@ -731,6 +732,21 @@ function initRunFilter() {
     setGloss(Math.atan2(dy, dx) * 180 / Math.PI + 90);
   });
   bar.addEventListener('mouseleave', () => setGloss(90));
+  const all = document.getElementById('show-all');
+  const nMinor = document.querySelectorAll('#catbench-grid th[data-minor]').length;
+  const label = () => {
+    const on = all.getAttribute('aria-pressed') === 'true';
+    all.textContent = on ? 'key steps only' : `show all +${nMinor}`;
+  };
+  if (!nMinor) all.hidden = true;
+  all.addEventListener('click', () => {
+    const on = all.getAttribute('aria-pressed') !== 'true';
+    all.setAttribute('aria-pressed', String(on));
+    all.classList.toggle('active', on);
+    label();
+    applyRunFilter();
+  });
+  label();
   applyRunFilter();
 }
 
@@ -919,6 +935,7 @@ function buildGrid(models) {
     th.className = 'model-header';
     th.dataset.run = runsWhere(m.display_name || key);
     th.dataset.slug = key;
+    if (m.minor) th.dataset.minor = '1';
     th.dataset.pos = String(thead.querySelectorAll('th.model-header').length);
     th.append(makeNameCell(m.display_name || key), makeVoteButton(key));
     thead.appendChild(th);
@@ -939,6 +956,7 @@ function buildGrid(models) {
       td.className = 'cell';
       td.dataset.run = runsWhere(m.display_name || key);
       td.dataset.slug = key;
+      if (m.minor) td.dataset.minor = '1';
       const path = m[row.field];
       const sourcePath = row.sourceField ? m[row.sourceField] : null;
       const errMsg = row.errorField ? m[row.errorField] : null;
