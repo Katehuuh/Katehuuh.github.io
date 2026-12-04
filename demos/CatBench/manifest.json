@@ -1,7 +1,15 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-11-22T08:06:08Z",
+  "updated": "2026-12-04T12:56:46Z",
   "models": {
+    "gemini-4-neon": {
+      "display_name": "gemini-4-neon",
+      "python_render": "assets/gemini-4-neon-python.jpg",
+      "svg": "assets/gemini-4-neon-svg.jpg",
+      "python_source": "assets/gemini-4-neon.py",
+      "svg_source": "assets/gemini-4-neon.svg",
+      "added": "2026-12-04T12:56:46Z"
+    },
     "claude-sonnet-5.5": {
       "display_name": "claude-sonnet-5.5",
       "python_render": "assets/claude-sonnet-5.5-python.jpg",
@@ -247,10 +255,10 @@
     },
     "minimax-m3.1-flash": {
       "display_name": "minimax-m3.1-flash",
+      "python_render": "assets/minimax-m3.1-flash-python.jpg",
       "svg": "assets/minimax-m3.1-flash-svg.jpg",
       "python_source": "assets/minimax-m3.1-flash.py",
       "svg_source": "assets/minimax-m3.1-flash.svg",
-      "python_error": "ERROR rendering /home/runner/work/Katehuuh.github.io/Katehuuh.github.io/demos/CatBench/assets/minimax-m3.1-flash.py: TypeError: 'float' object is not subscriptable",
       "added": "2026-11-22T08:06:08Z",
       "released": "2026-09-01T00:00:00Z",
       "minor": true
