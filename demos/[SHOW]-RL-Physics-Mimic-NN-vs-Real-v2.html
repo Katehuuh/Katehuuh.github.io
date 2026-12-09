@@ -710,8 +710,10 @@ var Water = (function () {
   // ---------- feature spec (WaterNet) ----------
   // nodes: fluid [0,nF), boundary [nF,N). hist: array of 6 Float32Array positions (oldest first), each N*2
   // stats: {vm:[2], vs:[2], lvm, lvs}
-  const NODE_IN = 16, EDGE_IN = 3;
-  function nodeFeatures(hist, N, nF, logvisc, st, out) {
+  const NODE_IN = 20, EDGE_IN = 3, GRHO0 = 2.6;
+  // ed (edges of hist[5], from buildEdges) adds SPH-like local sums: density, a pressure-gradient sum and a viscous sum (slots 14, 16..19)
+  const _rho = { a: new Float32Array(0) };
+  function nodeFeatures(hist, N, nF, logvisc, st, out, ed) {
     out = out || new Float32Array(N * NODE_IN);
     const R = CFG.R;
     const p = hist[5];
@@ -727,6 +729,19 @@ var Water = (function () {
       out[o + 10] = cl(x / R); out[o + 11] = cl((CFG.W - x) / R); out[o + 12] = cl(y / R); out[o + 13] = cl((CFG.H - y) / R);
       out[o + 14] = (logvisc - st.lvm) / st.lvs;
       out[o + 15] = i < nF ? 0 : 1;
+      out[o + 16] = out[o + 17] = out[o + 18] = out[o + 19] = 0;
+    }
+    if (ed) {
+      if (_rho.a.length < N) _rho.a = new Float32Array(N * 2);
+      const rho = _rho.a, q = hist[4]; rho.fill(0, 0, N);
+      for (let e = 0; e < ed.E; e++) { const r = ed.ef[3 * e + 2], w = 1 - r * r; rho[ed.rcv[e]] += w * w * w; }
+      for (let e = 0; e < ed.E; e++) {
+        const i = ed.rcv[e], j = ed.snd[e], o = i * NODE_IN, r = Math.max(ed.ef[3 * e + 2], 1e-3), g = (1 - r) * (1 - r), w = 1 - r * r, w3 = w * w * w;
+        const pr = 4 * (rho[i] + rho[j] - 2 * GRHO0) * g / r;
+        out[o + 16] += pr * ed.ef[3 * e]; out[o + 17] += pr * ed.ef[3 * e + 1];
+        out[o + 18] += w3 * ((p[2 * j] - q[2 * j]) - (p[2 * i] - q[2 * i])) / st.vs[0]; out[o + 19] += w3 * ((p[2 * j + 1] - q[2 * j + 1]) - (p[2 * i + 1] - q[2 * i + 1])) / st.vs[1];
+      }
+      for (let i = 0; i < N; i++) out[i * NODE_IN + 14] = (rho[i] - GRHO0) / 0.5;
     }
     return out;
   }
@@ -929,6 +944,7 @@ var Water = (function () {
   // ---------- live WaterNet: fixed normalisation constants (no dataset stats) ----------
   const WL = 32, WM = 3;
   const AMAX = 0.008;                 // bounded head: |acc| <= AMAX per step (about 19 g)
+  const TGTK = 5;                     // training target horizon in steps (one-step PBF accelerations are mostly solver jitter, see WaterTrain)
   const ASCALE = 0.001;               // loss scale for accelerations (step units)
   const ST = { vm: [0, 0], vs: [0.003, 0.003], lvm: 0, lvs: 1 };
   const WSPEC = [];
@@ -959,8 +975,8 @@ var Water = (function () {
   LearnedWater.prototype.step = function (bNext, fallback) {
     const t0 = (typeof performance !== 'undefined' ? performance : Date).now();
     const N = this.N, nF = this.nF, H = this.hist;
-    this.feat = nodeFeatures(H, N, nF, 0, ST, this.feat && this.feat.length >= N * NODE_IN ? this.feat : null);
     buildEdges(H[5], N, nF, this.ed);
+    this.feat = nodeFeatures(H, N, nF, 0, ST, this.feat && this.feat.length >= N * NODE_IN ? this.feat : null, this.ed);
     const out = this.net.run(this.feat, N, nF, this.ed);
     const nw = H[0], p5 = H[5], p4 = H[4];
     const m = CFG.d * 0.5, W = CFG.W, HH = CFG.H, lim = CFG.R * 0.5; let saves = 0;
@@ -1023,7 +1039,7 @@ var Water = (function () {
     return f;
   }
 
-  return { CFG, rng, Body, Fluid, fillBlock, nodeFeatures, buildEdges, NODE_IN, EDGE_IN, WaterNet, LearnedWater, WSPEC, initWater, AMAX, ASCALE, ST, WL, WM, makePaddle, movePaddle, paddleNodes, scene, PARK };
+  return { CFG, rng, Body, Fluid, fillBlock, nodeFeatures, buildEdges, NODE_IN, EDGE_IN, WaterNet, LearnedWater, WSPEC, initWater, AMAX, ASCALE, TGTK, ST, WL, WM, makePaddle, movePaddle, paddleNodes, scene, PARK };
 })();
 if (typeof module !== 'undefined') module.exports = Water;
 </script>
@@ -1114,40 +1130,47 @@ var WaterTrain = (function () {
   Store.prototype.size = function () { let n = 0; for (const s of this.w.values()) n += Math.max(0, s.fr.length - 6); return n; };
   Store.prototype.clear = function () { this.w.clear(); };
   // pick (world frames, t) with t-5..t+1 valid; human windows first 35% of the time
-  Store.prototype.pick = function () {
-    const ws = [...this.w.values()].filter(s => s.fr.length > 7); if (!ws.length) return null;
+  Store.prototype.pick = function (K) {
+    K = K || 1;
+    const ws = [...this.w.values()].filter(s => s.fr.length > 6 + K); if (!ws.length) return null;
     const hum = ws.filter(s => s.hum > 0);
     if (hum.length && Math.random() < 0.35) {
-      const s = hum[Math.random() * hum.length | 0]; const T = s.fr.length; const t = Math.max(5, T - 2 - (Math.random() * Math.min(T - 7, 120) | 0)); return [s.fr, t];
+      const s = hum[Math.random() * hum.length | 0]; const T = s.fr.length; const t = Math.max(5, T - 1 - K - (Math.random() * Math.min(T - 6 - K, 120) | 0)); return [s.fr, t];
     }
-    let tot = 0; for (const s of ws) tot += s.fr.length - 6; let u = Math.random() * tot;
-    for (const s of ws) { const k = s.fr.length - 6; if (u < k) return [s.fr, 5 + (u | 0)]; u -= k; }
+    let tot = 0; for (const s of ws) tot += s.fr.length - 5 - K; let u = Math.random() * tot;
+    for (const s of ws) { const k = s.fr.length - 5 - K; if (u < k) return [s.fr, 5 + (u | 0)]; u -= k; }
     const s = ws[0]; return [s.fr, 5];
   };
 
   function Trainer(opt) {
     opt = opt || {};
     this.win = opt.win || 0.5; this.lr = opt.lr || 1e-3; this.noise = opt.noise != null ? opt.noise : 3e-4; this.gpuSeg = !!opt.gpuSeg;
+    this.tgtK = opt.tgtK || C.TGTK; this.lrHalf = opt.lrHalf || 2000; this.lrMin = opt.lrMin || 0.1; this.hub = opt.hub || 3; this.ema = opt.ema != null ? opt.ema : 0.99; this.pnoise = opt.pnoise != null ? opt.pnoise : 0.002; this.reach = opt.reach != null ? !!opt.reach : true;
     this.store = new Store(); this.reset(opt.seed);
   }
   Trainer.prototype.reset = function (seed) {
     if (this.V) Object.values(this.V).forEach(t => t.dispose());
     const W = C.initWater(seed || (Math.random() * 1e9 | 0)); this.V = {};
     for (const [nm, sh] of C.WSPEC) this.V[nm] = tf.variable(tf.tensor(W[nm], sh), true, 'w_' + nm + '_' + Math.random().toString(36).slice(2, 6));
+    if (this.E) Object.values(this.E).forEach(t => t.dispose()); this.E = null;
+    if (this.ema) { this.E = {}; for (const [nm] of C.WSPEC) this.E[nm] = tf.variable(this.V[nm].clone(), false); }
     this.opt = tf.train.adam(this.lr); this.it = 0;
   };
-  Trainer.prototype.weights = function () { const W = {}; for (const [nm] of C.WSPEC) W[nm] = this.V[nm].dataSync().slice(); return W; };
-  Trainer.prototype.weightsAsync = async function () { const W = {}; const ks = C.WSPEC.map(s => s[0]); const d = await Promise.all(ks.map(k => this.V[k].data())); ks.forEach((k, i) => W[k] = Float32Array.from(d[i])); return W; };
+  // inference weights: an exponential moving average of the trained weights when ema > 0 (much smoother rollouts than the raw, noisy SGD iterate)
+  Trainer.prototype.src = function () { return this.E || this.V; };
+  Trainer.prototype.weights = function () { const W = {}, S = this.src(); for (const [nm] of C.WSPEC) W[nm] = S[nm].dataSync().slice(); return W; };
+  Trainer.prototype.weightsAsync = async function () { const W = {}; const ks = C.WSPEC.map(s => s[0]); const S = this.src(), d = await Promise.all(ks.map(k => S[k].data())); ks.forEach((k, i) => W[k] = Float32Array.from(d[i])); return W; };
   Trainer.prototype.batch = function () {
-    const pk = this.store.pick(); if (!pk) return null;
+    const K = this.tgtK, pk = this.store.pick(K); if (!pk) return null;
     const [fr, t] = pk, f5 = fr[t], nF0 = f5.nF, nB0 = f5.nB, Pt = f5.P;
     const R3 = 3 * CFG.R, full = this.win >= CFG.W, wx0 = full ? -1 : Math.random() * (CFG.W - this.win), wx1 = full ? 9 : wx0 + this.win;
     const keepF = [], keepB = [];
     for (let i = 0; i < nF0; i++) { const x = Pt[2 * i]; if (x > wx0 - R3 && x < wx1 + R3) keepF.push(i); }
     for (let i = 0; i < nB0; i++) { const x = Pt[2 * (nF0 + i)], y = Pt[2 * (nF0 + i) + 1]; if (y < CFG.H + 0.1 && x > wx0 - R3 && x < wx1 + R3) keepB.push(nF0 + i); }
     const nF = keepF.length, nB = keepB.length, N = nF + nB; if (nF < 8) return null;
-    for (let k = t - 5; k <= t + 1; k++) if (fr[k].nF !== nF0 || fr[k].nB !== nB0) return null;
+    for (let k = t - 5; k <= t + K; k++) if (fr[k].nF !== nF0 || fr[k].nB !== nB0) return null;
     const hist = [], noise = new Float32Array(nF * 2), vn = new Float32Array(nF * 2), sig = this.noise / Math.sqrt(5);
+    if (this.pnoise) for (let i = 0; i < nF * 2; i++) noise[i] = g() * this.pnoise;
     for (let k = 0; k < 6; k++) {
       if (k && sig) for (let i = 0; i < nF * 2; i++) { vn[i] += g() * sig; noise[i] += vn[i]; }
       const a = new Float32Array(N * 2), P = fr[t - 5 + k].P;
@@ -1157,9 +1180,18 @@ var WaterTrain = (function () {
     }
     const mask = new Float32Array(nF); let cnt = 0;
     for (let i = 0; i < nF; i++) { const x = Pt[2 * keepF[i]]; if (x > wx0 && x < wx1) { mask[i] = 1; cnt++; } }
-    const nf = C.nodeFeatures(hist, N, nF, 0, C.ST); const ed = C.buildEdges(hist[5], N, nF, {});
-    const tgt = new Float32Array(nF * 2), Pn = fr[t + 1].P, p5 = hist[5], p4 = hist[4];
-    for (let i = 0; i < nF; i++) for (let d = 0; d < 2; d++) { const j = keepF[i]; tgt[2 * i + d] = (Pn[2 * j + d] - p5[2 * i + d] - (p5[2 * i + d] - p4[2 * i + d])) / C.ASCALE; }
+    const ed = C.buildEdges(hist[5], N, nF, {}); const nf = C.nodeFeatures(hist, N, nF, 0, C.ST, null, ed);
+    const tgt = new Float32Array(nF * 2), p5 = hist[5], p4 = hist[4];
+    // target ("reach"): the constant acceleration that brings the noisy particle back onto the GT trajectory K steps ahead,
+    // p5 + K v + K(K+1)/2 a = P[t+K]. Smooths the PBF solver jitter (one-step accelerations are mostly jitter) and, with the static
+    // position noise pnoise (about 6% of the spacing: density really varies), teaches a restoring pressure and damping, which keeps
+    // long rollouts from collapsing or boiling. reach=false: plain mean acceleration over the next K steps.
+    const PK = fr[t + K].P, PK1 = fr[t + K - 1].P;
+    for (let i = 0; i < nF; i++) for (let d = 0; d < 2; d++) {
+      const j = keepF[i], o = 2 * i + d;
+      tgt[o] = this.reach ? 2 * (PK[2 * j + d] - p5[o] - K * (p5[o] - p4[o])) / (K * (K + 1)) / C.ASCALE : (PK[2 * j + d] - PK1[2 * j + d] - (p5[o] - p4[o])) / K / C.ASCALE;
+    }
+    { let z = 0; for (let i = 0; i < nF; i++) if (mask[i]) z += tgt[2 * i] * tgt[2 * i] + tgt[2 * i + 1] * tgt[2 * i + 1]; this.lastZ = z / (4 * Math.max(1, cnt)); }
     return { nf: nf.slice(0, N * C.NODE_IN), E: ed.E, ef: ed.ef.slice(0, ed.E * 3), rcv: ed.rcv.slice(0, ed.E), snd: ed.snd.slice(0, ed.E), N, nF, tgt, mask, cnt: Math.max(1, cnt) };
   };
   // fast gather / segment-sum with explicit gradients (scatterND sums duplicate indices); idx is closed over, never differentiated
@@ -1194,7 +1226,7 @@ var WaterTrain = (function () {
     const rcv2 = gpu ? null : tf.reshape(rcv, [b.E, 1]), snd2 = gpu ? null : tf.reshape(snd, [b.E, 1]);
     const tgt = tf.tensor2d(b.tgt, [b.nF, 2]), mk = tf.tensor2d(b.mask, [b.nF, 1]);
     const sc = C.AMAX / C.ASCALE;
-    const lr = this.lr * Math.max(0.1, Math.pow(0.5, this.it / 5000)); this.opt.learningRate = lr;
+    const lr = this.lr * Math.max(this.lrMin, Math.pow(0.5, this.it / this.lrHalf)); this.opt.learningRate = lr;
     const cost = this.opt.minimize(() => {
       let h = mlp(V, 'ne', nf, true), e = mlp(V, 'ee', ef, true);
       for (let m = 0; m < M; m++) {
@@ -1213,9 +1245,10 @@ var WaterTrain = (function () {
       }
       const hF = b.nF === b.N ? h : tf.slice(h, [0, 0], [b.nF, L]);
       const pred = tf.mul(tf.tanh(mlp(V, 'de', hF, false)), sc);
-      return tf.div(tf.sum(tf.mul(tf.losses.huberLoss(tgt, pred, undefined, 3, tf.Reduction.NONE), mk)), 2 * b.cnt);
+      return tf.div(tf.sum(tf.mul(tf.losses.huberLoss(tgt, pred, undefined, this.hub, tf.Reduction.NONE), mk)), 2 * b.cnt);
     }, true, C.WSPEC.map(s => V[s[0]]));
     [nf, ef, rcv, snd, tgt, mk].forEach(t => t.dispose()); if (rcv2) { rcv2.dispose(); snd2.dispose(); }
+    if (this.E) { const a = Math.min(this.ema, (1 + this.it) / (10 + this.it)); tf.tidy(() => { for (const [nm] of C.WSPEC) this.E[nm].assign(tf.add(tf.mul(this.E[nm], a), tf.mul(this.V[nm], 1 - a))); }); }
     this.it++; this.lastN = N0; this.lastE = E0;
     return cost;
   };
@@ -1385,9 +1418,9 @@ if (typeof module !== 'undefined') module.exports = WaterTrain;
     // hidden world for data variety
     const h = WW.hid; C.movePaddle(h.pad, autoPaddle(h), h.f.t); h.f.step(); h.t++; pushWater(h, false);
     if (h.t > 700) { WW.hid = waterWorld(KINDS[r() * 3 | 0], 1); }
-    // one-step skill on the visible GT every 8 ticks (needs 7 GT frames: keep a small ring)
-    v.ring = v.ring || []; const nb = v.pad.nb, n = v.f.n; const fr = new Float32Array((n + nb) * 2); fr.set(v.f.x.subarray(0, n * 2)); fr.set(bn, n * 2); v.ring.push(fr); if (v.ring.length > 7) v.ring.shift();
-    if (wTick % 8 === 0 && v.ring.length === 7) waterSkill(v.ring, n, nb);
+    // skill on the visible GT every 8 ticks, against the training target (the constant acceleration that lands on the GT position TGTK steps ahead; needs 6 + TGTK GT frames: keep a small ring)
+    v.ring = v.ring || []; const nb = v.pad.nb, n = v.f.n, RL = 6 + C.TGTK; const fr = new Float32Array((n + nb) * 2); fr.set(v.f.x.subarray(0, n * 2)); fr.set(bn, n * 2); v.ring.push(fr); if (v.ring.length > RL) v.ring.shift();
+    if (wTick % 8 === 0 && v.ring.length === RL) waterSkill(v.ring, n, nb);
     // idle: cycle scenes
     WW.sinceReset++;
     if (idleT > 240 && WW.sinceReset > 720) { resetWater(KINDS[(KINDS.indexOf(v.kind) + 1) % 3]); }
@@ -1398,8 +1431,8 @@ if (typeof module !== 'undefined') module.exports = WaterTrain;
     postMessage({ type: 'frame', stage: 3, n, lf, rf, pad: pd, err: e, kind: v.kind, since: WW.sinceReset, stats: Object.assign(stats(), { wsk: wskEMA, N: L.N, E: L.ed.E || 0 }) }, [lf.buffer, rf.buffer]);
   }
   function waterSkill(ring, n, nb) {
-    const N = n + nb, h = ring.slice(0, 6), nx = ring[6];
-    const nf = C.nodeFeatures(h, N, n, 0, C.ST); const ed = C.buildEdges(h[5], N, n, {});
+    const N = n + nb, h = ring.slice(0, 6), K = C.TGTK, q1 = ring[5 + K];
+    const ed = C.buildEdges(h[5], N, n, {}); const nf = C.nodeFeatures(h, N, n, 0, C.ST, null, ed);
     const out = waterNet.run(nf, N, n, ed);
     // neighbour counts for bulk vs splash split, paddle proximity
     const deg = new Int32Array(N), nearPad = new Uint8Array(n);
@@ -1407,7 +1440,7 @@ if (typeof module !== 'undefined') module.exports = WaterTrain;
     const acc = { all: [0, 0], bulk: [0, 0], splash: [0, 0], pad: [0, 0] };
     for (let i = 0; i < n; i++) {
       let e = 0, z = 0;
-      for (let d = 0; d < 2; d++) { const a = nx[2 * i + d] - 2 * h[5][2 * i + d] + h[4][2 * i + d]; e += ((out.acc[2 * i + d] - a) / C.ASCALE) ** 2; z += (a / C.ASCALE) ** 2; }
+      for (let d = 0; d < 2; d++) { const j = 2 * i + d, a = 2 * (q1[j] - h[5][j] - K * (h[5][j] - h[4][j])) / (K * (K + 1)); e += ((out.acc[2 * i + d] - a) / C.ASCALE) ** 2; z += (a / C.ASCALE) ** 2; }
       acc.all[0] += e; acc.all[1] += z; const k = nearPad[i] ? 'pad' : deg[i] >= 7 ? 'bulk' : 'splash'; acc[k][0] += e; acc[k][1] += z;
     }
     for (const k in acc) { if (acc[k][1] < 1e-6) continue; const s = Math.max(-1, 1 - acc[k][0] / acc[k][1]); wskEMA[k] = wskEMA[k] == null ? s : wskEMA[k] * 0.9 + s * 0.1; }
@@ -1494,7 +1527,7 @@ if (typeof module !== 'undefined') module.exports = WaterTrain;
     for (let k = 0; k < 300; k++) { s[0] = Math.random(); b.main.push(s, 0, z, 0, mk, 0, y, 0, 0); }
     let c = b.step(); const v = (await c.data())[0]; c.dispose(); if (!isFinite(v)) throw new Error('nan');
     Object.values(b.V).forEach(t => t.dispose());
-    const w = new WaterTrain.Trainer({ win: 9, gpuSeg }); const f = Water.scene('calm', null); const P = []; for (let k = 0; k < 8; k++) { if (k) f.step(); P.push(Float32Array.from(f.x.subarray(0, 120))); }
+    const w = new WaterTrain.Trainer({ win: 9, gpuSeg }); const f = Water.scene('calm', null); const P = []; for (let k = 0; k < 8 + Water.TGTK; k++) { if (k) f.step(); P.push(Float32Array.from(f.x.subarray(0, 120))); }
     P.forEach(p => w.store.push(0, 1, p, 60, 0, false)); c = w.step(); if (c) { await c.data(); c.dispose(); }
     Object.values(w.V).forEach(t => t.dispose());
   }
@@ -1634,7 +1667,7 @@ if (typeof module !== 'undefined') module.exports = WaterTrain;
   const SKILLS = {
     1: [['free', 'Gravity', 0.9], ['wall', 'Floor and walls', 0.93], ['spin', 'Spin on impact', 0.8], ['drag', 'Follows your hand', 0.97], ['drift', 'Stays on track 1 s', 0.45]],
     2: [['box', 'Box hits box', 0.4], ['wall', 'Piles on the floor', 0.9], ['drift', 'Crowd on track 1 s', 0.7]],
-    3: [['all', 'Water falls', 0.3], ['bulk', 'Bulk holds up', 0.55], ['splash', 'Splashes', 0.45], ['pad', 'Paddle pushes', 0.35]],
+    3: [['all', 'Water falls', 0.3], ['bulk', 'Bulk holds up', 0.35], ['splash', 'Splashes', 0.3], ['pad', 'Paddle pushes', 0.25]],
   };
   const done = { 1: {}, 2: {}, 3: {} }, hold = {};
   function skillVal(k, st) {
