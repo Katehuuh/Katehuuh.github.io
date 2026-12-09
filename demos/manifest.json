@@ -1,6 +1,12 @@
 {
   "demos": [
     {
+      "name": "[SHOW]-RL-Physics-Mimic-NN-vs-Real-v2",
+      "type": "file",
+      "filename": "[SHOW]-RL-Physics-Mimic-NN-vs-Real-v2.html",
+      "description": "A tiny graph net learns water from a real solver, a second net learns boats, and they meet in the tank to float or sink your build."
+    },
+    {
       "name": "[GAME]-Shelf-Life",
       "type": "file",
       "filename": "[GAME]-Shelf-Life.html",
@@ -151,11 +157,6 @@
       "name": "[SHOW]-Interactive-Ray-Traced-Audio-v2",
       "type": "file",
       "filename": "[SHOW]-Interactive-Ray-Traced-Audio-v2.html"
-    },
-    {
-      "name": "[SHOW]-RL-Physics-Mimic-NN-vs-Real-v1",
-      "type": "file",
-      "filename": "[SHOW]-RL-Physics-Mimic-NN-vs-Real-v1.html"
     },
     {
       "name": "[SHOW]-Black-Hole-Gemini-3-Pro",
