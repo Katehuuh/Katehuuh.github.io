@@ -1,7 +1,15 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-12-04T12:56:46Z",
+  "updated": "2026-12-11T03:33:20Z",
   "models": {
+    "qwen4-max": {
+      "display_name": "qwen4-max",
+      "python_render": "assets/qwen4-max-python.jpg",
+      "svg": "assets/qwen4-max-svg.jpg",
+      "python_source": "assets/qwen4-max.py",
+      "svg_source": "assets/qwen4-max.svg",
+      "added": "2026-12-11T03:33:20Z"
+    },
     "gemini-4-neon": {
       "display_name": "gemini-4-neon",
       "python_render": "assets/gemini-4-neon-python.jpg",
