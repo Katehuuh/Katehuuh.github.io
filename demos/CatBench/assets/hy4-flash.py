@@ -7,7 +7,7 @@ Requires: matplotlib (pip install matplotlib)
 """
 
 import matplotlib
-matplotlib.use("TkAgg")  # remove this line if you prefer another backend
+matplotlib.use("Agg")  # remove this line if you prefer another backend
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Ellipse, Polygon, Arc
