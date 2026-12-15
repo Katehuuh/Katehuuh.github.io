@@ -1,7 +1,55 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-12-11T03:33:20Z",
+  "updated": "2026-12-15T06:45:48Z",
   "models": {
+    "deepseek-v4.1-flash-1214": {
+      "display_name": "deepseek-v4.1-flash-1214",
+      "python_render": "assets/deepseek-v4.1-flash-1214-python.jpg",
+      "svg": "assets/deepseek-v4.1-flash-1214-svg.jpg",
+      "python_source": "assets/deepseek-v4.1-flash-1214.py",
+      "svg_source": "assets/deepseek-v4.1-flash-1214.svg",
+      "added": "2026-12-15T06:45:48Z"
+    },
+    "muse-ember-1.1": {
+      "display_name": "muse-ember-1.1",
+      "python_render": "assets/muse-ember-1.1-python.jpg",
+      "svg": "assets/muse-ember-1.1-svg.jpg",
+      "python_source": "assets/muse-ember-1.1.py",
+      "svg_source": "assets/muse-ember-1.1.svg",
+      "added": "2026-12-15T06:45:48Z"
+    },
+    "qwen4-35b-a3b": {
+      "display_name": "qwen4-35b-a3b",
+      "python_render": "assets/qwen4-35b-a3b-python.jpg",
+      "svg": "assets/qwen4-35b-a3b-svg.jpg",
+      "python_source": "assets/qwen4-35b-a3b.py",
+      "svg_source": "assets/qwen4-35b-a3b.svg",
+      "added": "2026-12-15T06:45:48Z"
+    },
+    "flint-v1.1": {
+      "display_name": "flint-v1.1",
+      "python_render": "assets/flint-v1.1-python.jpg",
+      "svg": "assets/flint-v1.1-svg.jpg",
+      "python_source": "assets/flint-v1.1.py",
+      "svg_source": "assets/flint-v1.1.svg",
+      "added": "2026-12-15T06:45:47Z"
+    },
+    "hy4-flash": {
+      "display_name": "hy4-flash",
+      "svg": "assets/hy4-flash-svg.jpg",
+      "python_source": "assets/hy4-flash.py",
+      "svg_source": "assets/hy4-flash.svg",
+      "python_error": "ERROR rendering /home/runner/work/Katehuuh.github.io/Katehuuh.github.io/demos/CatBench/assets/hy4-flash.py: ImportError: Cannot load backend 'TkAgg' which requires the 'tk' interactive framework, as 'headless' is currently running",
+      "added": "2026-12-15T06:45:47Z"
+    },
+    "mimo-v2.6-flash": {
+      "display_name": "mimo-v2.6-flash",
+      "python_render": "assets/mimo-v2.6-flash-python.jpg",
+      "svg": "assets/mimo-v2.6-flash-svg.jpg",
+      "python_source": "assets/mimo-v2.6-flash.py",
+      "svg_source": "assets/mimo-v2.6-flash.svg",
+      "added": "2026-12-15T06:45:47Z"
+    },
     "qwen4-max": {
       "display_name": "qwen4-max",
       "python_render": "assets/qwen4-max-python.jpg",
