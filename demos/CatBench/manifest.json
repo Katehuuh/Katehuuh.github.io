@@ -1,7 +1,31 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-12-15T06:45:48Z",
+  "updated": "2026-12-15T07:12:18Z",
   "models": {
+    "ergo-1.0": {
+      "display_name": "ergo-1.0",
+      "python_render": "assets/ergo-1.0-python.jpg",
+      "svg": "assets/ergo-1.0-svg.jpg",
+      "python_source": "assets/ergo-1.0.py",
+      "svg_source": "assets/ergo-1.0.svg",
+      "added": "2026-12-15T07:12:18Z"
+    },
+    "glm-5.4": {
+      "display_name": "glm-5.4",
+      "python_render": "assets/glm-5.4-python.jpg",
+      "svg": "assets/glm-5.4-svg.jpg",
+      "python_source": "assets/glm-5.4.py",
+      "svg_source": "assets/glm-5.4.svg",
+      "added": "2026-12-15T07:12:18Z"
+    },
+    "minimax-m4": {
+      "display_name": "minimax-m4",
+      "python_render": "assets/minimax-m4-python.jpg",
+      "svg": "assets/minimax-m4-svg.jpg",
+      "python_source": "assets/minimax-m4.py",
+      "svg_source": "assets/minimax-m4.svg",
+      "added": "2026-12-15T07:12:18Z"
+    },
     "deepseek-v4.1-flash-1214": {
       "display_name": "deepseek-v4.1-flash-1214",
       "python_render": "assets/deepseek-v4.1-flash-1214-python.jpg",
@@ -36,10 +60,10 @@
     },
     "hy4-flash": {
       "display_name": "hy4-flash",
+      "python_render": "assets/hy4-flash-python.jpg",
       "svg": "assets/hy4-flash-svg.jpg",
       "python_source": "assets/hy4-flash.py",
       "svg_source": "assets/hy4-flash.svg",
-      "python_error": "ERROR rendering /home/runner/work/Katehuuh.github.io/Katehuuh.github.io/demos/CatBench/assets/hy4-flash.py: ImportError: Cannot load backend 'TkAgg' which requires the 'tk' interactive framework, as 'headless' is currently running",
       "added": "2026-12-15T06:45:47Z"
     },
     "mimo-v2.6-flash": {
