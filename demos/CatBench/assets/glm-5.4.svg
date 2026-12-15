@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <!-- Background gradient -->
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="100%" stop-color="#ffe9d2"/>
+    </radialGradient>
+    <!-- Fur gradients -->
+    <radialGradient id="fur" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#fdc87a"/>
+      <stop offset="100%" stop-color="#f5a04a"/>
+    </radialGradient>
+    <radialGradient id="furHead" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#fdd089"/>
+      <stop offset="100%" stop-color="#f6a94f"/>
+    </radialGradient>
+    <!-- Eye gradient -->
+    <radialGradient id="eye" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#a9d95e"/>
+      <stop offset="100%" stop-color="#4f8a2e"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ===== Background ===== -->
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="60" cy="70" r="26" fill="#fff" opacity="0.35"/>
+  <circle cx="345" cy="95" r="18" fill="#fff" opacity="0.3"/>
+  <circle cx="320" cy="300" r="22" fill="#fff" opacity="0.25"/>
+
+  <!-- ===== Ground shadow ===== -->
+  <ellipse cx="200" cy="368" rx="120" ry="16" fill="#e8c9a0" opacity="0.55"/>
+
+  <!-- ===== Tail (curling around front) ===== -->
+  <path d="M118,292 Q88,320 110,345 Q140,368 205,352 Q235,344 238,332"
+        fill="none" stroke="#f5a54e" stroke-width="26" stroke-linecap="round"/>
+  <!-- Tail stripes -->
+  <path d="M104,310 Q100,320 106,330" fill="none" stroke="#e0703a" stroke-width="24" stroke-linecap="round"/>
+  <path d="M150,352 Q162,360 175,358" fill="none" stroke="#e0703a" stroke-width="24" stroke-linecap="round"/>
+  <path d="M208,353 Q220,350 228,342" fill="none" stroke="#e0703a" stroke-width="24" stroke-linecap="round"/>
+  <path d="M235,338 Q240,332 239,327" fill="none" stroke="#e0703a" stroke-width="25" stroke-linecap="round"/>
+
+  <!-- ===== Body ===== -->
+  <ellipse cx="200" cy="295" rx="92" ry="72" fill="url(#fur)"/>
+  <!-- Body stripes -->
+  <path d="M118,268 Q126,286 122,306" fill="none" stroke="#e0703a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M282,268 Q274,286 278,306" fill="none" stroke="#e0703a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160,234 Q170,246 168,260" fill="none" stroke="#e0703a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M240,234 Q230,246 232,260" fill="none" stroke="#e0703a" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Chest fluff -->
+  <ellipse cx="200" cy="284" rx="52" ry="52" fill="#fff3dd"/>
+  <path d="M170,310 q8,10 16,2 M200,318 q6,8 12,1 M226,310 q-6,9 -13,3"
+        fill="none" stroke="#f3ddba" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Front paws -->
+  <ellipse cx="168" cy="356" rx="27" ry="17" fill="url(#furHead)"/>
+  <ellipse cx="232" cy="356" rx="27" ry="17" fill="url(#furHead)"/>
+  <!-- Toe lines -->
+  <path d="M162,346 L162,360 M174,347 L174,361 M226,347 L226,361 M238,346 L238,360"
+        stroke="#e0703a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- ===== Ears ===== -->
+  <path d="M140,132 Q108,66 122,54 Q136,48 180,94 Q162,110 140,132 Z" fill="url(#furHead)"/>
+  <path d="M260,132 Q292,66 278,54 Q264,48 220,94 Q238,110 260,132 Z" fill="url(#furHead)"/>
+  <path d="M143,120 Q122,74 128,66 Q136,62 166,92 Q152,104 143,120 Z" fill="#f6b1c1"/>
+  <path d="M257,120 Q278,74 272,66 Q264,62 234,92 Q248,104 257,120 Z" fill="#f6b1c1"/>
+  <!-- Ear tufts -->
+  <path d="M138,112 L148,100 M145,118 L155,104 M262,112 L252,100 M255,118 L245,104"
+        stroke="#ffe3bd" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- ===== Head ===== -->
+  <ellipse cx="200" cy="168" rx="78" ry="70" fill="url(#furHead)"/>
+  <!-- Forehead tabby stripes -->
+  <path d="M200,102 L200,128" stroke="#e0703a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M181,106 Q185,120 187,130" fill="none" stroke="#e0703a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M219,106 Q215,120 213,130" fill="none" stroke="#e0703a" stroke-width="7" stroke-linecap="round"/>
+  <!-- Cheek stripes -->
+  <path d="M128,166 Q140,171 150,171 M131,186 Q141,187 152,182" fill="none" stroke="#e0703a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M272,166 Q260,171 250,171 M269,186 Q259,187 248,182" fill="none" stroke="#e0703a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Head highlight -->
+  <ellipse cx="172" cy="120" rx="34" ry="20" fill="#fff" opacity="0.22"/>
+
+  <!-- ===== Muzzle ===== -->
+  <ellipse cx="200" cy="202" rx="42" ry="26" fill="#fff3dd"/>
+
+  <!-- Blush -->
+  <ellipse cx="140" cy="198" rx="13" ry="8" fill="#f9a8b8" opacity="0.55"/>
+  <ellipse cx="260" cy="198" rx="13" ry="8" fill="#f9a8b8" opacity="0.55"/>
+
+  <!-- Nose -->
+  <path d="M188,192 Q200,186 212,192 Q206,204 200,205 Q194,204 188,192 Z" fill="#e8798f"/>
+  <ellipse cx="195" cy="193" rx="3" ry="2" fill="#fff" opacity="0.6"/>
+
+  <!-- Mouth -->
+  <path d="M200,205 L200,212 M200,212 Q188,222 178,214 M200,212 Q212,222 222,214"
+        fill="none" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Whiskers -->
+  <g stroke="#e8cfa8" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M150,190 Q112,184 84,176"/>
+    <path d="M152,199 Q110,199 82,199"/>
+    <path d="M150,208 Q112,214 86,222"/>
+    <path d="M250,190 Q288,184 316,176"/>
+    <path d="M248,199 Q290,199 318,199"/>
+    <path d="M250,208 Q288,214 314,222"/>
+  </g>
+
+  <!-- ===== Eyes ===== -->
+  <g>
+    <ellipse cx="168" cy="172" rx="18" ry="20" fill="#3e2717"/>
+    <ellipse cx="232" cy="172" rx="18" ry="20" fill="#3e2717"/>
+    <ellipse cx="168" cy="172" rx="15" ry="17" fill="url(#eye)"/>
+    <ellipse cx="232" cy="172" rx="15" ry="17" fill="url(#eye)"/>
+    <ellipse cx="168" cy="172" rx="7" ry="11" fill="#1c1c1c"/>
+    <ellipse cx="232" cy="172" rx="7" ry="11" fill="#1c1c1c"/>
+    <!-- Highlights -->
+    <circle cx="163" cy="166" r="5" fill="#fff" opacity="0.95"/>
+    <circle cx="227" cy="166" r="5" fill="#fff" opacity="0.95"/>
+    <circle cx="172" cy="178" r="2.5" fill="#fff" opacity="0.7"/>
+    <circle cx="236" cy="178" r="2.5" fill="#fff" opacity="0.7"/>
+  </g>
+</svg>
