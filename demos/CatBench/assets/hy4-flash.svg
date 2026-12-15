@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <!-- Background gradient -->
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#fff7fb"/>
+      <stop offset="100%" stop-color="#ffe0ef"/>
+    </radialGradient>
+
+    <!-- Head fur gradient -->
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd9a0"/>
+      <stop offset="100%" stop-color="#f5b26b"/>
+    </linearGradient>
+
+    <!-- Body fur gradient -->
+    <linearGradient id="bodyFur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7c07e"/>
+      <stop offset="100%" stop-color="#e89b55"/>
+    </linearGradient>
+
+    <!-- Eye gradient -->
+    <radialGradient id="eye" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#9be86b"/>
+      <stop offset="55%" stop-color="#4faf3f"/>
+      <stop offset="100%" stop-color="#1d5c22"/>
+    </radialGradient>
+
+    <!-- Inner ear -->
+    <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb3c6"/>
+      <stop offset="100%" stop-color="#ff7fa3"/>
+    </linearGradient>
+
+    <!-- Soft shadow -->
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="8"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.4  0 0 0 0 0.2  0 0 0 0 0.3  0 0 0 0.25 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="blurSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <!-- Fuzzy fur texture -->
+    <filter id="fuzz" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="600" rx="40" fill="url(#bg)"/>
+
+  <!-- Decorative sparkles -->
+  <g fill="#ffc7dd" opacity="0.8">
+    <path d="M70 90 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/>
+    <path d="M520 130 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z"/>
+    <path d="M500 470 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z"/>
+    <circle cx="120" cy="470" r="5"/>
+    <circle cx="80" cy="300" r="4"/>
+    <circle cx="540" cy="330" r="4"/>
+  </g>
+
+  <!-- Ground shadow -->
+  <ellipse cx="300" cy="520" rx="170" ry="26" fill="#d98bb0" opacity="0.35" filter="url(#blurSoft)"/>
+
+  <!-- TAIL (curved, behind body) -->
+  <path d="M400 430
+           C 500 440, 535 380, 505 320
+           C 485 280, 445 290, 452 325
+           C 458 352, 480 350, 480 372
+           C 480 395, 445 405, 415 395 Z"
+        fill="url(#bodyFur)" stroke="#d9843f" stroke-width="3"/>
+  <path d="M505 320 C 495 300, 470 298, 458 312" fill="none" stroke="#fff1d8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- BODY -->
+  <g filter="url(#shadow)">
+    <ellipse cx="300" cy="420" rx="120" ry="105" fill="url(#bodyFur)" stroke="#d9843f" stroke-width="3"/>
+    <!-- Chest fluff -->
+    <path d="M300 360
+             C 270 370, 258 400, 265 440
+             C 272 470, 300 485, 300 485
+             C 300 485, 328 470, 335 440
+             C 342 400, 330 370, 300 360 Z"
+          fill="#fff1d8" opacity="0.9"/>
+    <path d="M300 380 q -16 20 0 40 q 16 -20 0 -40" fill="#ffe6c2" opacity="0.7"/>
+  </g>
+
+  <!-- FRONT PAWS -->
+  <g stroke="#d9843f" stroke-width="2.5">
+    <ellipse cx="255" cy="500" rx="38" ry="24" fill="#ffd9a0"/>
+    <ellipse cx="345" cy="500" rx="38" ry="24" fill="#ffd9a0"/>
+    <!-- Toe lines -->
+    <path d="M243 492 v14 M255 490 v16 M267 492 v14" fill="none" stroke="#d9843f" stroke-width="2" stroke-linecap="round"/>
+    <path d="M333 492 v14 M345 490 v16 M357 492 v14" fill="none" stroke="#d9843f" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- EARS -->
+  <g stroke="#d9843f" stroke-width="3" stroke-linejoin="round">
+    <path d="M195 205 L170 95 L275 160 Z" fill="url(#fur)"/>
+    <path d="M405 205 L430 95 L325 160 Z" fill="url(#fur)"/>
+  </g>
+  <!-- Inner ears -->
+  <path d="M200 190 L185 120 L255 158 Z" fill="url(#earInner)"/>
+  <path d="M400 190 L415 120 L345 158 Z" fill="url(#earInner)"/>
+  <!-- Ear fluff -->
+  <g stroke="#fff1d8" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M188 150 q 8 4 14 2 M196 130 q 7 4 12 2"/>
+    <path d="M412 150 q -8 4 -14 2 M404 130 q -7 4 -12 2"/>
+  </g>
+
+  <!-- HEAD -->
+  <g filter="url(#shadow)">
+    <ellipse cx="300" cy="235" rx="130" ry="112" fill="url(#fur)" stroke="#d9843f" stroke-width="3"/>
+    <!-- Cheek fluff -->
+    <path d="M178 250 q -18 8 -22 26 q 20 4 34 -6" fill="#f5b26b" stroke="#d9843f" stroke-width="2"/>
+    <path d="M422 250 q 18 8 22 26 q -20 4 -34 -6" fill="#f5b26b" stroke="#d9843f" stroke-width="2"/>
+  </g>
+
+  <!-- Forehead tabby markings -->
+  <g stroke="#d9843f" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75">
+    <path d="M300 140 v26"/>
+    <path d="M278 142 l -6 22"/>
+    <path d="M322 142 l 6 22"/>
+  </g>
+
+  <!-- EYES -->
+  <g>
+    <!-- Eye whites -->
+    <ellipse cx="248" cy="235" rx="34" ry="38" fill="#fffdf8" stroke="#d9843f" stroke-width="2"/>
+    <ellipse cx="352" cy="235" rx="34" ry="38" fill="#fffdf8" stroke="#d9843f" stroke-width="2"/>
+    <!-- Irises -->
+    <circle cx="248" cy="238" r="24" fill="url(#eye)"/>
+    <circle cx="352" cy="238" r="24" fill="url(#eye)"/>
+    <!-- Pupils (vertical slits) -->
+    <ellipse cx="248" cy="238" rx="6" ry="18" fill="#1a1a1a"/>
+    <ellipse cx="352" cy="238" rx="6" ry="18" fill="#1a1a1a"/>
+    <!-- Highlights -->
+    <circle cx="240" cy="228" r="7" fill="#ffffff" opacity="0.9"/>
+    <circle cx="344" cy="228" r="7" fill="#ffffff" opacity="0.9"/>
+    <circle cx="258" cy="248" r="3" fill="#ffffff" opacity="0.7"/>
+    <circle cx="362" cy="248" r="3" fill="#ffffff" opacity="0.7"/>
+  </g>
+
+  <!-- Eyebrows / expression -->
+  <path d="M222 198 q 26 -12 50 0" fill="none" stroke="#c9762f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M328 198 q 26 -12 50 0" fill="none" stroke="#c9762f" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- NOSE & MOUTH -->
+  <path d="M288 268 q 12 -10 24 0 q 0 10 -12 16 q -12 -6 -12 -16 z" fill="#ff8fa8" stroke="#c9762f" stroke-width="2"/>
+  <g fill="none" stroke="#8a5a35" stroke-width="2.5" stroke-linecap="round">
+    <path d="M300 284 v10"/>
+    <path d="M300 294 q -14 14 -26 4"/>
+    <path d="M300 294 q 14 14 26 4"/>
+  </g>
+
+  <!-- Whiskers -->
+  <g stroke="#fff1d8" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M196 268 q -50 -8 -70 -20"/>
+    <path d="M196 278 q -52 2 -74 -2"/>
+    <path d="M196 288 q -48 12 -68 16"/>
+    <path d="M404 268 q 50 -8 70 -20"/>
+    <path d="M404 278 q 52 2 74 -2"/>
+    <path d="M404 288 q 48 12 68 16"/>
+  </g>
+  <g fill="#c9762f">
+    <circle cx="222" cy="270" r="2"/><circle cx="214" cy="278" r="2"/><circle cx="220" cy="286" r="2"/>
+    <circle cx="378" cy="270" r="2"/><circle cx="386" cy="278" r="2"/><circle cx="380" cy="286" r="2"/>
+  </g>
+
+  <!-- Blush cheeks -->
+  <ellipse cx="212" cy="270" rx="18" ry="10" fill="#ff9db5" opacity="0.5" filter="url(#blurSoft)"/>
+  <ellipse cx="388" cy="270" rx="18" ry="10" fill="#ff9db5" opacity="0.5" filter="url(#blurSoft)"/>
+
+  <!-- Collar with bell -->
+  <path d="M232 322 q 68 40 136 0" fill="none" stroke="#e34f6f" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="300" cy="348" r="12" fill="#ffd54a" stroke="#d4a017" stroke-width="2"/>
+  <path d="M295 346 h10 M300 344 v8" stroke="#d4a017" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ball of yarn -->
+  <g transform="translate(470,490)">
+    <circle cx="0" cy="0" r="34" fill="#8ecae6" stroke="#5a9bbd" stroke-width="2"/>
+    <g fill="none" stroke="#5a9bbd" stroke-width="2" opacity="0.7">
+      <path d="M-30 -10 q 30 20 60 0"/>
+      <path d="M-28 6 q 28 22 56 0"/>
+      <path d="M-14 -31 q 20 30 0 62"/>
+      <path d="M4 -33 q -18 32 4 66"/>
+    </g>
+    <path d="M34 8 q 30 10 22 34" fill="none" stroke="#8ecae6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
