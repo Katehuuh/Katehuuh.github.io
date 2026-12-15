@@ -3,11 +3,11 @@ from matplotlib.patches import Circle, Polygon
 
 
 def add_circle(ax, center, radius, color, **kwargs):
-    ax.add_patch(Circle(center=center, radius=radius, facecolor=color, edgecolor='none', **kwargs))
+    ax.add_patch(Circle(xy=center, radius=radius, facecolor=color, edgecolor='none', **kwargs))
 
 
 def add_polygon(ax, vertices, color, **kwargs):
-    ax.add_patch(Polygon(vertices=vertices, closed=True, facecolor=color, edgecolor='none', **kwargs))
+    ax.add_patch(Polygon(xy=vertices, closed=True, facecolor=color, edgecolor='none', **kwargs))
 
 
 def add_line(ax, x1, y1, x2, y2, color, linewidth=1.5, **kwargs):
