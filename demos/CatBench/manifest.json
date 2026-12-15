@@ -1,7 +1,15 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-12-15T07:12:18Z",
+  "updated": "2026-12-15T07:35:52Z",
   "models": {
+    "gpt-6.3-astra": {
+      "display_name": "gpt-6.3-astra",
+      "python_render": "assets/gpt-6.3-astra-python.jpg",
+      "svg": "assets/gpt-6.3-astra-svg.jpg",
+      "python_source": "assets/gpt-6.3-astra.py",
+      "svg_source": "assets/gpt-6.3-astra.svg",
+      "added": "2026-12-15T07:35:52Z"
+    },
     "ergo-1.0": {
       "display_name": "ergo-1.0",
       "python_render": "assets/ergo-1.0-python.jpg",
