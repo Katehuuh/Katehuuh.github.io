@@ -1,0 +1,511 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="900" height="900" viewBox="0 0 900 900"
+     role="img" aria-labelledby="kittenTitle kittenDesc">
+  <title id="kittenTitle">Cute Ginger Kitten</title>
+  <desc id="kittenDesc">A detailed pastel illustration of a fluffy ginger tabby kitten sitting with big teal eyes, a teal collar with a golden bell, and a curled cream-tipped tail.</desc>
+
+  <defs>
+    <!-- ============ GRADIENTS ============ -->
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="82%">
+      <stop offset="0" stop-color="#fffaf2"/>
+      <stop offset="0.5" stop-color="#ffe8dc"/>
+      <stop offset="0.82" stop-color="#f9d1da"/>
+      <stop offset="1" stop-color="#f2bfd1"/>
+    </radialGradient>
+
+    <radialGradient id="haloGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="0.55" stop-color="#fff8f0" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#fff8f0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="headGrad" gradientUnits="userSpaceOnUse" cx="405" cy="300" r="335">
+      <stop offset="0" stop-color="#ffd28d"/>
+      <stop offset="0.55" stop-color="#f7aa5a"/>
+      <stop offset="0.85" stop-color="#ed9043"/>
+      <stop offset="1" stop-color="#df792c"/>
+    </radialGradient>
+
+    <radialGradient id="bodyGrad" gradientUnits="userSpaceOnUse" cx="430" cy="585" r="265">
+      <stop offset="0" stop-color="#ffcf8c"/>
+      <stop offset="0.5" stop-color="#f5a654"/>
+      <stop offset="0.85" stop-color="#e98a3b"/>
+      <stop offset="1" stop-color="#dd7528"/>
+    </radialGradient>
+
+    <linearGradient id="earGrad" gradientUnits="userSpaceOnUse" x1="450" y1="100" x2="450" y2="290">
+      <stop offset="0" stop-color="#ffc883"/>
+      <stop offset="0.5" stop-color="#f4a250"/>
+      <stop offset="1" stop-color="#df7d30"/>
+    </linearGradient>
+
+    <linearGradient id="innerEarGrad" gradientUnits="userSpaceOnUse" x1="450" y1="120" x2="450" y2="250">
+      <stop offset="0" stop-color="#ffe6e8"/>
+      <stop offset="1" stop-color="#f29aad"/>
+    </linearGradient>
+
+    <linearGradient id="chestGrad" gradientUnits="userSpaceOnUse" x1="450" y1="528" x2="450" y2="732">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="0.6" stop-color="#fff2dc"/>
+      <stop offset="1" stop-color="#ffe5c4"/>
+    </linearGradient>
+
+    <linearGradient id="sockGrad" gradientUnits="userSpaceOnUse" x1="0" y1="690" x2="0" y2="764">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#ffe7c7"/>
+    </linearGradient>
+
+    <radialGradient id="muzzleGrad" gradientUnits="userSpaceOnUse" cx="450" cy="468" r="122">
+      <stop offset="0" stop-color="#fffef9"/>
+      <stop offset="0.62" stop-color="#fff3dd"/>
+      <stop offset="1" stop-color="#ffe7c6"/>
+    </radialGradient>
+
+    <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#195c67"/>
+      <stop offset="0.38" stop-color="#2c9198"/>
+      <stop offset="0.72" stop-color="#66d0c2"/>
+      <stop offset="1" stop-color="#b6f6e7"/>
+    </linearGradient>
+
+    <radialGradient id="pupilGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#3c2a25"/>
+      <stop offset="0.55" stop-color="#1c1212"/>
+      <stop offset="1" stop-color="#0c0808"/>
+    </radialGradient>
+
+    <linearGradient id="noseGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb4c2"/>
+      <stop offset="1" stop-color="#e77189"/>
+    </linearGradient>
+
+    <linearGradient id="tailGrad" gradientUnits="userSpaceOnUse" x1="565" y1="700" x2="760" y2="560">
+      <stop offset="0" stop-color="#d97327"/>
+      <stop offset="0.45" stop-color="#eb9142"/>
+      <stop offset="1" stop-color="#f7b064"/>
+    </linearGradient>
+
+    <linearGradient id="tailTipGrad" gradientUnits="userSpaceOnUse" x1="704" y1="538" x2="678" y2="612">
+      <stop offset="0" stop-color="#ffe6c3"/>
+      <stop offset="1" stop-color="#fffaf0"/>
+    </linearGradient>
+
+    <linearGradient id="collarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ec6bb"/>
+      <stop offset="1" stop-color="#0d6464"/>
+    </linearGradient>
+
+    <radialGradient id="bellGrad" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#fffbd2"/>
+      <stop offset="0.38" stop-color="#ffe072"/>
+      <stop offset="0.72" stop-color="#efb132"/>
+      <stop offset="1" stop-color="#c38419"/>
+    </radialGradient>
+
+    <radialGradient id="blushGrad">
+      <stop offset="0" stop-color="#ff8fa3" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ============ FILTERS ============ -->
+    <filter id="shadowBlur" x="-40%" y="-150%" width="180%" height="400%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+
+    <filter id="softBlur" x="-50%" y="-150%" width="200%" height="400%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <!-- ============ CLIP PATHS ============ -->
+    <clipPath id="bodyClip">
+      <path d="M 330 470 C 295 535 285 650 305 715 C 325 762 575 762 595 715 C 615 650 605 535 570 470 Z"/>
+    </clipPath>
+
+    <clipPath id="legsClip">
+      <path d="M 355 585 C 335 620 325 675 328 715 C 330 748 352 762 378 760 C 406 758 420 738 418 710 C 416 670 402 615 385 585 Z"/>
+      <path d="M 545 585 C 565 620 575 675 572 715 C 570 748 548 762 522 760 C 494 758 480 738 482 710 C 484 670 498 615 515 585 Z"/>
+    </clipPath>
+
+    <clipPath id="headClip">
+      <path d="M 450 195 C 542 195 614 242 632 322 C 642 368 640 420 610 464 C 580 510 528 548 450 548 C 372 548 320 510 290 464 C 260 420 258 368 268 322 C 286 242 358 195 450 195 Z"/>
+    </clipPath>
+
+    <!-- ============ MASK FOR TAIL STRIPES ============ -->
+    <mask id="tailMask" maskUnits="userSpaceOnUse" x="500" y="480" width="340" height="300">
+      <path d="M 565 705 C 645 760 760 735 782 645 C 797 580 752 530 704 538 C 668 546 653 584 678 612"
+            fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round"/>
+    </mask>
+
+    <!-- ============ DECOR SYMBOLS ============ -->
+    <path id="sparkle"
+          d="M 0 -16 C 2 -5 5 -2 16 0 C 5 2 2 5 0 16 C -2 5 -5 2 -16 0 C -5 -2 -2 -5 0 -16 Z"/>
+
+    <g id="pawPrint">
+      <path d="M 0 14 C -14 14 -24 4 -22 -7 C -20 -16 -10 -15 -4 -12 C -1 -11 1 -11 4 -12 C 10 -15 20 -16 22 -7 C 24 4 14 14 0 14 Z"/>
+      <ellipse cx="-22" cy="-20" rx="7" ry="9" transform="rotate(-25 -22 -20)"/>
+      <ellipse cx="-8" cy="-31" rx="7.5" ry="10" transform="rotate(-8 -8 -31)"/>
+      <ellipse cx="8" cy="-31" rx="7.5" ry="10" transform="rotate(8 8 -31)"/>
+      <ellipse cx="22" cy="-20" rx="7" ry="9" transform="rotate(25 22 -20)"/>
+    </g>
+
+    <path id="heart"
+          d="M 0 -8 C -3 -16 -16 -16 -16 -4 C -16 4 -6 9 0 16 C 6 9 16 4 16 -4 C 16 -16 3 -16 0 -8 Z"/>
+  </defs>
+
+  <!-- ============ BACKGROUND ============ -->
+  <rect width="900" height="900" rx="56" fill="url(#bgGrad)"/>
+  <circle cx="435" cy="410" r="335" fill="url(#haloGrad)"/>
+
+  <circle cx="165" cy="250" r="90" fill="#ffffff" opacity="0.14"/>
+  <circle cx="780" cy="600" r="110" fill="#ffffff" opacity="0.10"/>
+  <circle cx="745" cy="300" r="58" fill="#ffffff" opacity="0.12"/>
+
+  <!-- Decorative paw prints -->
+  <use href="#pawPrint" xlink:href="#pawPrint"
+       transform="translate(112 690) rotate(-18) scale(1.02)"
+       fill="#ef97a8" opacity="0.27"/>
+  <use href="#pawPrint" xlink:href="#pawPrint"
+       transform="translate(800 142) rotate(18) scale(0.9)"
+       fill="#ef97a8" opacity="0.25"/>
+
+  <!-- Sparkles -->
+  <use href="#sparkle" xlink:href="#sparkle"
+       transform="translate(145 175) scale(1.15)" fill="#fff9ef" opacity="0.9"/>
+  <use href="#sparkle" xlink:href="#sparkle"
+       transform="translate(755 250) scale(0.8)" fill="#fff9ef" opacity="0.8"/>
+  <use href="#sparkle" xlink:href="#sparkle"
+       transform="translate(825 610) scale(0.9)" fill="#fff9ef" opacity="0.75"/>
+  <use href="#sparkle" xlink:href="#sparkle"
+       transform="translate(88 505) scale(0.65)" fill="#fff9ef" opacity="0.7"/>
+
+  <!-- Hearts -->
+  <use href="#heart" xlink:href="#heart"
+       transform="translate(148 332) rotate(-14) scale(0.75)"
+       fill="#f592a7" opacity="0.4"/>
+  <use href="#heart" xlink:href="#heart"
+       transform="translate(800 395) rotate(12) scale(0.66)"
+       fill="#f592a7" opacity="0.36"/>
+
+  <!-- Dots -->
+  <g fill="#ffffff" opacity="0.62">
+    <circle cx="90" cy="235" r="6"/>
+    <circle cx="188" cy="106" r="4"/>
+    <circle cx="72" cy="430" r="5"/>
+    <circle cx="848" cy="255" r="6"/>
+    <circle cx="728" cy="70" r="4"/>
+    <circle cx="842" cy="728" r="5"/>
+    <circle cx="228" cy="835" r="6"/>
+    <circle cx="652" cy="858" r="4"/>
+  </g>
+  <g fill="#f08fa5" opacity="0.35">
+    <circle cx="215" cy="202" r="4"/>
+    <circle cx="62" cy="602" r="5"/>
+    <circle cx="860" cy="520" r="4"/>
+    <circle cx="720" cy="842" r="5"/>
+  </g>
+
+  <!-- ============ MAIN KITTEN ============ -->
+  <g transform="translate(-48 0)">
+
+    <!-- Ground shadows -->
+    <ellipse cx="700" cy="748" rx="115" ry="22"
+             fill="#8c401d" opacity="0.14" filter="url(#shadowBlur)"/>
+    <ellipse cx="450" cy="765" rx="255" ry="42"
+             fill="#9b4c27" opacity="0.20" filter="url(#shadowBlur)"/>
+    <ellipse cx="452" cy="766" rx="172" ry="19"
+             fill="#7c391b" opacity="0.16" filter="url(#softBlur)"/>
+
+    <!-- ============ TAIL ============ -->
+    <g id="tail">
+      <path d="M 565 705 C 645 760 760 735 782 645 C 797 580 752 530 704 538 C 668 546 653 584 678 612"
+            fill="none" stroke="url(#tailGrad)" stroke-width="44" stroke-linecap="round"/>
+
+      <g mask="url(#tailMask)">
+        <!-- Tail stripes -->
+        <g fill="none" stroke="#c35d1f" stroke-width="12" stroke-linecap="round" opacity="0.55">
+          <path d="M 693 707 L 701 752"/>
+          <path d="M 734 690 Q 750 708 766 726"/>
+          <path d="M 751 659 L 794 681"/>
+          <path d="M 750 580 L 784 548"/>
+        </g>
+        <!-- Tail sheen -->
+        <path d="M 586 698 C 650 734 738 714 762 648"
+              fill="none" stroke="#ffe2b5" stroke-width="9"
+              stroke-linecap="round" opacity="0.22"/>
+      </g>
+
+      <!-- Cream tail tip -->
+      <path d="M 704 538 C 668 546 653 584 678 612"
+            fill="none" stroke="url(#tailTipGrad)" stroke-width="44" stroke-linecap="round"/>
+      <path d="M 712 548 C 688 557 675 578 680 600"
+            fill="none" stroke="#ffffff" stroke-width="8"
+            stroke-linecap="round" opacity="0.22"/>
+    </g>
+
+    <!-- ============ BODY ============ -->
+    <path id="body"
+          d="M 330 470 C 295 535 285 650 305 715 C 325 762 575 762 595 715 C 615 650 605 535 570 470 Z"
+          fill="url(#bodyGrad)"/>
+
+    <!-- Body tabby stripes -->
+    <g clip-path="url(#bodyClip)" fill="none"
+       stroke="#c15b1d" stroke-width="13" stroke-linecap="round" opacity="0.35">
+      <path d="M 292 590 C 314 595 332 604 346 616"/>
+      <path d="M 286 642 C 308 647 328 655 342 668"/>
+      <path d="M 288 692 C 308 697 324 704 336 714"/>
+      <path d="M 608 590 C 586 595 568 604 554 616"/>
+      <path d="M 614 642 C 592 647 572 655 558 668"/>
+      <path d="M 612 692 C 592 697 576 704 564 714"/>
+    </g>
+
+    <!-- ============ CHEST FLUFF ============ -->
+    <path d="M 450 528
+             C 400 528 372 560 362 610
+             C 352 660 362 698 386 714
+             C 394 720 398 728 405 728
+             C 414 728 418 721 428 726
+             C 437 732 443 730 450 730
+             C 457 730 463 732 472 726
+             C 482 721 486 728 495 728
+             C 502 728 506 720 514 714
+             C 538 698 548 660 538 610
+             C 528 560 500 528 450 528 Z"
+          fill="url(#chestGrad)"/>
+
+    <g fill="none" stroke="#dfa977" stroke-width="4"
+       stroke-linecap="round" opacity="0.5">
+      <path d="M 420 603 C 428 613 439 617 450 616"/>
+      <path d="M 480 603 C 472 613 461 617 450 616"/>
+      <path d="M 450 640 C 455 650 455 663 450 673"/>
+    </g>
+
+    <!-- Soft shadow under the chin -->
+    <ellipse cx="450" cy="555" rx="155" ry="28"
+             fill="#8b421a" opacity="0.25" filter="url(#softBlur)"/>
+
+    <!-- ============ FRONT LEGS & PAWS ============ -->
+    <g id="frontLegs">
+      <path d="M 355 585 C 335 620 325 675 328 715 C 330 748 352 762 378 760 C 406 758 420 738 418 710 C 416 670 402 615 385 585 Z"
+            fill="url(#bodyGrad)"/>
+      <path d="M 545 585 C 565 620 575 675 572 715 C 570 748 548 762 522 760 C 494 758 480 738 482 710 C 484 670 498 615 515 585 Z"
+            fill="url(#bodyGrad)"/>
+
+      <g clip-path="url(#legsClip)">
+        <!-- Leg stripes -->
+        <g fill="none" stroke="#c25c1f" stroke-width="9"
+           stroke-linecap="round" opacity="0.35">
+          <path d="M 343 612 C 354 620 368 622 383 618"/>
+          <path d="M 336 647 C 349 654 365 656 382 652"/>
+          <path d="M 557 612 C 546 620 532 622 517 618"/>
+          <path d="M 564 647 C 551 654 535 656 518 652"/>
+        </g>
+
+        <!-- Cream socks -->
+        <path d="M 310 690 C 340 700 380 700 420 688 L 425 772 L 310 772 Z"
+              fill="url(#sockGrad)"/>
+        <path d="M 590 690 C 560 700 520 700 480 688 L 475 772 L 590 772 Z"
+              fill="url(#sockGrad)"/>
+
+        <!-- Toe lines -->
+        <g fill="none" stroke="#d39a68" stroke-width="4"
+           stroke-linecap="round" opacity="0.75">
+          <path d="M 357 738 C 354 746 355 753 359 758"/>
+          <path d="M 392 738 C 395 746 394 753 390 758"/>
+          <path d="M 543 738 C 546 746 545 753 541 758"/>
+          <path d="M 508 738 C 505 746 506 753 510 758"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ COLLAR & BELL ============ -->
+    <g id="collar">
+      <path d="M 365 532 C 385 590 515 590 535 532"
+            fill="none" stroke="url(#collarGrad)" stroke-width="26" stroke-linecap="round"/>
+      <path d="M 372 542 C 392 580 508 580 528 542"
+            fill="none" stroke="#9ff2e9" stroke-width="4"
+            stroke-linecap="round" opacity="0.32"/>
+
+      <circle cx="450" cy="584" r="21"
+              fill="url(#bellGrad)" stroke="#9a6515" stroke-width="3"/>
+      <path d="M 438 584 C 444 590 456 590 462 584"
+            fill="none" stroke="#8a5911" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="450" cy="592" r="4.2" fill="#7a4d0f"/>
+      <ellipse cx="441" cy="575" rx="7" ry="4.5"
+               fill="#ffffff" opacity="0.65" transform="rotate(-28 441 575)"/>
+    </g>
+
+    <!-- ============ HEAD ============ -->
+    <g id="kittenHead">
+
+      <!-- Crown tufts -->
+      <path d="M 431 208 C 421 189 410 178 397 170 C 414 176 430 188 442 203 Z" fill="url(#headGrad)"/>
+      <path d="M 451 202 C 449 184 453 170 462 158 C 462 174 460 188 461 202 Z" fill="url(#headGrad)"/>
+      <path d="M 469 207 C 476 188 487 177 500 170 C 490 183 483 196 481 209 Z" fill="url(#headGrad)"/>
+
+      <!-- Cheek fluff -->
+      <path d="M 300 438 C 268 442 250 454 242 470 C 260 474 280 482 296 492 Z" fill="url(#headGrad)"/>
+      <path d="M 312 484 C 298 490 286 500 280 512 C 296 514 316 518 336 518 Z" fill="url(#headGrad)"/>
+      <path d="M 600 438 C 632 442 650 454 658 470 C 640 474 620 482 604 492 Z" fill="url(#headGrad)"/>
+      <path d="M 588 484 C 602 490 614 500 620 512 C 604 514 584 518 564 518 Z" fill="url(#headGrad)"/>
+
+      <!-- Ears -->
+      <path d="M 306 285 C 268 240 246 170 278 112 C 328 132 386 185 422 250 Z" fill="url(#earGrad)"/>
+      <path d="M 594 285 C 632 240 654 170 622 112 C 572 132 514 185 478 250 Z" fill="url(#earGrad)"/>
+      <path d="M 315 246 C 291 211 279 168 293 137 C 321 156 358 190 381 232 Z" fill="url(#innerEarGrad)"/>
+      <path d="M 585 246 C 609 211 621 168 607 137 C 579 156 542 190 519 232 Z" fill="url(#innerEarGrad)"/>
+
+      <!-- Inner-ear fur -->
+      <g fill="none" stroke="#fff4e3" stroke-width="5"
+         stroke-linecap="round" opacity="0.72">
+        <path d="M 322 238 C 309 218 299 199 296 180"/>
+        <path d="M 336 235 C 323 213 311 192 303 172"/>
+        <path d="M 350 232 C 338 214 325 196 314 179"/>
+        <path d="M 578 238 C 591 218 601 199 604 180"/>
+        <path d="M 564 235 C 577 213 589 192 597 172"/>
+        <path d="M 550 232 C 562 214 575 196 586 179"/>
+      </g>
+
+      <!-- Ear rim highlights -->
+      <g fill="none" stroke="#ffe0b3" stroke-width="5"
+         stroke-linecap="round" opacity="0.45">
+        <path d="M 291 124 C 274 152 283 198 305 236"/>
+        <path d="M 609 124 C 626 152 617 198 595 236"/>
+      </g>
+
+      <!-- Head base -->
+      <path d="M 450 195
+               C 542 195 614 242 632 322
+               C 642 368 640 420 610 464
+               C 580 510 528 548 450 548
+               C 372 548 320 510 290 464
+               C 260 420 258 368 268 322
+               C 286 242 358 195 450 195 Z"
+            fill="url(#headGrad)"/>
+
+      <!-- Tabby stripes & head sheen, clipped to head -->
+      <g clip-path="url(#headClip)">
+        <g fill="none" stroke="#c45d1f" stroke-linecap="round" opacity="0.5">
+          <path d="M 451 199 C 446 220 446 243 452 266" stroke-width="11"/>
+          <path d="M 416 203 C 406 222 402 242 406 262" stroke-width="10"/>
+          <path d="M 485 203 C 496 222 500 242 496 262" stroke-width="10"/>
+          <path d="M 382 216 C 371 233 366 250 370 267" stroke-width="9"/>
+          <path d="M 519 216 C 530 233 536 250 532 267" stroke-width="9"/>
+        </g>
+
+        <g fill="none" stroke="#c45d1f" stroke-linecap="round"
+           opacity="0.4" stroke-width="11">
+          <path d="M 252 340 C 282 338 316 345 350 360"/>
+          <path d="M 250 378 C 281 377 313 384 346 397"/>
+          <path d="M 648 340 C 618 338 584 345 550 360"/>
+          <path d="M 650 378 C 619 377 587 384 554 397"/>
+        </g>
+
+        <ellipse cx="385" cy="262" rx="70" ry="38"
+                 fill="#fff4de" opacity="0.12" transform="rotate(-15 385 262)"/>
+      </g>
+
+      <!-- Soft cheek blush -->
+      <ellipse cx="310" cy="426" rx="28" ry="16" fill="url(#blushGrad)"/>
+      <ellipse cx="590" cy="426" rx="28" ry="16" fill="url(#blushGrad)"/>
+
+      <!-- Muzzle -->
+      <path d="M 450 408
+               C 480 410 510 421 532 440
+               C 556 460 560 487 543 505
+               C 525 523 490 527 450 527
+               C 410 527 375 523 357 505
+               C 340 487 344 460 368 440
+               C 390 421 420 410 450 408 Z"
+            fill="url(#muzzleGrad)"/>
+
+      <!-- Left eye -->
+      <g id="eyeLeft">
+        <ellipse cx="365" cy="368" rx="66" ry="74" fill="#43241a"/>
+        <ellipse cx="365" cy="369" rx="57" ry="66" fill="url(#irisGrad)"/>
+        <ellipse cx="365" cy="369" rx="57" ry="66"
+                 fill="none" stroke="#0f3d45" stroke-width="3" opacity="0.55"/>
+        <ellipse cx="365" cy="369" rx="34" ry="50" fill="url(#pupilGrad)"/>
+        <path d="M 322 392 C 332 426 395 431 410 389 C 399 416 346 421 322 392 Z"
+              fill="#b8f8e9" opacity="0.35"/>
+        <ellipse cx="344" cy="339" rx="17" ry="22"
+                 fill="#ffffff" opacity="0.96" transform="rotate(-16 344 339)"/>
+        <circle cx="387" cy="400" r="9" fill="#ffffff" opacity="0.82"/>
+        <circle cx="334" cy="386" r="4.5" fill="#ffffff" opacity="0.55"/>
+      </g>
+
+      <!-- Right eye -->
+      <g id="eyeRight">
+        <ellipse cx="535" cy="368" rx="66" ry="74" fill="#43241a"/>
+        <ellipse cx="535" cy="369" rx="57" ry="66" fill="url(#irisGrad)"/>
+        <ellipse cx="535" cy="369" rx="57" ry="66"
+                 fill="none" stroke="#0f3d45" stroke-width="3" opacity="0.55"/>
+        <ellipse cx="535" cy="369" rx="34" ry="50" fill="url(#pupilGrad)"/>
+        <path d="M 578 392 C 568 426 505 431 490 389 C 501 416 554 421 578 392 Z"
+              fill="#b8f8e9" opacity="0.35"/>
+        <ellipse cx="514" cy="339" rx="17" ry="22"
+                 fill="#ffffff" opacity="0.96" transform="rotate(-16 514 339)"/>
+        <circle cx="557" cy="400" r="9" fill="#ffffff" opacity="0.82"/>
+        <circle cx="504" cy="386" r="4.5" fill="#ffffff" opacity="0.55"/>
+      </g>
+
+      <!-- Nose -->
+      <path d="M 428 436 C 438 428 462 428 472 436 C 470 447 461 456 450 458 C 439 456 430 447 428 436 Z"
+            fill="url(#noseGrad)"/>
+      <ellipse cx="441" cy="435" rx="7" ry="3.6"
+               fill="#ffffff" opacity="0.55" transform="rotate(-18 441 435)"/>
+
+      <!-- Chin shadow -->
+      <ellipse cx="450" cy="505" rx="34" ry="7"
+               fill="#e7b487" opacity="0.3"/>
+
+      <!-- Tiny tongue peeking out -->
+      <path d="M 442 486 C 442 500 458 500 458 486 C 452 490 448 490 442 486 Z"
+            fill="#ff9eb2" stroke="#cb6780" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Mouth -->
+      <g fill="none" stroke="#864535" stroke-width="5.2" stroke-linecap="round">
+        <path d="M 450 458 C 450 466 450 472 450 480"/>
+        <path d="M 450 480 C 442 491 421 492 409 481"/>
+        <path d="M 450 480 C 458 491 479 492 491 481"/>
+      </g>
+
+      <!-- Whisker-pad freckles -->
+      <g fill="#d68b5d" opacity="0.5">
+        <circle cx="397" cy="451" r="3"/>
+        <circle cx="388" cy="466" r="2.8"/>
+        <circle cx="399" cy="479" r="2.5"/>
+        <circle cx="503" cy="451" r="3"/>
+        <circle cx="512" cy="466" r="2.8"/>
+        <circle cx="501" cy="479" r="2.5"/>
+      </g>
+
+      <!-- Whisker shadows -->
+      <g fill="none" stroke="#9a5a35" stroke-width="5"
+         stroke-linecap="round" opacity="0.16" transform="translate(0 2.5)">
+        <path d="M 355 457 C 326 448 292 442 250 440"/>
+        <path d="M 349 472 C 314 470 278 474 232 483"/>
+        <path d="M 355 487 C 326 494 292 505 258 522"/>
+        <path d="M 545 457 C 574 448 608 442 650 440"/>
+        <path d="M 551 472 C 586 470 622 474 668 483"/>
+        <path d="M 545 487 C 574 494 608 505 642 522"/>
+      </g>
+
+      <!-- Whiskers -->
+      <g fill="none" stroke="#fffaf0" stroke-width="3.4"
+         stroke-linecap="round" opacity="0.96">
+        <path d="M 355 457 C 326 448 292 442 250 440"/>
+        <path d="M 349 472 C 314 470 278 474 232 483"/>
+        <path d="M 355 487 C 326 494 292 505 258 522"/>
+        <path d="M 545 457 C 574 448 608 442 650 440"/>
+        <path d="M 551 472 C 586 470 622 474 668 483"/>
+        <path d="M 545 487 C 574 494 608 505 642 522"/>
+      </g>
+
+    </g>
+  </g>
+
+  <!-- Subtle inner card border -->
+  <rect x="18" y="18" width="864" height="864" rx="40"
+        fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
+</svg>
