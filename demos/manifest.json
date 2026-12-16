@@ -243,6 +243,11 @@
       "name": "[TOOL]-min-nvd-chat",
       "type": "file",
       "filename": "[TOOL]-min-nvd-chat.html"
+    },
+    {
+      "name": "[SHOW]-metahuman",
+      "type": "dir",
+      "description": "The MetaHuman Creator in a browser tab: sculpt, dress and animate a MetaHuman on your own machine, with Unreal Engine 5.9 and WebGPU. Unofficial port, not affiliated with Epic Games."
     }
   ]
 }
