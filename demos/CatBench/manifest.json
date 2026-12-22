@@ -1,7 +1,23 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-12-15T07:35:52Z",
+  "updated": "2026-12-22T12:20:35Z",
   "models": {
+    "claude-opus-5.6": {
+      "display_name": "claude-opus-5.6",
+      "python_render": "assets/claude-opus-5.6-python.jpg",
+      "svg": "assets/claude-opus-5.6-svg.jpg",
+      "python_source": "assets/claude-opus-5.6.py",
+      "svg_source": "assets/claude-opus-5.6.svg",
+      "added": "2026-12-22T12:20:35Z"
+    },
+    "claude-sonnet-5.6": {
+      "display_name": "claude-sonnet-5.6",
+      "python_render": "assets/claude-sonnet-5.6-python.jpg",
+      "svg": "assets/claude-sonnet-5.6-svg.jpg",
+      "python_source": "assets/claude-sonnet-5.6.py",
+      "svg_source": "assets/claude-sonnet-5.6.svg",
+      "added": "2026-12-22T12:20:35Z"
+    },
     "gpt-6.3-astra": {
       "display_name": "gpt-6.3-astra",
       "python_render": "assets/gpt-6.3-astra-python.jpg",
