@@ -1,0 +1,400 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="kitten-title kitten-desc">
+  <title id="kitten-title">Cute orange tabby kitten</title>
+  <desc id="kitten-desc">A fluffy orange tabby kitten with big blue eyes sits in a sunny meadow, waving one paw at a passing butterfly.</desc>
+
+  <defs>
+    <!-- Scenery colours -->
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="540">
+      <stop offset="0" stop-color="#5db1e3"/>
+      <stop offset=".6" stop-color="#a9dcf1"/>
+      <stop offset="1" stop-color="#fff1d3"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset=".3" stop-color="#fff2b5" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff2b5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3e8b6"/>
+      <stop offset=".5" stop-color="#86c88d"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd98a"/>
+      <stop offset=".5" stop-color="#62b56a"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#82cd6c"/>
+      <stop offset="1" stop-color="#3a8b4c"/>
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f6be8"/>
+      <stop offset="1" stop-color="#ff9fd6"/>
+    </linearGradient>
+
+    <!-- Kitten colours -->
+    <linearGradient id="fur" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="725">
+      <stop offset="0" stop-color="#ffbd6e"/>
+      <stop offset=".5" stop-color="#f9a24e"/>
+      <stop offset="1" stop-color="#ee8a3a"/>
+    </linearGradient>
+    <linearGradient id="cream" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="725">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#ffe5c4"/>
+    </linearGradient>
+    <linearGradient id="earFur" gradientUnits="userSpaceOnUse" x1="0" y1="97" x2="0" y2="240">
+      <stop offset="0" stop-color="#e58535"/>
+      <stop offset="1" stop-color="#fcb362"/>
+    </linearGradient>
+    <linearGradient id="earPink" gradientUnits="userSpaceOnUse" x1="0" y1="126" x2="0" y2="236">
+      <stop offset="0" stop-color="#ffc0b8"/>
+      <stop offset="1" stop-color="#ee8a8c"/>
+    </linearGradient>
+    <radialGradient id="iris" cx=".5" cy=".52" r=".58">
+      <stop offset=".3" stop-color="#c9f7fb"/>
+      <stop offset=".6" stop-color="#5cc8e6"/>
+      <stop offset=".85" stop-color="#2a8bc0"/>
+      <stop offset="1" stop-color="#17608f"/>
+    </radialGradient>
+    <linearGradient id="nose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa5b1"/>
+      <stop offset="1" stop-color="#e76d83"/>
+    </linearGradient>
+    <radialGradient id="bell" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#fff4bd"/>
+      <stop offset=".45" stop-color="#ffd045"/>
+      <stop offset="1" stop-color="#d48d17"/>
+    </radialGradient>
+
+    <!-- Soft shading -->
+    <filter id="blur3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur8" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+
+    <!-- Reusable scenery -->
+    <g id="cloud">
+      <ellipse rx="64" ry="20"/>
+      <circle cx="-26" cy="-14" r="22"/>
+      <circle cx="8" cy="-24" r="31"/>
+      <circle cx="38" cy="-10" r="19"/>
+    </g>
+    <path id="grass" d="M-22 4Q-24 -18 -34 -32Q-16 -20 -12 2ZM-12 4Q-12 -26 -18 -46Q-2 -26 -2 2ZM-3 4Q0 -30 8 -54Q12 -28 8 3ZM6 4Q12 -20 26 -38Q22 -14 17 3ZM15 4Q24 -10 38 -20Q30 -4 25 4Z"/>
+    <g id="daisy">
+      <g fill="#fff" stroke="#d9dff0" stroke-width=".8">
+        <ellipse rx="6" ry="21"/>
+        <ellipse rx="6" ry="21" transform="rotate(45)"/>
+        <ellipse rx="6" ry="21" transform="rotate(90)"/>
+        <ellipse rx="6" ry="21" transform="rotate(135)"/>
+      </g>
+      <circle r="8" fill="#ffc83a"/>
+      <circle cx="-2" cy="-2" r="4" fill="#ffe08a"/>
+    </g>
+    <g id="bloom">
+      <g fill="#ff9cc4" stroke="#e874a6" stroke-width="1">
+        <circle cy="-9" r="8"/>
+        <circle cy="-9" r="8" transform="rotate(72)"/>
+        <circle cy="-9" r="8" transform="rotate(144)"/>
+        <circle cy="-9" r="8" transform="rotate(216)"/>
+        <circle cy="-9" r="8" transform="rotate(288)"/>
+      </g>
+      <circle r="5.5" fill="#ffe27a"/>
+    </g>
+    <path id="sparkle" d="M0 -12Q1.5 -1.5 12 0Q1.5 1.5 0 12Q-1.5 1.5 -12 0Q-1.5 -1.5 0 -12Z"/>
+
+    <!-- Reusable kitten parts -->
+    <path id="head" d="M400 182C350 182 296 196 266 244C248 274 239 302 241 328Q232 340 216 345Q232 352 245 352Q240 366 226 375Q244 378 257 375Q256 388 247 400Q266 399 281 392C312 421 356 434 400 434C444 434 488 421 519 392Q534 399 553 400Q544 388 543 375Q556 378 574 375Q560 366 555 352Q568 352 584 345Q568 340 559 328C561 302 552 274 534 244C504 196 450 182 400 182Z"/>
+    <path id="body" d="M322 405C300 445 272 500 258 565C246 625 250 680 292 704C330 716 470 716 508 704C550 680 554 625 542 565C528 500 500 445 478 405Z"/>
+    <path id="tail" d="M510 668C600 706 690 668 686 584C683 524 640 512 636 462C634 432 652 414 676 420"/>
+    <path id="arm" d="M352 500C318 540 240 552 212 446"/>
+    <path id="leg" d="M400 490C390 550 390 620 390 668C380 682 378 706 392 716C406 724 444 724 458 716C472 706 468 682 458 668C458 620 460 550 448 490Z"/>
+    <path id="collar" d="M312 398C328 465 472 465 488 398"/>
+    <path id="eye" d="M296 308C298 284 316 270 338 270C360 270 374 288 380 330C368 344 354 352 335 352C312 352 296 334 296 308Z"/>
+
+    <g id="paw">
+      <ellipse cx="209" cy="443" rx="33" ry="30"/>
+      <circle cx="183" cy="427" r="13"/>
+      <circle cx="198" cy="411" r="13.5"/>
+      <circle cx="220" cy="411" r="13.5"/>
+      <circle cx="235" cy="427" r="13"/>
+    </g>
+
+    <g id="ear">
+      <path d="M256 268C240 220 234 160 242 116C244 102 256 97 268 104C310 128 350 160 378 198Z" fill="url(#earFur)" stroke="#b55f28" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M266 236C256 200 252 160 257 126C296 148 328 174 350 204C318 210 288 222 266 236Z" fill="url(#earPink)"/>
+      <g fill="#fff3e0" stroke="#f3cfa8" stroke-width="1">
+        <path d="M262 246C258 222 260 200 266 180C272 196 280 208 290 216Z"/>
+        <path d="M276 232C278 205 284 182 294 162C300 180 308 194 318 204Z"/>
+        <path d="M304 212C306 198 312 186 320 177C326 187 334 195 342 199Z"/>
+      </g>
+    </g>
+
+    <g id="haunch">
+      <path d="M300 572C262 574 236 606 234 646C232 684 250 708 288 710C324 712 344 692 344 658C344 614 330 574 300 572Z" fill="url(#fur)"/>
+      <ellipse cx="288" cy="630" rx="30" ry="34" fill="#ffd08f" opacity=".45" filter="url(#blur8)"/>
+      <path d="M244 608C264 603 286 609 300 622C282 618 262 620 238 629ZM234 648C256 642 282 646 298 659C278 656 256 660 235 671Z" fill="#d4682a"/>
+      <path d="M253 595C242 608 235 626 234 646C232 684 250 708 288 710" fill="none" stroke="#b55f28" stroke-width="3"/>
+      <path d="M332 697C340 688 344 674 344 658C344 614 330 574 300 572" fill="none" stroke="#b55f28" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <ellipse cx="281" cy="703" rx="50" ry="22" fill="url(#cream)" stroke="#b55f28" stroke-width="3"/>
+      <path d="M266 707Q263 715 265 722M297 707Q300 715 298 722" fill="none" stroke="#dba67a" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <g id="pupil">
+      <ellipse rx="27" ry="31" fill="none" stroke="#e6fdff" stroke-width="12" stroke-dasharray="1 4" opacity=".35"/>
+      <ellipse cy="28" rx="20" ry="8" fill="#d9fdff" opacity=".5"/>
+      <ellipse rx="20" ry="26" fill="#140d1c"/>
+      <ellipse cy="14" rx="12" ry="8" fill="#4a7fb5" opacity=".45"/>
+      <ellipse cx="-9" cy="-13" rx="10" ry="11.5" fill="#fff"/>
+      <circle cx="11" cy="14" r="5.5" fill="#fff" opacity=".95"/>
+      <circle cx="7" cy="-19" r="3" fill="#fff" opacity=".85"/>
+    </g>
+
+    <clipPath id="frame"><rect width="800" height="800" rx="40"/></clipPath>
+    <clipPath id="headClip"><use href="#head"/></clipPath>
+    <clipPath id="bodyClip"><use href="#body"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+
+    <!-- Sky -->
+    <rect width="800" height="800" fill="url(#sky)"/>
+    <circle cx="122" cy="112" r="210" fill="url(#sunGlow)"/>
+    <circle cx="122" cy="112" r="40" fill="#fffdf0"/>
+    <g fill="#fff" opacity=".88">
+      <use href="#cloud" x="676" y="142"/>
+      <use href="#cloud" transform="translate(742 312) scale(.6)"/>
+      <use href="#cloud" transform="translate(424 58) scale(.55)"/>
+    </g>
+
+    <!-- Hills, trees and meadow -->
+    <g fill="#7dbf86">
+      <ellipse cx="36" cy="484" rx="17" ry="25"/>
+      <ellipse cx="62" cy="474" rx="19" ry="28"/>
+      <ellipse cx="90" cy="468" rx="16" ry="23"/>
+      <ellipse cx="736" cy="460" rx="18" ry="26"/>
+      <ellipse cx="766" cy="446" rx="20" ry="30"/>
+    </g>
+    <path d="M0 520C110 452 240 446 380 496S660 520 800 446V800H0Z" fill="url(#hillFar)"/>
+    <path d="M0 588C150 528 320 540 460 576S700 590 800 548V800H0Z" fill="url(#hillNear)"/>
+    <path d="M0 654C180 612 320 604 420 606S660 616 800 650V800H0Z" fill="url(#meadow)"/>
+    <g fill="#5cb35a">
+      <use href="#grass" x="52" y="680"/>
+      <use href="#grass" transform="translate(178 660) scale(.8)"/>
+      <use href="#grass" transform="translate(622 654) scale(.8)"/>
+      <use href="#grass" x="748" y="678"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="118" cy="668" r="4"/>
+      <circle cx="206" cy="690" r="3.5"/>
+      <circle cx="724" cy="664" r="4"/>
+    </g>
+    <g fill="#ffe27a">
+      <circle cx="28" cy="700" r="4"/>
+      <circle cx="152" cy="700" r="3.5"/>
+      <circle cx="776" cy="696" r="4"/>
+    </g>
+
+    <!-- Butterfly -->
+    <path d="M26 420C74 432 104 394 78 362C58 336 72 304 100 288" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 10" opacity=".85"/>
+    <g transform="translate(112 256) rotate(16) scale(.85)">
+      <g id="wing">
+        <path d="M0 -2C-8 -40 -52 -50 -54 -20C-55 2 -24 10 0 4Z" fill="url(#wingGrad)" stroke="#6b45a8" stroke-width="2.5"/>
+        <path d="M0 4C-20 6 -40 18 -32 34C-24 48 -6 30 0 10Z" fill="#ffb3dc" stroke="#6b45a8" stroke-width="2.5"/>
+        <circle cx="-38" cy="-24" r="6" fill="#fff" opacity=".85"/>
+        <circle cx="-22" cy="28" r="4.5" fill="#fff" opacity=".85"/>
+      </g>
+      <use href="#wing" transform="scale(-1 1)"/>
+      <ellipse cy="4" rx="3.8" ry="17" fill="#4b2e6b"/>
+      <path d="M-1 -12Q-5 -26 -14 -30M1 -12Q5 -26 14 -30" fill="none" stroke="#4b2e6b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Ground shadow -->
+    <ellipse cx="420" cy="718" rx="205" ry="22" fill="#1c5633" opacity=".4" filter="url(#blur8)"/>
+
+    <!-- Tail -->
+    <g fill="none" stroke-linecap="round">
+      <use href="#tail" stroke="#b55f28" stroke-width="48"/>
+      <use href="#tail" stroke="url(#fur)" stroke-width="42"/>
+      <use href="#tail" stroke="#d4682a" stroke-width="42" stroke-linecap="butt" stroke-dasharray="0 96 22 36 22 36 22 36 22 34 20 200"/>
+      <path d="M639 439C645 423 659 416 676 420" stroke="url(#cream)" stroke-width="42"/>
+      <use href="#tail" transform="translate(-6 -7)" stroke="#ffe0b0" stroke-width="7" opacity=".45"/>
+    </g>
+
+    <!-- Raised arm outline, tucked behind the body -->
+    <use href="#arm" fill="none" stroke="#b55f28" stroke-width="60" stroke-linecap="round"/>
+
+    <!-- Body -->
+    <use href="#body" fill="url(#fur)" stroke="#b55f28" stroke-width="3"/>
+    <g clip-path="url(#bodyClip)">
+      <use href="#body" fill="none" stroke="#c45f20" stroke-width="30" opacity=".28" filter="url(#blur8)"/>
+      <path d="M270 466C296 470 316 482 328 500C310 494 290 494 268 500ZM530 466C504 470 484 482 472 500C490 494 510 494 532 500ZM540 508C512 512 490 524 478 542C498 536 518 536 542 544Z" fill="#d4682a"/>
+      <ellipse cx="368" cy="640" rx="50" ry="78" fill="url(#cream)" filter="url(#blur3)"/>
+    </g>
+    <use href="#haunch"/>
+    <use href="#haunch" transform="matrix(-1 0 0 1 800 0)"/>
+
+    <!-- Raised arm -->
+    <g fill="none" stroke-linecap="round">
+      <use href="#arm" stroke="url(#fur)" stroke-width="54"/>
+      <use href="#arm" transform="translate(5 -8)" stroke="#ffe0b0" stroke-width="7" opacity=".4"/>
+      <path d="M332 547C314 557 290 560 272 554C266 552 258 549 252 546" stroke="#b55f28" stroke-width="3" opacity=".55"/>
+    </g>
+    <path d="M219 521C224 508 232 498 243 493C230 493 217 496 206 502ZM250 546C250 533 255 522 264 514C252 518 241 526 234 536Z" fill="#d4682a"/>
+
+    <!-- Standing front leg -->
+    <use href="#leg" fill="url(#fur)"/>
+    <path d="M391 588C402 597 414 599 425 596C415 605 401 606 390 601ZM458 570C447 579 437 581 427 578C437 587 448 588 458 583Z" fill="#d4682a"/>
+    <path d="M390 652Q396 643 400 632Q404 644 410 649Q416 638 421 626Q426 640 431 649Q437 642 442 632Q446 645 458 653L458 668C468 682 472 706 458 716C444 724 406 724 392 716C378 706 380 682 390 668Z" fill="url(#cream)"/>
+    <use href="#leg" fill="none" stroke="#b55f28" stroke-width="3"/>
+    <path d="M411 705Q408 713 410 720M439 705Q442 713 440 720" fill="none" stroke="#dba67a" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Fluffy chest -->
+    <path d="M334 424C326 458 332 488 346 506Q346 520 338 533Q356 531 367 522Q369 540 364 557Q380 549 388 534Q394 553 400 572Q406 553 412 534Q420 549 436 557Q431 540 433 522Q444 531 462 533Q454 520 454 506C468 488 474 458 466 424Z" fill="url(#cream)" stroke="#e5b07c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M368 492Q371 504 379 512M432 492Q429 504 421 512M400 502V522M352 470Q353 482 358 491M448 470Q447 482 442 491" fill="none" stroke="#efcba0" stroke-width="2.5" stroke-linecap="round"/>
+    <g clip-path="url(#bodyClip)">
+      <ellipse cx="400" cy="440" rx="92" ry="20" fill="#9c4a18" opacity=".4" filter="url(#blur8)"/>
+    </g>
+
+    <!-- Collar and bell -->
+    <g fill="none">
+      <use href="#collar" stroke="#a82a49" stroke-width="20"/>
+      <use href="#collar" stroke="#e9476c" stroke-width="15"/>
+      <use href="#collar" stroke="#ffc2cf" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>
+    <circle cx="400" cy="456" r="5" fill="none" stroke="#c98a16" stroke-width="3"/>
+    <circle cx="400" cy="472" r="15" fill="url(#bell)" stroke="#a8690f" stroke-width="2"/>
+    <path d="M385.5 470Q400 476 414.5 470" fill="none" stroke="#a8690f" stroke-width="2"/>
+    <circle cx="400" cy="478" r="2.6" fill="#6b3d08"/>
+    <path d="M400 479V486" stroke="#6b3d08" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="394" cy="464" rx="4" ry="2.6" fill="#fff" opacity=".8" transform="rotate(-30 394 464)"/>
+
+    <!-- Waving paw with toe beans -->
+    <g transform="rotate(-12 209 440)">
+      <use href="#paw" fill="#b55f28" stroke="#b55f28" stroke-width="6"/>
+      <path d="M181 450C182 464 186 476 191 485Q196 481 199 476Q203 486 210 491Q215 483 218 476Q223 482 231 485Q235 470 237 450Z" fill="#fff6e6"/>
+      <use href="#paw" fill="#fff6e6"/>
+      <path d="M186 415L193 421M209 404V415M232 415L225 421" stroke="#e6b88f" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#ff9dab">
+        <path d="M209 436C218 436 228 447 227 455C226 464 215 463 209 460C203 463 192 464 191 455C190 447 200 436 209 436Z"/>
+        <ellipse cx="184" cy="428" rx="6" ry="7.5" transform="rotate(-24 184 428)"/>
+        <ellipse cx="199" cy="412" rx="6.3" ry="8" transform="rotate(-8 199 412)"/>
+        <ellipse cx="219" cy="412" rx="6.3" ry="8" transform="rotate(8 219 412)"/>
+        <ellipse cx="234" cy="428" rx="6" ry="7.5" transform="rotate(24 234 428)"/>
+      </g>
+      <ellipse cx="203" cy="444" rx="5" ry="3" fill="#fff" opacity=".5" transform="rotate(-35 203 444)"/>
+    </g>
+
+    <!-- Head, slightly tilted -->
+    <g transform="rotate(4 400 420)">
+      <use href="#ear"/>
+      <use href="#ear" transform="matrix(-1 0 0 1 800 0)"/>
+      <use href="#head" fill="url(#fur)"/>
+
+      <!-- Markings, clipped to the head -->
+      <g clip-path="url(#headClip)">
+        <use href="#head" fill="none" stroke="#c45f20" stroke-width="28" opacity=".3" filter="url(#blur8)"/>
+        <ellipse cx="400" cy="222" rx="100" ry="30" fill="#ffe0ab" opacity=".4" filter="url(#blur8)"/>
+        <g fill="#d4682a">
+          <path d="M391 178C393 206 396 226 400 250C404 226 407 206 409 178Z"/>
+          <g id="faceStripes">
+            <path d="M356 180C362 206 371 226 385 243C383 222 379 202 377 178Z"/>
+            <path d="M320 190C329 214 342 231 359 242C352 224 347 206 344 182Z"/>
+            <path d="M232 296C256 298 274 305 286 316C270 313 254 313 232 315Z"/>
+            <path d="M232 331C258 331 276 336 290 346C274 344 256 346 232 351Z"/>
+            <path d="M236 366C260 364 278 366 293 373C276 374 262 378 242 385Z"/>
+          </g>
+          <use href="#faceStripes" transform="matrix(-1 0 0 1 800 0)"/>
+        </g>
+        <path d="M400 300C394 322 380 337 360 347C336 359 326 382 340 405C354 426 378 434 400 434C422 434 446 426 460 405C474 382 464 359 440 347C420 337 406 322 400 300Z" fill="#fff6e8" filter="url(#blur3)"/>
+        <g fill="#fffdf9" opacity=".9">
+          <circle cx="376" cy="386" r="26"/>
+          <circle cx="424" cy="386" r="26"/>
+        </g>
+        <path d="M386 422Q400 428 414 422" fill="none" stroke="#edc79f" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#ff8a8a" opacity=".4" filter="url(#blur8)">
+          <ellipse cx="288" cy="382" rx="24" ry="13"/>
+          <ellipse cx="512" cy="382" rx="24" ry="13"/>
+        </g>
+      </g>
+      <use href="#head" fill="none" stroke="#b55f28" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Hair tuft and fur strokes -->
+      <path d="M384 189Q382 170 372 161Q390 163 398 177Q399 162 410 151Q413 167 409 178Q419 168 431 166Q420 177 417 189" fill="url(#fur)" stroke="#b55f28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M397 192C398 178 402 167 408 158C410 168 409 180 406 192Z" fill="#d4682a"/>
+      <g fill="none" stroke-width="2.5" stroke-linecap="round">
+        <path d="M302 232Q308 225 316 221M288 256Q292 248 298 242M262 286Q262 278 265 271M498 232Q492 225 484 221M512 256Q508 248 502 242M538 286Q538 278 535 271" stroke="#ffe0ab" opacity=".85"/>
+        <path d="M300 397Q309 404 319 408M500 397Q491 404 481 408" stroke="#cf6a2a" opacity=".6"/>
+      </g>
+
+      <g transform="translate(0 6)">
+        <!-- Eyes -->
+        <g fill="none" stroke="#ffe9cb" stroke-width="16" stroke-linejoin="round" opacity=".75">
+          <use href="#eye"/>
+          <use href="#eye" transform="matrix(-1 0 0 1 800 0)"/>
+        </g>
+        <g fill="url(#iris)" stroke="#3a1f16" stroke-width="5" stroke-linejoin="round">
+          <use href="#eye"/>
+          <use href="#eye" transform="matrix(-1 0 0 1 800 0)"/>
+        </g>
+        <g id="lid">
+          <path d="M296 308C298 284 316 270 338 270C360 270 374 288 380 330C373 302 358 290 338 289C318 288 303 295 296 308Z" fill="#0d2f4d" opacity=".4"/>
+          <path d="M293 312C294 282 314 267 338 267C361 267 376 286 382 332M295 299Q288 294 283 286" fill="none" stroke="#3a1f16" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <use href="#lid" transform="matrix(-1 0 0 1 800 0)"/>
+        <use href="#pupil" x="332" y="311"/>
+        <use href="#pupil" x="460" y="311"/>
+
+        <!-- Tongue, mouth and nose -->
+        <path d="M391 389C390 401 395 407 400 407C405 407 410 401 409 389C405 388 402 385 400 380C398 385 395 388 391 389Z" fill="#ff8fa3" stroke="#d9627a" stroke-width="1.5"/>
+        <path d="M400 392V401" stroke="#e5718a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M400 369V379C396 391 380 394 370 384M400 379C404 391 420 394 430 384" fill="none" stroke="#7d3f30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M385 352C388 346 396 346 400 348C404 346 412 346 415 352C417 359 407 367 400 370C393 367 383 359 385 352Z" fill="url(#nose)" stroke="#c4566b" stroke-width="1.5"/>
+        <ellipse cx="393" cy="352" rx="4.5" ry="2" fill="#fff" opacity=".7" transform="rotate(-12 393 352)"/>
+
+        <!-- Whiskers -->
+        <g id="whiskers">
+          <g fill="#d59a6a">
+            <circle cx="372" cy="366" r="1.9"/>
+            <circle cx="361" cy="370" r="1.9"/>
+            <circle cx="366" cy="377" r="1.9"/>
+            <circle cx="353" cy="379" r="1.9"/>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M356 371C310 357 256 347 198 351M351 379C306 374 256 374 202 384M356 387C326 389 292 399 260 417" transform="translate(0 2.5)" stroke="#9c4f1e" stroke-width="3" opacity=".3"/>
+            <path d="M356 371C310 357 256 347 198 351M351 379C306 374 256 374 202 384M356 387C326 389 292 399 260 417" stroke="#fffdf8" stroke-width="2.6"/>
+          </g>
+        </g>
+        <use href="#whiskers" transform="matrix(-1 0 0 1 800 0)"/>
+      </g>
+    </g>
+
+    <!-- Foreground grass and flowers -->
+    <path d="M88 708C86 742 78 772 80 806M150 744C150 768 144 788 146 806M706 716C708 748 716 776 712 806M644 754C644 774 650 790 648 806M36 752C38 772 34 790 36 806M762 750C760 772 766 790 764 806" fill="none" stroke="#2f7d43" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#3f9650">
+      <use href="#grass" transform="translate(40 812) scale(1.5)"/>
+      <use href="#grass" transform="translate(196 812) scale(1.2)"/>
+      <use href="#grass" transform="translate(398 816) scale(1.1)"/>
+      <use href="#grass" transform="translate(600 812) scale(1.2)"/>
+      <use href="#grass" transform="translate(766 812) scale(1.5)"/>
+    </g>
+    <g fill="#2f7d43">
+      <use href="#grass" transform="translate(118 814) scale(1.3)"/>
+      <use href="#grass" transform="translate(290 816) scale(1.05)"/>
+      <use href="#grass" transform="translate(500 816) scale(1.05)"/>
+      <use href="#grass" transform="translate(686 814) scale(1.3)"/>
+    </g>
+    <use href="#daisy" transform="translate(88 704) scale(1.15)"/>
+    <use href="#daisy" transform="translate(150 742) rotate(20) scale(.85)"/>
+    <use href="#daisy" transform="translate(706 712) rotate(12) scale(1.15)"/>
+    <use href="#daisy" transform="translate(644 752) rotate(30) scale(.8)"/>
+    <use href="#bloom" x="36" y="748"/>
+    <use href="#bloom" x="762" y="746"/>
+
+    <!-- Sparkles -->
+    <g fill="#fff" opacity=".85">
+      <use href="#sparkle" x="630" y="232"/>
+      <use href="#sparkle" transform="translate(742 420) scale(.7)"/>
+      <use href="#sparkle" transform="translate(158 560) scale(.7)"/>
+      <circle cx="600" cy="268" r="3"/>
+      <circle cx="716" cy="384" r="3"/>
+      <circle cx="58" cy="452" r="3.5"/>
+    </g>
+  </g>
+</svg>
