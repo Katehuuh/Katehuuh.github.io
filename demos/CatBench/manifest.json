@@ -5,9 +5,9 @@
     "gemini-helium": {
       "display_name": "gemini-helium",
       "python_render": "assets/gemini-helium-python.jpg",
+      "svg": "assets/gemini-helium-svg.jpg",
       "python_source": "assets/gemini-helium.py",
       "svg_source": "assets/gemini-helium.svg",
-      "svg": "assets/gemini-helium.svg",
       "added": "2026-12-23T12:26:44Z"
     },
     "mistral-5-flash": {
