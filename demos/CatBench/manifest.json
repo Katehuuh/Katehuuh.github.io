@@ -1,7 +1,23 @@
 {
   "base": "https://katehuuh.github.io/demos/CatBench/",
-  "updated": "2026-12-22T12:20:35Z",
+  "updated": "2026-12-23T12:26:44Z",
   "models": {
+    "gemini-helium": {
+      "display_name": "gemini-helium",
+      "python_render": "assets/gemini-helium-python.jpg",
+      "python_source": "assets/gemini-helium.py",
+      "svg_source": "assets/gemini-helium.svg",
+      "svg": "assets/gemini-helium.svg",
+      "added": "2026-12-23T12:26:44Z"
+    },
+    "mistral-5-flash": {
+      "display_name": "mistral-5-flash",
+      "python_render": "assets/mistral-5-flash-python.jpg",
+      "svg": "assets/mistral-5-flash-svg.jpg",
+      "python_source": "assets/mistral-5-flash.py",
+      "svg_source": "assets/mistral-5-flash.svg",
+      "added": "2026-12-23T12:26:44Z"
+    },
     "claude-opus-5.6": {
       "display_name": "claude-opus-5.6",
       "python_render": "assets/claude-opus-5.6-python.jpg",
