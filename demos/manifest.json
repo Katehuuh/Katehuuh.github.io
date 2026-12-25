@@ -1,6 +1,12 @@
 {
   "demos": [
     {
+      "name": "[SHOW]-Prompt-Game-Jam",
+      "type": "file",
+      "filename": "[SHOW]-Prompt-Game-Jam.html",
+      "description": "First person rally on a wet forest road. Drive a turbo five cylinder rally car with live suspension, rain on the windscreen and other players on the stage. Free, no login."
+    },
+    {
       "name": "[SHOW]-metahuman",
       "type": "dir",
       "description": "The MetaHuman Creator in a browser tab: sculpt, dress and animate a MetaHuman on your own machine, with Unreal Engine 5.9 and WebGPU. Unofficial port, not affiliated with Epic Games."
@@ -127,12 +133,6 @@
       "name": "[SHOW]-Prompt-Snow-Riders",
       "type": "file",
       "filename": "[SHOW]-Prompt-Snow-Riders.html"
-    },
-    {
-      "name": "[SHOW]-Prompt-Game-Jam",
-      "type": "file",
-      "filename": "[SHOW]-Prompt-Game-Jam.html",
-      "description": "First person rally on a wet forest road. Drive a turbo five cylinder rally car with live suspension, rain on the windscreen and other players on the stage. Free, no login."
     },
     {
       "name": "[SHOW]-Prompt-3D-Maze",
