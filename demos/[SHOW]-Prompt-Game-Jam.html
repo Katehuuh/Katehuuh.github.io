@@ -10193,6 +10193,7 @@ function boot() {
   }
   function act(a) {
     startAudio();
+    if (debug && (a === "cockpit" || a === "close")) setDebug(debug);
     if (a === "cockpit" || a === "chase" || a === "tv") setView(a);
     else if (a === "xray" || a === "wheel") setView(view === a ? "cockpit" : a);
     else if (a === "camera") setView(view === "cockpit" ? "chase" : view === "chase" ? "tv" : "cockpit");
@@ -10221,7 +10222,7 @@ function boot() {
     if (view === "xray" || view === "wheel") chassis.drag(dx, dy, zoom);
   };
   input.bindTouch(ui.touch);
-  let W = 1, H = 1, scale = 1, frameMs = 16, scaleT = 0;
+  let W = 1, H = 1, scale = 1, frameMs = 16, scaleT = 0, raised = false, failed = 0;
   let meterT = 0, meterN = 0;
   const meter = params.has("fps") ? document.body.appendChild(document.createElement("div")) : null;
   if (meter) meter.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:9;font:12px monospace;color:#fff;background:#000a;padding:3px 6px;border-radius:4px;pointer-events:none";
@@ -10387,6 +10388,8 @@ function boot() {
     scaleT += dt;
     if (scaleT > 1 && built && !software) {
       if (frameMs > 20 && scale > 0.65) {
+        if (raised) failed++;
+        raised = false;
         scale = Math.max(0.65, scale - (frameMs > 30 ? 0.2 : 0.1));
         resize();
         scaleT = 0;
@@ -10395,8 +10398,9 @@ function boot() {
         car.cockpit.lights.key.castShadow = false;
         resize();
         scaleT = -2;
-      } else if (frameMs < 14 && scale < 1) {
+      } else if (frameMs < 17.5 && scale < 1 && scaleT > 4 && failed < 2) {
         scale = Math.min(1, scale + 0.1);
+        raised = true;
         resize();
         scaleT = 0;
       }
@@ -10413,7 +10417,8 @@ function boot() {
   }
   function updateUI(dt) {
     hintT += dt;
-    ui.setHint(!driving ? document.body.classList.contains("touch") ? "Driving itself. Tap Gas to take over." : "Driving itself. Press W or Up to take over." : hintT < 12 ? "H for all keys" : "");
+    const lens = debug && { water: "Water view: puddles and wet road in teal. N to exit.", rain: "Rain view: drops and wiper arc. B to exit.", wire: "Wireframe view. V to exit." }[debug];
+    ui.setHint(lens ? lens : !driving ? document.body.classList.contains("touch") ? "Driving itself. Tap Gas to take over." : "Driving itself. Press W or Up to take over." : hintT < 12 ? "H for all keys" : "");
     uiT += dt;
     if (uiT < 0.09) return;
     const rows = [{ name: net.self.name, color: net.self.color, best: timer.best, me: true }];
