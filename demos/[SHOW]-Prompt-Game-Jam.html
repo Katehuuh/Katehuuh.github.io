@@ -390,7 +390,7 @@ function helmetEnv() {
 import * as THREE25 from "three";
 
 // PROMPT.md
-var PROMPT_default = "You will participate Vibe Coding Game Jam, single html without any login or signup and free-to-play - game has to be multiplayer by default - can use any engine but usually ThreeJS is recommended - NO loading screens and heavy downloads, load almost instantly in the game. You will be severly juded based real game dev people to jury too.\n\nGAME: a realistic first person rally car on a wet forest road, playable, built to match the OpenAI Voyager rally demo and its remakes (https://openai.com/index/voyager/ and https://www.youtube.com/watch?v=8vK6b0NUEpM). Study the reference frame by frame before building, then compare your renders against it.\n\nTHE SHOT (default camera, sits behind the driver's right shoulder):\n- Dark stripped rally cockpit, tube roll cage, black stitched dashboard, grab loop, vent, switch panel with rows of labelled toggles, green LEDs and a big red kill switch.\n- Driver with a gloved hand on each side of the wheel, race suit with red details, helmet with visor. Hands follow the wheel with believable arms, shoulders and wrists.\n- Steering wheel with a yellow 12 o'clock stripe and a small screen on it showing gear (big) and speed.\n- Large windscreen with rain drops that run with speed, and a wiper that really clears them.\n- Narrow wet tarmac road with gravel shoulders, puddles and reflections, winding through a dense forest of spruce and birch with tall dry grass, bushes, rocks, fence posts, mist, distant hills and an overcast sky.\n- Second look on a key: bright vivid yellow autumn.\n\nEXACT DETAILS FROM THE CLIP:\n- Switch panel labels IGN, START, MASTER (the red one), PUMP, FAN, HEAT, HAZ, WASH, WIPE, FOG, LIGHT, and a CAR 07 plate beside it.\n- Wheel screen: big gear number, WATER 88 and OIL 103, a row of green shift lights. A small red push button on the wheel.\n- Red helmet with white flashes, stitched gloves with long cuffs.\n\nBREAKDOWN VIEWS, like the end of the clip, each one key away while you keep driving:\n- Chassis: tube frame, two bucket seats with orange harnesses, coil springs, wheels, driver. Drag to orbit, close up on the wheel and hands.\n- Wireframe: the whole scene as a blue mesh with orange controls.\n- Rain: the windscreen goes dark and shows each drop, its path and the wiper arc.\n- Water: puddles and wet road lit in teal with the live ripples.\n\nLOOK TARGET (match the best of both versions in the clips, frame by frame):\n- Nearly black cabin against a bright misty sky, deep contrast, soft highlights on the dash, gloves and helmet.\n- Hundreds of small round rain beads on the glass with dark rims and bright glints, a clean arc behind the wiper.\n- Spruce walls with dark trunks close to the road, rows of spruce fading in steps into the mist, a few yellow birches.\n- Mirror wet tarmac with a long sky reflection, soft ragged edges, tall green and dry orange grass, thin red marker posts.\n- A strip of the blue bonnet at the bottom of the windscreen, a taped tyre pressure label on the dash, loose cables.\n\nINTERACTIVITY AND PHYSICS:\n- You drive it. Keyboard, gamepad and touch.\n- Real suspension: four springs and dampers, axles, anti-roll bars, weight transfer. Real steering linkage. Every bump moves the body, the driver and the camera.\n- An X-ray view shows the tube chassis, coil springs compressing, axles and drive shafts turning, steering rack moving and the driver's hands on the wheel.\n- Tyres with grip that depends on surface and water, gearbox, clutch, turbo, all wheel drive, slides and jumps.\n- Water splashes must look and act physically right: spray thrown by each tyre based on speed, water depth and slip, sheets of water at fords and puddles, ripples and wakes that stay in the water, drops landing on the windscreen, the car slowing and pulling from water drag.\n\nENGINE SOUND:\n- No audio files. Port the engine simulation of https://github.com/Meenic/firing-order (MIT, C++) to the web: gas in each cylinder, pressure waves through headers, mufflers and tailpipe. Use its rally five cylinder.\n- Then improve it using ideas from https://github.com/phubeone-design/revving-engine-tuner: turbo whistle and blow off, anti-lag pops, limiter, gear whine, intake and exhaust tuning, cabin versus outside.\n- The Sound button pauses the rally and opens the firing-order playground (translated to JavaScript): drive any of its engines there, then use one in the rally car. Credit Meenic/firing-order.\n- Also tyre hiss on wet road, rain on the roof, wiper, wind, splashes, impacts.\n\nMULTIPLAYER: opening the page puts you straight into a shared stage with anyone else there, no login. See their cars, names and times. Ghost drivers keep you company when you are alone.\n\nQUALITY BAR: It should look straight from a AAA game, higher standard and pretty unbelievable quality level like mindblowing, extremely high standards attention to detail, go for ambitious tasks, photoreal, just insanely impressive outright. Handle splashing realistically and physically accurate. Someone who does this for a living should be impressed. Get a rough version working end to end, then spend most of the time looking at what you made and fixing whatever looks worst. When you think you are done, have a fresh subagent critique the frames like a picky expert and take another full pass.\n";
+var PROMPT_default = "You will participate Vibe Coding Game Jam, single html without any login or signup and free-to-play - game has to be multiplayer by default - can use any engine but usually ThreeJS is recommended - NO loading screens and heavy downloads, load almost instantly in the game. You will be severly juded based real game dev people to jury too.\n\nGAME: a realistic first person rally car on a wet forest road, playable, built to match the OpenAI Voyager rally demo and its remakes (https://openai.com/index/voyager/ and https://www.youtube.com/watch?v=8vK6b0NUEpM). Study the reference frame by frame before building, then compare your renders against it.\n\nTHE SHOT (default camera, sits behind the driver's right shoulder):\n- Dark stripped rally cockpit, tube roll cage, black stitched dashboard, grab loop, vent, switch panel with rows of labelled toggles, green LEDs and a big red kill switch.\n- Driver with a gloved hand on each side of the wheel, race suit with red details, helmet with visor. Hands follow the wheel with believable arms, shoulders and wrists.\n- Steering wheel with a yellow 12 o'clock stripe and a small screen on it showing gear (big) and speed.\n- Large windscreen with rain drops that run with speed, and a wiper that really clears them.\n- Narrow wet tarmac road with gravel shoulders, puddles and reflections, winding through a dense forest of spruce and birch with tall dry grass, bushes, rocks, fence posts, mist, distant hills and an overcast sky.\n- Second look on a key: bright vivid yellow autumn.\n\nEXACT DETAILS FROM THE CLIP:\n- Switch panel labels IGN, START, MASTER (the red one), PUMP, FAN, HEAT, HAZ, WASH, WIPE, FOG, LIGHT, and a CAR 07 plate beside it.\n- Wheel screen: big gear number, WATER 88 and OIL 103, a row of green shift lights. A small red push button on the wheel.\n- Red helmet with white flashes, stitched gloves with long cuffs.\n\nBREAKDOWN VIEWS, like the end of the clip, each one key away while you keep driving:\n- Chassis: tube frame, two bucket seats with orange harnesses, coil springs, wheels, driver. Drag to orbit, close up on the wheel and hands.\n- Wireframe: the whole scene as a blue mesh with orange controls.\n- Rain: the windscreen goes dark and shows each drop, its path and the wiper arc.\n- Water: puddles and wet road lit in teal with the live ripples.\n\nLOOK TARGET (match the best of both versions in the clips, frame by frame):\n- Nearly black cabin against a bright misty sky, deep contrast, soft highlights on the dash, gloves and helmet.\n- Hundreds of small round rain beads on the glass with dark rims and bright glints, a clean arc behind the wiper.\n- Spruce walls with dark trunks close to the road, rows of spruce fading in steps into the mist, a few yellow birches.\n- Mirror wet tarmac with a long sky reflection, soft ragged edges, tall green and dry orange grass, thin red marker posts.\n- A strip of the blue bonnet at the bottom of the windscreen, a taped tyre pressure label on the dash, loose cables.\n\nINTERACTIVITY AND PHYSICS:\n- You drive it. Keyboard, gamepad and touch.\n- Real suspension: four springs and dampers, axles, anti-roll bars, weight transfer. Real steering linkage. Every bump moves the body, the driver and the camera.\n- An X-ray view shows the tube chassis, coil springs compressing, axles and drive shafts turning, steering rack moving and the driver's hands on the wheel.\n- Tyres with grip that depends on surface and water, gearbox, clutch, turbo, all wheel drive, slides and jumps.\n- Water splashes must look and act physically right: spray thrown by each tyre based on speed, water depth and slip, sheets of water at fords and puddles, ripples and wakes that stay in the water, drops landing on the windscreen, the car slowing and pulling from water drag.\n\nENGINE SOUND:\n- No audio files. Port the engine simulation of https://github.com/Meenic/firing-order (MIT, C++) to the web: gas in each cylinder, pressure waves through headers, mufflers and tailpipe. Use its rally five cylinder.\n- Then improve it using ideas from https://github.com/phubeone-design/revving-engine-tuner: turbo whistle and blow off, anti-lag pops, limiter, gear whine, intake and exhaust tuning, cabin versus outside.\n- The Sound button pauses the rally and opens the firing-order playground (translated to JavaScript): drive any of its engines there, then use one in the rally car. Credit Meenic/firing-order.\n- Keep it simple: the gearbox is always automatic, the playground needs only gas and brake, and adding ?sound to the address opens it.\n- Also tyre hiss on wet road, rain on the roof, wiper, wind, splashes, impacts.\n\nMULTIPLAYER: opening the page puts you straight into a shared stage with anyone else there, no login. See their cars, names and times. Ghost drivers keep you company when you are alone.\n\nQUALITY BAR: It should look straight from a AAA game, higher standard and pretty unbelievable quality level like mindblowing, extremely high standards attention to detail, go for ambitious tasks, photoreal, just insanely impressive outright. Handle splashing realistically and physically accurate. Someone who does this for a living should be impressed. Get a rough version working end to end, then spend most of the time looking at what you made and fixing whatever looks worst. When you think you are done, have a fresh subagent critique the frames like a picky expert and take another full pass.\n";
 
 // game/src/world/world.js
 import * as THREE13 from "three";
@@ -9170,9 +9170,7 @@ var DRIVE = {
   KeyA: "left",
   ArrowRight: "right",
   KeyD: "right",
-  Space: "hand",
-  KeyE: "gearUp",
-  KeyQ: "gearDown"
+  Space: "hand"
 };
 var ACTIONS = {
   Digit1: "cockpit",
@@ -9195,7 +9193,6 @@ var ACTIONS = {
   KeyR: "reset",
   KeyP: "prompt",
   KeyH: "keys",
-  KeyT: "gearbox",
   Escape: "close"
 };
 function createInput({ onAction, onWake, canvas: canvas2 }) {
@@ -9296,7 +9293,6 @@ function createInput({ onAction, onWake, canvas: canvas2 }) {
     let throttle = held.has("up") || touch.gas ? 1 : 0;
     let brake = held.has("down") || touch.brake ? 1 : 0;
     let hand = held.has("hand") || touch.hand ? 1 : 0;
-    let up2 = held.has("gearUp"), down = held.has("gearDown");
     if (touch.steer) steer = touch.steer;
     const gp = navigator.getGamepads ? [...navigator.getGamepads()].find((g) => g && g.connected && g.mapping === "standard") : null;
     if (gp) {
@@ -9306,8 +9302,6 @@ function createInput({ onAction, onWake, canvas: canvas2 }) {
       throttle = Math.max(throttle, b[7] || 0);
       brake = Math.max(brake, b[6] || 0);
       hand = Math.max(hand, b[0] || 0);
-      up2 = up2 || b[5] > 0.5;
-      down = down || b[4] > 0.5;
       const pressed = (i) => b[i] > 0.5 && !(padPrev[i] > 0.5);
       if (pressed(3)) onAction("camera");
       if (pressed(2)) onAction("xray");
@@ -9320,8 +9314,8 @@ function createInput({ onAction, onWake, canvas: canvas2 }) {
     inp.throttle = throttle;
     inp.brake = brake;
     inp.handbrake = hand;
-    inp.shiftUp = up2;
-    inp.shiftDown = down;
+    inp.shiftUp = false;
+    inp.shiftDown = false;
     return wake;
   };
   api.peek = () => wake || held.size > 0;
@@ -9400,15 +9394,13 @@ var KEYS = [
   ["W S or Up Down", "Gas and brake. Hold brake at a stop to reverse."],
   ["A D or Left Right", "Steer"],
   ["Space", "Handbrake"],
-  ["E Q", "Shift up and down"],
-  ["T", "Gearbox auto or manual"],
   ["1 2 3", "Cockpit, chase and roadside cameras (C cycles)"],
   ["X or 4, 5", "Chassis view and wheel close up. Drag to orbit, scroll to zoom."],
   ["V B N", "Wireframe, rain and water views"],
   ["Y", "Autumn look"],
   ["G or Sound", "Engine playground: the rally pauses while you pick an engine"],
   ["R M P", "Reset car, mute, prompt"],
-  ["Gamepad", "Stick steers, triggers for gas and brake, A handbrake, bumpers shift, Y camera, X chassis"]
+  ["Gamepad", "Stick steers, triggers for gas and brake, A handbrake, Y camera, X chassis"]
 ];
 function createUI({ prompt, onAction, onRename, license }) {
   const style = document.createElement("style");
@@ -13759,6 +13751,7 @@ var CSS2 = `
 .fo pre i{display:inline-block;height:1em;vertical-align:-.16em}
 .fo pre a{cursor:pointer;color:inherit;text-decoration:none}
 .fo pre a:hover{outline:1px solid #5fd787}
+.fo-row[hidden]{display:none}
 .fo-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:stretch}
 .fo button,.fo select{font:inherit;color:#e8eef0;background:#1a2028;border:1px solid #3a434e;border-radius:6px;padding:7px 10px;min-height:38px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .fo button:hover{border-color:#6b7886}
@@ -13788,10 +13781,9 @@ var HTML = `
 <pre aria-label="Engine dashboard"></pre>
 <div>
 <div class="fo-row pick"><button data-key="left" aria-label="Previous engine">&#8592;</button><select aria-label="Engine"></select><button data-key="right" aria-label="Next engine">&#8594;</button></div>
-<div class="fo-row"><button class="hold" data-hold="v"><b>V</b>Clutch</button><button class="hold" data-hold="s"><b>S</b>Brake</button><button class="hold" data-hold="w"><b>W</b>Gas</button></div>
-<div class="fo-row"><button data-key="z"><b>Z</b>Gear down</button><button data-key="x"><b>X</b>Gear up</button><button data-key=" "><b>Space</b>Blip</button><button data-launch title="Hold: first gear, brake and gas together. Let go to launch.">Hold to launch</button>
-<div class="digits" role="group" aria-label="Hold throttle"><span>Hold gas</span>${[..."0123456789"].map((d) => `<button data-key="${d}">${d}</button>`).join("")}</div></div>
-<div class="fo-row"><button data-key="e"><b>E</b>Ignition</button><button data-key="g"><b>G</b>Auto gearbox</button><button data-key="t"><b>T</b>Traction</button><button data-key="u" title="Off: the original engine, for comparison"><b>U</b>Upgrades</button><button data-key="f" title="Turbo Straight-six: flutter in place of the vent"><b>F</b>Flutter</button><button data-key="a"><b>A</b>Auto-drive</button><button data-key="c"><b>C</b><span data-mic></span></button><button class="rec" data-key="r"><b>R</b>Record</button><button data-key="-" aria-label="Volume down"><b>-</b>Vol down</button><button data-key="+" aria-label="Volume up"><b>+</b>Vol up</button></div>
+<div class="fo-row"><button class="hold" data-hold="s"><b>S</b>Brake</button><button class="hold" data-hold="w"><b>W</b>Gas</button></div>
+<div class="fo-row"><button data-key="a"><b>A</b>Play every sound</button><button data-more aria-expanded="false">More settings</button></div>
+<div class="fo-row fo-more" hidden><button data-key="e"><b>E</b>Ignition</button><button data-key="t"><b>T</b>Traction</button><button data-key="u" title="Off: the original engine, for comparison"><b>U</b>Upgrades</button><button data-key="c"><b>C</b><span data-mic></span></button><button class="rec" data-key="r"><b>R</b>Record</button><button data-key="-" aria-label="Volume down"><b>-</b>Vol down</button><button data-key="+" aria-label="Volume up"><b>+</b>Vol up</button></div>
 </div></div>
 <div class="fo-row"><button class="go" data-key="enter">Use in rally car <span data-name></span></button><button data-key="q"><b>Q</b>Close</button></div>
 <footer>Engine simulator translated to JavaScript from <a href="${REPO}" target="_blank" rel="noopener">Meenic/firing-order</a>, MIT licence.</footer>
@@ -13808,9 +13800,10 @@ function createGarage({ mount = document.body, audioContext = null, selected = 0
   const $ = (s) => root.querySelector(s), screen2 = $("pre"), select = $("select");
   specs.forEach((s, i) => select.add(new Option(`${i + 1}  ${s.name}`, i)));
   let current = selected, open = false, before = null, ctx = null, node = null, opening = 0;
-  let autoOn = false, autoGear = false, traction = true, mic = 0, volume = 0.8;
+  let autoOn = false, autoGear = true, traction = true, mic = 0, volume = 0.8;
   let upgrades = true, supra = false;
   const chosen = () => upgrades && (supra ? { supra: true } : true);
+  let gasWas = 0, revUntil = 0;
   let latched = 0, blip = 0, launching = false, last = 0, clock = 0, frame = 0, raf = 0;
   let note = "", noteUntil = 0, trouble = "", cpu = 0, half = false;
   let wav = null, recCount = 0, pedals = [-1, -1, -1], lines = [];
@@ -13854,16 +13847,10 @@ function createGarage({ mount = document.body, audioContext = null, selected = 0
       drop();
     } else if (k === KRight || k === "n") choose((current + 1) % specs.length);
     else if (k === KLeft || k === "p") choose((current + specs.length - 1) % specs.length);
-    else if (k === "x") send({ type: "shift", dir: 1 });
-    else if (k === "z") send({ type: "shift", dir: -1 });
     else if (k === "e") send({ type: "ignition" });
     else if (k === "a") {
       autoOn = !autoOn;
       send({ type: "auto", on: autoOn, key: true });
-    } else if (k === "g") {
-      autoGear = !autoGear;
-      send({ type: "autoGear", on: autoGear });
-      say(autoGear ? "Automatic gearbox: just use the gas and brake" : "Manual gearbox: X shifts up, Z shifts down");
     } else if (k === "t") {
       traction = !traction;
       send({ type: "traction", on: traction });
@@ -13956,7 +13943,10 @@ function createGarage({ mount = document.body, audioContext = null, selected = 0
       send({ type: "shift", dir: 1 });
       launching = clock + 0.6;
     }
-    const gas = Math.max(con.gasLevel(), latched, blip > 0 ? 0.85 : 0, launching ? 1 : 0), brake = con.braking || launching ? 0.85 : 0, clutch = con.clutch ? 1 : 0;
+    const gas = Math.max(con.gasLevel(), latched, blip > 0 ? 0.85 : 0, launching ? 1 : 0), brake = con.braking || launching ? 0.85 : 0, stopped = t.kmh < 2 && !launching;
+    if (gas > 0 && !gasWas && !brake && stopped && !autoOn) revUntil = clock + 0.35;
+    gasWas = gas;
+    const clutch = con.clutch || clock < revUntil && !brake ? 1 : 0;
     if (gas !== pedals[0] || brake !== pedals[1] || clutch !== pedals[2]) {
       pedals = [gas, brake, clutch];
       send({ type: "pedals", gas, brake, clutch });
@@ -13986,14 +13976,14 @@ function createGarage({ mount = document.body, audioContext = null, selected = 0
     put("  gas   " + bar(t.throttle, 26) + "   brake " + bar(t.brake, 12) + "   clutch " + bar(1 - t.clutch, 8));
     const gear = s.propeller ? "prop" : t.gear === 0 ? "N" : String(t.gear);
     put(`  gear \x1B[1m${gear.padEnd(4)}\x1B[0m  ${n0(t.kmh, 3)} km/h   ${n0(t.kw, 4)} kW   ${n0(t.nm, 5)} Nm   manifold ${(t.map * 1.013).toFixed(2)} bar`);
-    put("  " + link("g", `\x1B[38;5;245mgearbox\x1B[0m ${s.propeller ? "none" : autoOn ? "auto-drive" : autoGear ? "automatic" : "manual"}`) + "   " + link("t", `\x1B[38;5;245mtraction\x1B[0m ${traction ? "on" : "off"}`) + "   " + link("c", `\x1B[38;5;245mmic\x1B[0m ${micName(mic)}`) + `   \x1B[38;5;245mvolume\x1B[0m ${(volume * 100).toFixed(0)}%`);
+    put(`  \x1B[38;5;245mgearbox\x1B[0m ${s.propeller ? "none" : autoOn ? "auto-drive" : "automatic"}   ` + link("t", `\x1B[38;5;245mtraction\x1B[0m ${traction ? "on" : "off"}`) + "   " + link("c", `\x1B[38;5;245mmic\x1B[0m ${micName(mic)}`) + `   \x1B[38;5;245mvolume\x1B[0m ${(volume * 100).toFixed(0)}%`);
     const doing = t.launch ? "\x1B[1;38;5;214mlaunch control: let go of the brake\x1B[0m" : Math.abs(t.slip) > 0.3 && t.kmh > 1 ? t.slip > 0 ? "\x1B[1;38;5;196mwheelspin\x1B[0m" : "\x1B[1;38;5;196mwheels locking\x1B[0m" : t.traction ? "\x1B[38;5;214mtraction control\x1B[0m" : t.clutchSlip ? "\x1B[38;5;245mclutch slipping\x1B[0m" : "";
     put(`  ${link("e", t.running ? "\x1B[38;5;78mengine running\x1B[0m" : "\x1B[38;5;214mengine off (E to start)\x1B[0m")}  ${wav ? "\x1B[38;5;196m● recording\x1B[0m " : ""}  ${doing}`);
     put("");
     const help = out.length;
-    put("  \x1B[1mW\x1B[0m/↑ gas  \x1B[1mS\x1B[0m/↓ brake  \x1B[1mV\x1B[0m clutch  \x1B[1mSpace\x1B[0m blip  \x1B[1m0-9\x1B[0m hold throttle  \x1B[1mX\x1B[0m/\x1B[1mZ\x1B[0m gear up/down");
-    put("  \x1B[1mG\x1B[0m automatic gearbox  \x1B[1mT\x1B[0m traction control  \x1B[1mE\x1B[0m ignition  \x1B[1mA\x1B[0m auto-drive  \x1B[1mU\x1B[0m upgrades");
-    put("  \x1B[1m← →\x1B[0m engine  \x1B[1mC\x1B[0m mic  \x1B[1mR\x1B[0m record  \x1B[1m+/-\x1B[0m volume  \x1B[1mEnter\x1B[0m use in rally car  \x1B[1mQ\x1B[0m quit");
+    put("  \x1B[1mW\x1B[0m/↑ gas (tap to rev, hold to go)   \x1B[1mS\x1B[0m/↓ brake   both, then let go of brake: launch");
+    put("  \x1B[1mA\x1B[0m play every sound   \x1B[1m← →\x1B[0m engine   \x1B[1mEnter\x1B[0m use in rally car   \x1B[1mQ\x1B[0m quit");
+    put("  \x1B[38;5;245mmore: E ignition  T traction  C mic  U upgrades  R record  +/- volume\x1B[0m");
     const warn = trouble || (cpu > 0.9 ? "This computer cannot keep up" : half ? "Simulating at half rate so this computer can keep up" : ctx && ctx.state === "suspended" ? "The browser is holding the sound back: click or press a key" : "");
     put("  \x1B[38;5;214m" + (clock < noteUntil ? note : warn) + "\x1B[0m");
     out.forEach((line, i) => {
@@ -14010,22 +14000,18 @@ function createGarage({ mount = document.body, audioContext = null, selected = 0
   }
   const mark = (key, on) => {
     const b = $(`button[data-key="${key}"]`);
-    if (b.classList.contains("on") !== !!on) {
+    if (b && b.classList.contains("on") !== !!on) {
       b.classList.toggle("on", !!on);
       b.setAttribute("aria-pressed", !!on);
     }
   };
   function buttons() {
-    mark("g", autoGear);
     mark("t", traction);
     mark("a", autoOn);
     mark("r", wav);
     mark("e", t.running);
     mark("u", upgrades);
-    mark("f", supra);
-    for (let d = 0; d <= 9; ++d) mark(d, latched > 0 && Math.round(latched * 9) === d);
     for (const b of root.querySelectorAll("[data-hold]")) b.classList.toggle("on", b.dataset.hold === "w" ? con.gas : b.dataset.hold === "s" ? con.braking : con.clutch);
-    $("[data-launch]").classList.toggle("on", !!launching);
     const text = (sel, s) => {
       const e = $(sel);
       if (e.textContent !== s) e.textContent = s;
@@ -14103,6 +14089,13 @@ function createGarage({ mount = document.body, audioContext = null, selected = 0
     if (e.target.closest(".hold,[data-launch]")) e.preventDefault();
   });
   root.addEventListener("click", (e) => {
+    const more = e.target.closest("[data-more]");
+    if (more) {
+      const row = root.querySelector(".fo-more");
+      row.hidden = !row.hidden;
+      more.setAttribute("aria-expanded", String(!row.hidden));
+      return;
+    }
     const b = e.target.closest("button[data-key]");
     if (b) press(b.dataset.key);
   });
@@ -14337,8 +14330,8 @@ function boot() {
       voice = null;
     }
   };
-  const openGarage = () => {
-    startAudio();
+  const openGarage = (byUser = true) => {
+    if (byUser) startAudio();
     garage ||= createGarage({
       mount: document.body,
       selected: engine,
@@ -14349,6 +14342,7 @@ function boot() {
         ui.flash(`Engine: ${ENGINES[i].name}`);
       },
       onClose() {
+        startAudio();
         safe((a) => a.muted(muted));
       }
     });
@@ -14807,6 +14801,7 @@ function boot() {
     window.__ready = true;
     return;
   }
+  if (params.has("sound") || location.hash === "#sound") openGarage(false);
   marks.ready = performance.now();
   render();
   marks.firstFrame = performance.now();
